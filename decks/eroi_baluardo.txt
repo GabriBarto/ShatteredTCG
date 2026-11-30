@@ -1,0 +1,44 @@
+# Mazzo Eroi: "Il Baluardo"
+# Formato: <copie> <id>  (il resto della riga è solo un promemoria)
+
+[mazzo]
+2 EROE-001  Titano Solare, Ultimo Baluardo (Suprema)
+
+# Servitori
+3 EROE-002  Scudiero dell'Alba
+3 EROE-003  Falco Vigilante
+2 EROE-004  Golem Custode del Viale
+2 EROE-005  Volpe Tessiluce
+2 EROE-006  Leone di Cromo
+1 EROE-007  Robo-Sentinella M-7
+
+# Altri mostri
+3 EROE-008  Tartaruga Bastione
+3 EROE-010  Gufo Archivista
+2 EROE-009  Pantera d'Argento
+2 EROE-011  Rinoceronte Ariete
+2 EROE-012  Ape Soccorritrice
+1 EROE-013  Drago di Vetro Prismatico
+1 EROE-014  Colosso Aurora
+
+# Magie
+3 EROE-015  Chiamata all'Alba
+2 EROE-016  Evacuazione Eroica
+2 EROE-017  Giuramento del Baluardo
+2 EROE-018  Ritorno all'Alba
+
+# Trappole
+2 EROE-019  Muro di Luce
+2 EROE-020  Contrattacco Eroico
+1 EROE-021  Ultima Linea
+
+# Contro
+2 EROE-022  Veto della Giustizia
+
+[territori]
+1 EROE-T01  Metropoli Sospesa
+1 EROE-T02  Osservatorio Celeste
+1 GEN-T02   Rovine Fratturate
+
+[token]
+4 EROE-TK1  Token Cittadino

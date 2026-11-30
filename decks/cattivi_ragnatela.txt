@@ -1,0 +1,44 @@
+# Mazzo Cattivi: "La Ragnatela"
+# Formato: <copie> <id>  (il resto della riga è solo un promemoria)
+
+[mazzo]
+2 CATT-001  Kraken Sovrano, Signore delle Trame (Suprema)
+
+# Servitori
+3 CATT-002  Ratto Informatore
+3 CATT-003  Ragno Tessitore d'Inganni
+3 CATT-004  Imp delle Fiamme Nere
+2 CATT-005  Parassita Xenomorfo
+2 CATT-006  Scorpione Carceriere
+1 CATT-007  Drone Spia Corrotto
+
+# Altri mostri
+3 CATT-008  Squalo d'Abisso
+2 CATT-009  Mantide Sicaria
+1 CATT-010  Demone dalla Maschera Dorata
+1 CATT-011  Alieno Divoratore di Stelle
+1 CATT-012  Robo-Despota X-0
+
+# Magie
+3 CATT-013  Piano Diabolico
+2 CATT-014  Covo Segreto
+
+# Trappole
+3 CATT-015  Rete d'Ombra
+2 CATT-017  Imboscata
+2 CATT-018  Fossa dell'Abisso
+2 CATT-019  Specchio Ingannatore
+2 CATT-020  Sussurro Corruttore
+2 CATT-021  Patto di Sangue
+1 CATT-016  Ostaggio
+
+# Contro
+2 CATT-022  Tradimento
+
+[territori]
+1 CATT-T01  Prigione Orbitale
+1 CATT-T02  Pianeta Alveare
+1 GEN-T01   Crocevia del Multiverso
+
+[token]
+4 CATT-TK1  Token Larva

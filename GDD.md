@@ -423,11 +423,32 @@ Note di design:
 
 ---
 
+### Territori generici (Fase 1: 3 su 3)
+
+| Id | Nome | Personale | Globale |
+|---|---|---|---|
+| GEN-T01 | Crocevia del Multiverso | [1/turno] in Preparazione: metti in fondo al Mazzo 1 carta dalla mano e peschi 1 | chi Evoca Specialmente dal Cimitero paga 300 LP |
+| GEN-T02 | Rovine Fratturate | [1/turno] Evocazione Normale di un Lv 5–6 senza tributi, ATK dimezzato nel turno | i mostri Lv 7+ guadagnano 300 ATK |
+| GEN-T03 | Cuore dell'Eclisse | [1/partita] se la tua Suprema viene distrutta: peschi 2 | i mostri di Luce e Oscurità guadagnano 200 ATK |
+
+### Mazzi di prova
+
+| File | Mazzo | Pool Territori |
+|---|---|---|
+| `decks/eroi_baluardo.txt` | Eroi "Il Baluardo" (45: 29 mostri, 9 Magie, 5 Trappole, 2 Contro) | Metropoli Sospesa, Osservatorio Celeste, Rovine Fratturate |
+| `decks/cattivi_ragnatela.txt` | Cattivi "La Ragnatela" (45: 24 mostri, 5 Magie, 14 Trappole, 2 Contro) | Prigione Orbitale, Pianeta Alveare, Crocevia del Multiverso |
+
+`tools/build_deck.py` controlla le regole di costruzione e prepara le immagini per il tavolo virtuale.
+
+---
+
 ## 16. Produzione
 
 | Fase | Strumento |
 |---|---|
-| Prototipo | **Untap.gg** (tavolo virtuale online, regole applicate a mano) |
+| Prototipo | **PlayingCards.io** (tavolo virtuale online gratuito, regole applicate a mano). Guida: `docs/guida_playingcards.md`. Untap.gg scartato: nessuna conferma del supporto alle carte personalizzate |
+| Campo | `tools/generate_board.py` → `output/campo.png` |
+| Mazzi | `decks/*.txt` → `tools/build_deck.py` → `output/decks/<mazzo>/` |
 | Grafica | Segnaposto (testo e cornice) |
 | Dati delle carte | `cards/cards.csv`, la fonte unica di verità |
 | Immagini | `tools/generate_cards.py` → `output/cards/*.png` |
@@ -447,5 +468,7 @@ Note per il futuro commerciale: le immagini generate con IA hanno uno status di 
 - [ ] Uso secondario delle copie di Suprema dopo il terzo ingresso
 - [x] Archetipo Eroi completo
 - [x] Archetipo Cattivi completo
-- [ ] Archetipo Elementali, Territori generici e carte generiche
+- [x] 3 Territori generici della Fase 1, 2 mazzi di prova, tavolo su PlayingCards.io
+- [ ] Prima partita di prova e note di bilanciamento
+- [ ] 15 carte generiche della Fase 1, archetipo Elementali (Fase 2)
 - [ ] Bilanciamento: scala statistiche, 6000 LP, effetto globale con 4 Territori nel 2 contro 2
