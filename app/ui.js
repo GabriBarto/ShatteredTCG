@@ -1,0 +1,601 @@
+/* ShatteredTCG — interfaccia del tavolo di prova (gioco sullo stesso PC). */
+(function () {
+  'use strict';
+
+  const DATA = window.SHATTERED_DATA;
+  const E = window.ShatteredEngine.createEngine(DATA);
+  const SAVE_KEY = 'shattered-save-v1';
+  const $ = (sel) => document.querySelector(sel);
+  const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  let state = null;     // stato del motore
+  let history = [];     // stati precedenti, per Annulla
+  const ui = {
+    hotseat: true,      // true = mani nascoste, si passa il PC; false = vista libera
+    viewer: 0,          // il giocatore che sta guardando lo schermo
+    selected: null,     // uid della carta selezionata
+    mode: null,         // { kind: 'tributes' | 'attackTarget', ... }
+    pass: null,         // giocatore a cui passare il PC (schermata di passaggio)
+    modal: null,        // { kind: 'pile' | 'start' | 'rules', ... }
+  };
+
+  // ---------- azioni ----------
+  function dispatch(action) {
+    try {
+      const next = E.apply(state, action);
+      history.push(state);
+      if (history.length > 300) history.shift();
+      state = next;
+      ui.mode = null;
+      $('#toast').hidden = true;
+      if (ui.selected && !state.cards[ui.selected]) ui.selected = null;
+      afterChange();
+      return true;
+    } catch (e) {
+      if (e instanceof window.ShatteredEngine.RuleError) { toast(e.message); return false; }
+      throw e;
+    }
+  }
+  const can = (action) => E.check(state, action);
+
+  function undo() {
+    if (!history.length) return;
+    state = history.pop();
+    ui.mode = null; ui.selected = null;
+    afterChange();
+    toast('Azione annullata.', true);
+  }
+
+  // Chi deve guardare lo schermo adesso.
+  function desiredViewer() {
+    if (state.battle) return state.battle.defender;
+    return state.active;
+  }
+
+  function afterChange() {
+    const want = desiredViewer();
+    if (want !== ui.viewer) {
+      if (ui.hotseat && state.phase !== 'over') ui.pass = want;
+      else ui.viewer = want;
+    }
+    save();
+    render();
+  }
+
+  function save() {
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, hotseat: ui.hotseat, viewer: ui.viewer })); } catch (_) { /* ignora */ }
+  }
+
+  let toastTimer = null;
+  function toast(msg, info) {
+    const el = $('#toast');
+    el.textContent = msg;
+    el.className = info ? 'info' : '';
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3800);
+  }
+
+  // ---------- visibilità ----------
+  function visible(c) {
+    if (!ui.hotseat) return true;
+    if (c.zone === 'gy' || c.zone === 'exile') return true;
+    if (c.zone === 'hand') return c.owner === ui.viewer;
+    if (c.zone === 'deck') return false;
+    return c.faceUp || c.ctrl === ui.viewer;
+  }
+  const def = (c) => DATA.cards[c.id];
+
+  // ---------- rendering ----------
+  function cardHtml(c, extraClass = '') {
+    const d = def(c);
+    const show = visible(c);
+    const classes = ['card', extraClass];
+    if (['monster', 'suprema'].includes(c.zone) && c.pos === 'def') classes.push('def');
+    if (!show) classes.push('back');
+    else if (!c.faceUp && !['hand', 'gy', 'exile'].includes(c.zone)) classes.push('facedown-own');
+    if (ui.selected === c.uid) classes.push('selected');
+    if (ui.mode && ui.mode.kind === 'tributes') {
+      if (ui.mode.chosen.includes(c.uid)) classes.push('chosen');
+      else if (ui.mode.options.includes(c.uid)) classes.push('choosable');
+    }
+    if (ui.mode && ui.mode.kind === 'attackTarget' && ui.mode.options.includes(c.uid)) classes.push('choosable');
+    if (blockChoices().includes(c.uid)) classes.push('choosable');
+    const style = show ? `style="background-image:url('${esc(d.image)}')"` : '';
+    let inner = '';
+    if (show && ['monster', 'suprema'].includes(c.zone) && d.atk !== null) {
+      const a = E.atkOf(c), df = E.defOf(c);
+      const cls = (v, base) => (v > base ? 'up' : v < base ? 'down' : '');
+      inner += `<div class="badge"><span class="${cls(a, d.atk)}">${a}</span> / <span class="${cls(df, d.def)}">${df}</span></div>`;
+    }
+    if (c.counters) inner += `<div class="counter-badge">${c.counters}</div>`;
+    if (c.zone === 'monster' || c.zone === 'suprema') {
+      if (c.attacked) inner += '<div class="used-badge">ha attaccato</div>';
+      else if (c.blocked) inner += '<div class="used-badge">ha bloccato</div>';
+    }
+    return `<div class="${classes.join(' ')}" data-uid="${c.uid}" ${style} title="${show ? esc(d.name) : 'Carta coperta'}">${inner}</div>`;
+  }
+
+  function slotHtml(kind, uid, label) {
+    const content = uid ? cardHtml(state.cards[uid]) : `<span class="label">${label}</span>`;
+    return `<div class="slot ${kind}">${content}</div>`;
+  }
+
+  function pileHtml(player, zone, label) {
+    const p = state.players[player];
+    const list = p[zone];
+    const top = list.length && zone !== 'deck' ? state.cards[list[list.length - 1]] : null;
+    const content = top ? cardHtml(top) : '';
+    return `<div class="slot pile" data-pile="${zone}" data-player="${player}" title="Apri ${label}">
+      ${content}<span class="label">${label}</span><span class="count">${list.length}</span></div>`;
+  }
+
+  function halfHtml(player, bottom) {
+    const p = state.players[player];
+    const mons = p.monsters.map((u, i) => slotHtml('monster', u, `Mostro ${i + 1}`)).join('');
+    const sts = p.st.map((u, i) => slotHtml('st', u, `Magia / Trappola ${i + 1}`)).join('');
+    const rows = bottom
+      ? `<div class="row-zones">${mons}</div><div class="row-zones">${sts}</div>`
+      : `<div class="row-zones">${sts}</div><div class="row-zones">${mons}</div>`;
+    const tokens = p.tokens.map((id) => `<button class="small" data-act="token" data-player="${player}" data-token="${id}">+ ${esc(DATA.cards[id].name)}</button>`).join('');
+    const info = `
+      <div class="pinfo">
+        <span class="name">${esc(p.name)}</span><span class="deck">${esc(p.deckName)}</span>
+        <span class="lp">${p.lp}</span>
+        <span class="lp-buttons">
+          <button class="small" data-lp="-1000" data-player="${player}">−1000</button>
+          <button class="small" data-lp="-500" data-player="${player}">−500</button>
+          <button class="small" data-lp="-100" data-player="${player}">−100</button>
+          <button class="small" data-lp="100" data-player="${player}">+100</button>
+          <button class="small" data-lp="500" data-player="${player}">+500</button>
+          <input type="number" step="50" placeholder="±LP" data-lp-input="${player}">
+        </span>
+        <span class="meta">Mano ${p.hand.length} · Suprema ${p.supremaEntries}/${E.RULES.maxSupremaEntries} · Ev. Normale ${p.normalSummonUsed ? 'usata' : 'disponibile'}</span>
+        <span class="meta">${tokens}</span>
+        <button class="small" data-act="draw" data-player="${player}">Pesca</button>
+        <button class="small" data-act="shuffle" data-player="${player}">Mescola mazzo</button>
+      </div>`;
+    const field = `
+      <div class="field">
+        <div class="side">${slotHtml('territory', p.territory, 'Territorio')}${slotHtml('suprema', p.suprema, 'Zona Suprema')}</div>
+        <div class="rows">${rows}</div>
+        <div class="side">${pileHtml(player, 'deck', 'Mazzo')}${pileHtml(player, 'gy', 'Cimitero')}${pileHtml(player, 'exile', 'Esilio')}</div>
+      </div>`;
+    const hand = handHtml(player, bottom);
+    const active = state.active === player ? ' active' : '';
+    return bottom
+      ? `<div class="half bottom${active}">${field}${info}${hand}</div>`
+      : `<div class="half top${active}">${hand}${info}${field}</div>`;
+  }
+
+  function handHtml(player, bottom) {
+    const p = state.players[player];
+    const showCards = !ui.hotseat || player === ui.viewer;
+    if (!showCards && !bottom) {
+      const backs = p.hand.map(() => '<div class="card back" style="--card-w:46px;--card-h:64px;width:46px;height:64px"></div>').join('');
+      return `<div class="hand" style="min-height:auto">${backs || '<span class="empty">Nessuna carta in mano</span>'}</div>`;
+    }
+    const cards = p.hand.map((u) => cardHtml(state.cards[u])).join('');
+    return `<div class="hand-label">Mano di ${esc(p.name)}</div><div class="hand">${cards || '<span class="empty">Nessuna carta in mano</span>'}</div>`;
+  }
+
+  function renderTopbar() {
+    const phases = E.PHASES.map((ph) => `<span class="phase${state.phase === ph ? ' current' : ''}">${E.PHASE_NAMES[ph]}</span>`).join('');
+    const p = state.players[state.active];
+    const over = state.phase === 'over';
+    const canAdvance = !over && ui.viewer === state.active && !state.battle;
+    $('#topbar').innerHTML = `
+      <span class="title">SHATTERED · tavolo di prova</span>
+      <span class="turn">Turno <b>${state.turn}</b> · tocca a <b>${esc(p.name)}</b></span>
+      <span class="phases">${over ? '<span class="phase current">Partita finita</span>' : phases}</span>
+      <button class="primary" data-act="next" ${canAdvance ? '' : 'disabled'}>Fase successiva ▶</button>
+      <button data-act="endturn" ${canAdvance ? '' : 'disabled'}>Fine turno ⏭</button>
+      <span class="spacer"></span>
+      <button data-act="undo" ${history.length ? '' : 'disabled'} title="Annulla l'ultima azione">↶ Annulla</button>
+      <button data-act="view">${ui.hotseat ? 'Mani nascoste' : 'Vista libera'}</button>
+      <button data-act="rules">Regole</button>
+      <button data-act="new">Nuova partita</button>`;
+  }
+
+  function render() {
+    if (!state) return;
+    renderTopbar();
+    const bottom = ui.viewer;
+    const top = 1 - bottom;
+    $('#board').innerHTML = halfHtml(top, false) + '<div class="center-line"></div>' + halfHtml(bottom, true);
+    renderSidebar();
+    renderLog();
+    renderOverlay();
+  }
+
+  function renderLog() {
+    const el = $('#log');
+    el.innerHTML = state.log.map((e) => `<div class="entry${e.text.startsWith('—') ? ' turn' : ''}">${esc(e.text)}</div>`).join('');
+    el.scrollTop = el.scrollHeight;
+  }
+
+  // ---------- pannello laterale ----------
+  function btn(label, action, opts = {}) {
+    const err = action ? can(action) : null;
+    const id = registerAction(action, opts.run);
+    return `<button class="${opts.cls || ''}" data-run="${id}" ${err ? `disabled title="${esc(err)}"` : ''}>${label}</button>`;
+  }
+  let actionRegistry = [];
+  function registerAction(action, run) {
+    actionRegistry.push(run || (() => dispatch(action)));
+    return actionRegistry.length - 1;
+  }
+
+  function blockChoices() {
+    if (!state.battle || ui.viewer !== state.battle.defender) return [];
+    return E.blockOptions(state, state.battle.defender).all.map((c) => c.uid);
+  }
+
+  function renderSidebar() {
+    actionRegistry = [];
+    const prev = $('#preview');
+    const acts = $('#actions');
+    const c = ui.selected && state.cards[ui.selected];
+
+    // Anteprima
+    if (c && visible(c)) {
+      const d = def(c);
+      const stats = d.atk !== null && ['monster', 'suprema'].includes(c.zone) ? `<div class="stats">ATK ${E.atkOf(c)} / DEF ${E.defOf(c)}${c.faceUp ? '' : ' · coperta'}</div>` : '';
+      prev.innerHTML = `<img src="${esc(d.image)}" alt="${esc(d.name)}">${stats}`;
+    } else if (c) {
+      prev.innerHTML = '<div class="hint">Carta coperta.</div>';
+    } else {
+      prev.innerHTML = `<div class="hint">Clicca una carta per vederla e scegliere cosa farne.<br>Clicca Mazzo, Cimitero o Esilio per aprirli.</div>`;
+    }
+
+    // Modalità speciali
+    if (state.battle) return renderBlockPanel(acts);
+    if (ui.mode && ui.mode.kind === 'tributes') return renderTributePanel(acts);
+    if (ui.mode && ui.mode.kind === 'attackTarget') {
+      acts.innerHTML = `<div class="note">La Suprema sceglie il bersaglio: clicca un mostro avversario evidenziato.</div>
+        <div class="row">${btn('Annulla', null, { run: () => { ui.mode = null; render(); } })}</div>`;
+      return;
+    }
+    if (!c) { acts.innerHTML = phaseHelp(); return; }
+    acts.innerHTML = cardActions(c);
+  }
+
+  function phaseHelp() {
+    const tips = {
+      draw: 'Fase di Pescata: la pescata è automatica. Passa alla fase successiva.',
+      prep: 'Fase di Preparazione: risolvi gli effetti "all\'inizio del turno" e i Token del Territorio (pulsanti "+ Token").',
+      main1: 'Fase Principale: Evoca, copri e attiva carte. Clicca una carta della mano.',
+      battle: 'Battaglia: clicca un tuo mostro in Attacco e scegli "Attacca".',
+      main2: 'Seconda Fase Principale.',
+      end: `Fase Finale: se hai più di ${E.RULES.handLimit} carte, scartane fino a ${E.RULES.handLimit}.`,
+      over: 'La partita è finita. Puoi iniziarne una nuova dalla barra in alto.',
+    };
+    return `<div class="note">${tips[state.phase] || ''}</div>`;
+  }
+
+  function renderTributePanel(acts) {
+    const m = ui.mode;
+    const d = def(state.cards[m.uid]);
+    const sum = m.chosen.reduce((n, u) => n + (def(state.cards[u]).level || 0), 0);
+    const action = { type: 'normalSummon', player: ui.viewer, uid: m.uid, set: m.set, tributes: m.chosen };
+    acts.innerHTML = `
+      <div class="note">Evocazione di <b>${esc(d.name)}</b> (Livello ${d.level}): clicca i mostri da tributare.<br>
+      ${d.level <= 6 ? 'Serve 1 tributo.' : `Servono almeno 2 tributi con somma dei livelli ≥ ${d.level}.`}<br>
+      Scelti: ${m.chosen.length} · somma livelli: ${sum}</div>
+      <div class="row">${btn(m.set ? 'Conferma (coperto)' : 'Conferma Evocazione', action, { cls: 'primary' })}
+      ${btn('Annulla', null, { run: () => { ui.mode = null; render(); } })}</div>`;
+  }
+
+  function renderBlockPanel(acts) {
+    const atk = state.cards[state.battle.attacker];
+    const defender = state.battle.defender;
+    if (ui.viewer !== defender) {
+      acts.innerHTML = `<div class="note">In attesa che ${esc(state.players[defender].name)} scelga se bloccare.</div>`;
+      return;
+    }
+    const opts = E.blockOptions(state, defender);
+    acts.innerHTML = `
+      <h4>Blocco</h4>
+      <div class="note"><b>${esc(def(atk).name)}</b> (ATK ${E.atkOf(atk)}) ti attacca.<br>
+      ${opts.mandatory.length ? 'Hai mostri in <b>Difesa</b>: devi bloccare con uno di loro (evidenziati).' : 'Puoi bloccare con un mostro evidenziato oppure subire il danno.'}<br>
+      Prima di decidere puoi attivare Trappole o Contro (clicca la carta).</div>
+      <div class="row">
+        ${ui.selected && blockChoices().includes(ui.selected)
+          ? btn(`Blocca con ${esc(def(state.cards[ui.selected]).name)}`, { type: 'block', player: defender, blocker: ui.selected }, { cls: 'primary' })
+          : ''}
+        ${btn(`Non bloccare (subisci ${E.atkOf(atk)})`, { type: 'block', player: defender, blocker: null }, { cls: 'danger' })}</div>
+      ${ui.selected && state.cards[ui.selected] ? cardActions(state.cards[ui.selected]) : ''}`;
+  }
+
+  // Elenco delle azioni possibili su una carta.
+  function cardActions(c) {
+    const d = def(c);
+    const me = ui.viewer;
+    const mine = c.ctrl === me || c.owner === me;
+    const parts = [];
+    const group = (title, buttons) => { if (buttons.length) parts.push(`<h4>${title}</h4><div class="row">${buttons.join('')}</div>`); };
+
+    if (!visible(c)) {
+      group('Carta coperta', moveButtons(c));
+      return parts.join('');
+    }
+
+    if (c.zone === 'hand' && mine) {
+      const main = [];
+      if (d.kind === 'Mostro') {
+        const needs = (d.level || 0) >= 5;
+        main.push(needs
+          ? btn('Evoca (tributi…)', null, { run: () => startTributes(c, false), cls: 'primary' })
+          : btn('Evoca in Attacco', { type: 'normalSummon', player: me, uid: c.uid }, { cls: 'primary' }));
+        main.push(needs
+          ? btn('Posiziona coperto (tributi…)', null, { run: () => startTributes(c, true) })
+          : btn('Posiziona coperto', { type: 'normalSummon', player: me, uid: c.uid, set: true }));
+      }
+      if (d.kind === 'Suprema') main.push(btn('Evoca nella Zona Suprema', { type: 'specialSummon', player: me, uid: c.uid }, { cls: 'primary' }));
+      if (d.kind === 'Magia') main.push(btn('Attiva', { type: 'activate', player: me, uid: c.uid }, { cls: 'primary' }));
+      if (d.kind === 'Contro') main.push(btn('Attiva dalla mano (costo extra)', { type: 'activate', player: me, uid: c.uid }));
+      if (['Magia', 'Trappola', 'Contro'].includes(d.kind)) main.push(btn('Copri', { type: 'setST', player: me, uid: c.uid }));
+      group('Gioca', main);
+      if (d.kind === 'Mostro') {
+        group('Evocazione Speciale (per effetto)', [
+          btn('In Attacco', { type: 'specialSummon', player: me, uid: c.uid, pos: 'atk' }),
+          btn('In Difesa', { type: 'specialSummon', player: me, uid: c.uid, pos: 'def' }),
+          btn('Coperto in Difesa', { type: 'specialSummon', player: me, uid: c.uid, pos: 'def', faceDown: true }),
+        ]);
+      }
+    }
+
+    if (['monster', 'suprema'].includes(c.zone)) {
+      const field = [];
+      if (c.ctrl === me) {
+        if (state.phase === 'battle') field.push(c.zone === 'suprema'
+          ? btn('Attacca (scegli bersaglio)', null, { run: () => startAttackTarget(c), cls: 'primary' })
+          : btn('Attacca', { type: 'attack', player: me, attacker: c.uid }, { cls: 'primary' }));
+        if (c.faceUp) field.push(btn('Cambia posizione', { type: 'changePos', player: me, uid: c.uid }));
+        else field.push(btn('Scopri (in Attacco)', { type: 'flipSummon', player: me, uid: c.uid }));
+        field.push(btn('Annuncia effetto', { type: 'announce', player: me, uid: c.uid }));
+      }
+      group('Sul campo', field);
+      group('Modifica ATK', [-500, -100, 100, 500].map((v) => btn(`${v > 0 ? '+' : ''}${v}`, { type: 'stat', player: me, uid: c.uid, atk: v }, { cls: 'small' })));
+      group('Modifica DEF', [-500, -100, 100, 500].map((v) => btn(`${v > 0 ? '+' : ''}${v}`, { type: 'stat', player: me, uid: c.uid, def: v }, { cls: 'small' })));
+    }
+
+    if (c.zone === 'st' && c.ctrl === me) {
+      const st = [];
+      if (!c.faceUp) st.push(btn('Attiva', { type: 'activate', player: me, uid: c.uid }, { cls: 'primary' }));
+      st.push(btn('Risolta → Cimitero', { type: 'move', player: me, uid: c.uid, to: 'gy' }));
+      group('Magia / Trappola', st);
+    }
+    if (c.zone === 'territory') group('Territorio', [btn('Annuncia effetto', { type: 'announce', player: me, uid: c.uid })]);
+
+    if (['monster', 'suprema', 'st', 'territory'].includes(c.zone)) {
+      group('Segnalini', [btn('+1', { type: 'counter', player: me, uid: c.uid, delta: 1 }, { cls: 'small' }), btn('−1', { type: 'counter', player: me, uid: c.uid, delta: -1 }, { cls: 'small' })]);
+    }
+
+    if (['gy', 'exile', 'deck'].includes(c.zone) && d.kind !== 'Token' && ['Mostro', 'Suprema'].includes(d.kind)) {
+      group('Evocazione Speciale (per effetto)', d.kind === 'Suprema'
+        ? [btn('Nella Zona Suprema', { type: 'specialSummon', player: c.owner, uid: c.uid })]
+        : [btn('In Attacco', { type: 'specialSummon', player: c.owner, uid: c.uid, pos: 'atk' }), btn('In Difesa', { type: 'specialSummon', player: c.owner, uid: c.uid, pos: 'def' })]);
+    }
+    group('Sposta (per effetto)', moveButtons(c));
+    return parts.join('') || '<div class="note">Nessuna azione disponibile.</div>';
+  }
+
+  function moveButtons(c) {
+    const me = ui.viewer;
+    const opts = [['hand', 'In mano'], ['gy', c.zone === 'hand' ? 'Scarta' : (['monster', 'suprema'].includes(c.zone) ? 'Distruggi → Cimitero' : 'Cimitero')], ['exile', 'Esilia'], ['deckTop', 'In cima al mazzo'], ['deckBottom', 'In fondo al mazzo']];
+    return opts.filter(([to]) => !(to === c.zone || (to.startsWith('deck') && c.zone === 'deck')))
+      .map(([to, label]) => btn(label, { type: 'move', player: me, uid: c.uid, to }, { cls: 'small' }));
+  }
+
+  function startTributes(c, set) {
+    const options = state.players[ui.viewer].monsters.filter(Boolean);
+    if (!options.length) { toast('Non hai mostri da tributare nelle zone Mostro.'); return; }
+    ui.mode = { kind: 'tributes', uid: c.uid, set, chosen: [], options };
+    render();
+  }
+
+  function startAttackTarget(c) {
+    const foe = 1 - ui.viewer;
+    const p = state.players[foe];
+    const options = p.monsters.filter(Boolean).concat(p.suprema ? [p.suprema] : []);
+    const err = can({ type: 'attack', player: ui.viewer, attacker: c.uid, target: options[0] });
+    if (!options.length) { toast('La Suprema non può attaccare direttamente e l\'avversario non ha mostri.'); return; }
+    if (err) { toast(err); return; }
+    ui.mode = { kind: 'attackTarget', attacker: c.uid, options };
+    render();
+  }
+
+  // ---------- finestre ----------
+  function renderOverlay() {
+    const el = $('#overlay');
+    el.classList.toggle('opaque', ui.pass !== null);
+    if (ui.pass !== null) {
+      const name = state.players[ui.pass].name;
+      const why = state.battle
+        ? `${esc(state.players[1 - state.battle.defender].name)} ti sta attaccando: scegli se bloccare.`
+        : (ui.pass === state.active ? 'È il tuo turno.' : 'Tocca a te guardare lo schermo.');
+      el.innerHTML = `<div class="modal pass"><h2>Passa il PC a ${esc(name)}</h2><p>${why}</p>
+        <button class="primary" data-act="takeover">Sono ${esc(name)}: mostra la mia mano</button></div>`;
+      el.hidden = false;
+      return;
+    }
+    if (!ui.modal) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    if (ui.modal.kind === 'pile') el.innerHTML = pileModal();
+    else if (ui.modal.kind === 'start') el.innerHTML = startModal();
+    else if (ui.modal.kind === 'rules') el.innerHTML = rulesModal();
+  }
+
+  function pileModal() {
+    actionRegistry = actionRegistry || [];
+    const { player, zone } = ui.modal;
+    const p = state.players[player];
+    const names = { deck: 'Mazzo', gy: 'Cimitero', exile: 'Esilio' };
+    let uids = p[zone].slice().reverse();
+    if (zone === 'deck') uids.sort((a, b) => def(state.cards[a]).name.localeCompare(def(state.cards[b]).name));
+    const items = uids.map((u) => {
+      const c = state.cards[u];
+      const d = def(c);
+      const btns = [];
+      if (['Mostro', 'Suprema'].includes(d.kind)) {
+        btns.push(btn(d.kind === 'Suprema' ? 'Evoca (Suprema)' : 'Evoca Att.', { type: 'specialSummon', player: c.owner, uid: u, pos: 'atk' }, { cls: 'small', run: () => { if (dispatch({ type: 'specialSummon', player: c.owner, uid: u, pos: 'atk' })) closeModalIfEmpty(); } }));
+        if (d.kind === 'Mostro') btns.push(btn('Evoca Dif.', { type: 'specialSummon', player: c.owner, uid: u, pos: 'def' }, { cls: 'small', run: () => { dispatch({ type: 'specialSummon', player: c.owner, uid: u, pos: 'def' }); } }));
+      }
+      for (const [to, label] of [['hand', 'In mano'], ['gy', 'Cimitero'], ['exile', 'Esilio'], ['deckTop', 'Cima mazzo'], ['deckBottom', 'Fondo mazzo']]) {
+        if (to === zone || (to.startsWith('deck') && zone === 'deck')) continue;
+        btns.push(btn(label, { type: 'move', player: ui.viewer, uid: u, to }, { cls: 'small' }));
+      }
+      return `<div class="pile-item">${`<div class="card" style="background-image:url('${esc(d.image)}')" data-zoom="${u}" title="${esc(d.name)}"></div>`}<div class="row">${btns.join('')}</div></div>`;
+    }).join('');
+    const warn = zone === 'deck' ? '<p class="note">Stai guardando il mazzo (solo per effetti di ricerca). Ricorda di mescolarlo dopo.</p>' : '';
+    return `<div class="modal"><h2>${names[zone]} di ${esc(p.name)} (${uids.length})</h2>${warn}
+      <div class="grid">${items || '<p>Vuoto.</p>'}</div>
+      <div class="footer">${zone === 'deck' ? btn('Mescola e chiudi', { type: 'shuffleDeck', player, target: player }, { run: () => { ui.modal = null; dispatch({ type: 'shuffleDeck', player, target: player }); } }) : ''}
+      ${btn('Chiudi', null, { cls: 'primary', run: () => { ui.modal = null; render(); } })}</div></div>`;
+  }
+  function closeModalIfEmpty() { /* la finestra resta aperta per altre azioni */ }
+
+  function startModal() {
+    const decks = Object.entries(DATA.decks);
+    const opts = (sel) => decks.map(([k, d]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(d.name)}</option>`).join('');
+    // Di default: Eroi al Giocatore 1, Cattivi al Giocatore 2 (se esistono).
+    decks.sort(([a], [b]) => (a.startsWith('eroi') ? -1 : b.startsWith('eroi') ? 1 : 0));
+    const hasSave = !!localStorage.getItem(SAVE_KEY) && state;
+    return `<div class="modal"><h2>Nuova partita</h2>
+      <div class="form">
+        <label>Giocatore 1</label><span><input id="n0" value="Giocatore 1"> <select id="d0">${opts(decks[0][0])}</select></span>
+        <label>Giocatore 2</label><span><input id="n1" value="Giocatore 2"> <select id="d1">${opts(decks[1] ? decks[1][0] : decks[0][0])}</select></span>
+        <label>Modalità</label><span><select id="mode">
+          <option value="hotseat">Stesso PC, mani nascoste (si passa il PC)</option>
+          <option value="free">Vista libera (vedi tutto: per provare da solo)</option></select></span>
+        <label>Seme (facoltativo)</label><span><input id="seed" placeholder="casuale"> <span class="note">stesso seme = stesso mescolamento</span></span>
+      </div>
+      <p class="note">Automatico: preparazione, fasi, pescata, Evocazione Normale e tributi, Suprema, coperture, attacchi, blocchi, danni, vittoria.
+      Manuale: gli effetti delle carte (usa i pulsanti Sposta, Modifica ATK/DEF, Segnalini, Token, LP).</p>
+      <div class="footer">${hasSave ? '<button data-act="closeModal">Torna alla partita</button>' : ''}
+        <button class="primary" data-act="start">Inizia</button></div></div>`;
+  }
+
+  function rulesModal() {
+    return `<div class="modal rules"><h2>Regole rapide</h2>
+      <h3>Turno</h3>Pescata → Preparazione → Principale 1 → Battaglia → Principale 2 → Fine. Chi inizia non pesca e non attacca al primo turno. Mano massima 7 a fine turno.
+      <h3>Evocazione</h3>1 Evocazione Normale per turno. Lv 1–4: nessun tributo · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello. Le Evocazioni Speciali avvengono solo per effetto.
+      <h3>Battaglia</h3>Attacchi il giocatore: chi difende sceglie se bloccare. I mostri in Difesa devono bloccare per primi. Ogni mostro attacca e blocca 1 volta per turno. Danni come in Yu-Gi-Oh.
+      <h3>Suprema</h3>Zona dedicata, massimo 3 ingressi per partita. Sceglie il bersaglio, non può essere bloccata, non attacca direttamente. In battaglia la distrugge solo un'altra Suprema (il danno al giocatore resta).
+      <h3>Catena</h3>Normale (solo nel tuo turno) · Rapida (Trappole, Magie Rapide) · Contro (risponde solo un'altra Contro). Le carte coperte si attivano dal turno dopo.
+      <h3>Nell'app</h3>Gli effetti delle carte li applicate voi con i pulsanti. "Annulla" torna indietro di un'azione. La partita si salva da sola nel browser.
+      <div class="footer"><button class="primary" data-act="closeModal">Chiudi</button></div></div>`;
+  }
+
+  function startGame() {
+    const seedText = $('#seed').value.trim();
+    const seed = seedText ? Array.from(seedText).reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) : (Math.random() * 2 ** 32) >>> 0;
+    state = E.newGame({ decks: [$('#d0').value, $('#d1').value], names: [$('#n0').value.trim() || 'Giocatore 1', $('#n1').value.trim() || 'Giocatore 2'], seed });
+    history = [];
+    ui.hotseat = $('#mode').value === 'hotseat';
+    ui.modal = null; ui.mode = null; ui.selected = null;
+    ui.viewer = state.active;
+    ui.pass = ui.hotseat ? state.active : null;
+    save();
+    render();
+  }
+
+  // ---------- eventi ----------
+  document.addEventListener('click', (ev) => {
+    const run = ev.target.closest('[data-run]');
+    if (run) { const fn = actionRegistry[+run.dataset.run]; if (fn) fn(); return; }
+
+    const act = ev.target.closest('[data-act]');
+    if (act) return onAct(act.dataset.act, act);
+
+    const lp = ev.target.closest('[data-lp]');
+    if (lp) return dispatch({ type: 'lp', player: ui.viewer, target: +lp.dataset.player, delta: +lp.dataset.lp });
+
+    const pile = ev.target.closest('[data-pile]');
+    if (pile) {
+      ui.modal = { kind: 'pile', player: +pile.dataset.player, zone: pile.dataset.pile };
+      return render();
+    }
+
+    const zoom = ev.target.closest('[data-zoom]');
+    if (zoom) { ui.selected = zoom.dataset.zoom; ui.modal = null; return render(); }
+
+    const cardEl = ev.target.closest('[data-uid]');
+    if (cardEl) return onCard(cardEl.dataset.uid);
+  });
+
+  document.addEventListener('keydown', (ev) => {
+    if (ev.target.matches('input') && ev.key === 'Enter' && ev.target.dataset.lpInput !== undefined) {
+      const v = parseInt(ev.target.value, 10);
+      if (v) dispatch({ type: 'lp', player: ui.viewer, target: +ev.target.dataset.lpInput, delta: v });
+    }
+    if (ev.key === 'Escape') { ui.mode = null; if (ui.modal && state) ui.modal = null; render(); }
+    if ((ev.ctrlKey || ev.metaKey) && ev.key === 'z' && !ev.target.matches('input')) { ev.preventDefault(); undo(); }
+  });
+
+  function onCard(uid) {
+    const c = state.cards[uid];
+    if (!c) return;
+    if (ui.mode && ui.mode.kind === 'tributes' && ui.mode.options.includes(uid)) {
+      const ch = ui.mode.chosen;
+      ui.mode.chosen = ch.includes(uid) ? ch.filter((u) => u !== uid) : ch.concat(uid);
+      return render();
+    }
+    if (ui.mode && ui.mode.kind === 'attackTarget' && ui.mode.options.includes(uid)) {
+      return dispatch({ type: 'attack', player: ui.viewer, attacker: ui.mode.attacker, target: uid });
+    }
+    ui.selected = uid;
+    render();
+  }
+
+  function onAct(name, el) {
+    switch (name) {
+      case 'next': return dispatch({ type: 'nextPhase', player: state.active });
+      case 'endturn': {
+        const startTurn = state.turn;
+        while (state.turn === startTurn && state.phase !== 'over') {
+          if (!dispatch({ type: 'nextPhase', player: state.active })) break;
+        }
+        return;
+      }
+      case 'undo': return undo();
+      case 'view':
+        ui.hotseat = !ui.hotseat;
+        ui.pass = null; ui.viewer = desiredViewer();
+        save(); return render();
+      case 'rules': ui.modal = { kind: 'rules' }; return render();
+      case 'new': ui.modal = { kind: 'start' }; return render();
+      case 'closeModal': ui.modal = null; return render();
+      case 'start': return startGame();
+      case 'takeover': ui.viewer = ui.pass; ui.pass = null; ui.selected = null; save(); return render();
+      case 'draw': return dispatch({ type: 'draw', player: +el.dataset.player });
+      case 'shuffle': return dispatch({ type: 'shuffleDeck', player: +el.dataset.player, target: +el.dataset.player });
+      case 'token': return dispatch({ type: 'token', player: +el.dataset.player, tokenId: el.dataset.token, pos: 'def' });
+    }
+  }
+
+  // ---------- avvio ----------
+  function boot() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+      if (saved && saved.state && saved.state.version === 1) {
+        state = saved.state;
+        ui.hotseat = saved.hotseat;
+        ui.viewer = desiredViewer();
+        if (ui.hotseat && state.phase !== 'over') ui.pass = ui.viewer;
+        render();
+        toast('Partita ripresa dal salvataggio. "Nuova partita" per ricominciare.', true);
+        return;
+      }
+    } catch (_) { /* salvataggio illeggibile: si riparte */ }
+    // Nessuna partita: mostra la finestra di avvio sopra un tavolo vuoto.
+    state = E.newGame({ decks: Object.keys(DATA.decks).slice(0, 2).concat(Object.keys(DATA.decks)).slice(0, 2), seed: 1 });
+    ui.modal = { kind: 'start' };
+    render();
+    state = null;
+    $('#overlay').hidden = false;
+    $('#overlay').innerHTML = startModal();
+  }
+  boot();
+})();

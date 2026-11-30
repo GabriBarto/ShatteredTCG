@@ -1,0 +1,81 @@
+"""Esporta carte e mazzi per l'app di test (app/data.js).
+
+Uso (dalla cartella del progetto):
+    python tools/export_app.py
+
+Legge cards/cards.csv e decks/*.txt e scrive app/data.js, che l'app carica
+direttamente (funziona anche aprendo app/index.html con doppio clic).
+Le immagini sono quelle di output/cards/ (rigenerale con generate_cards.py).
+"""
+
+from __future__ import annotations
+
+import csv
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_deck as bd  # noqa: E402
+import generate_cards as gc  # noqa: E402
+
+OUT = gc.ROOT / "app" / "data.js"
+
+
+def to_int(value: str) -> int | None:
+    value = (value or "").strip()
+    return int(value) if value.lstrip("-").isdigit() else None
+
+
+def main() -> int:
+    with gc.CSV_PATH.open(encoding="utf-8-sig", newline="") as fh:
+        rows = list(csv.DictReader(fh, delimiter=";"))
+
+    cards = {}
+    for r in rows:
+        cards[r["id"]] = {
+            "id": r["id"],
+            "name": r["nome"],
+            "kind": r["tipo_carta"],
+            "subtype": r.get("sottotipo", "").strip(),
+            "archetype": r["archetipo"].strip(),
+            "servant": r["servitore"].strip().lower() in ("si", "sì", "yes", "true", "1"),
+            "attribute": r["attributo"].strip(),
+            "type": r["tipo_mostro"].strip(),
+            "level": to_int(r["livello"]),
+            "atk": to_int(r["atk"]),
+            "def": to_int(r["def"]),
+            "text": r["testo"].replace("\\n", "\n"),
+            "flavor": r["flavor"].strip(),
+            "image": f"../output/cards/{r['id']}.png",
+        }
+
+    decks = {}
+    for path in sorted((gc.ROOT / "decks").glob("*.txt")):
+        sections = bd.parse_deck(path)
+        errors = bd.validate(sections, {r["id"]: r for r in rows})
+        if errors:
+            print(f"ERRORE {path.name}: " + "; ".join(errors))
+            return 1
+        title = path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+        decks[path.stem] = {
+            "name": title,
+            "main": [cid for cid, n in sections["mazzo"].items() for _ in range(n)],
+            "territories": list(sections["territori"]),
+            "tokens": list(sections["token"]),
+        }
+
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(
+        "// Generato da tools/export_app.py: non modificare a mano.\n"
+        "window.SHATTERED_DATA = "
+        + json.dumps({"cards": cards, "decks": decks}, ensure_ascii=False, indent=1)
+        + ";\n",
+        encoding="utf-8",
+    )
+    print(f"Scritto {OUT.relative_to(gc.ROOT)}: {len(cards)} carte, {len(decks)} mazzi")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

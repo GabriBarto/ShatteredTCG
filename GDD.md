@@ -447,6 +447,7 @@ Note di design:
 | Fase | Strumento |
 |---|---|
 | Prototipo | **Screentop.gg** (tavolo virtuale online gratuito, regole applicate a mano). Carte caricate come **un foglio a griglia per mazzo** con `tools/export_screentop.py`. Guida: `docs/guida_screentop.md`. Scartati: Untap.gg (nessun supporto confermato alle carte personalizzate), PlayingCards.io (caricamento carta per carta poco affidabile) |
+| App di test | **Tavolo di prova** in `app/` (browser, stesso PC, regole base automatiche, effetti manuali). Guida: `docs/guida_app.md`. Pensata per diventare online: motore separato, azioni JSON |
 | Campo | `tools/generate_board.py` → `output/campo.png` |
 | Mazzi | `decks/*.txt` → `tools/build_deck.py` → `output/decks/<mazzo>/` |
 | Grafica | Segnaposto (testo e cornice) |
