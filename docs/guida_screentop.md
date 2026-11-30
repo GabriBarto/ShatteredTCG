@@ -53,18 +53,19 @@ Nella sezione **Assets** crea un asset per ogni riga di `info.txt`. **Il nome de
 
 ## 4. Il campo
 
-1. **Components** → crea un **Blank Tile** chiamato `Campo`, Rectangle **1200 × 800**.
+1. **Components** → crea un **Blank Tile** chiamato `Campo`, Rectangle **2160 × 1440** (a questa misura ogni zona disegnata è grande quanto una carta da 160 × 224).
 2. Nella sua variante: Front e Back Asset `Campo`, indice 1.
-3. Crea **1 oggetto** e posizionalo al centro: le carte ci vanno sopra.
+3. Crea **1 oggetto** dal Chest, in X 0 / Y 0, con **Locked: True**.
+4. Nell'elenco *Surface 1 → Objects*, il Campo deve stare **prima** degli oggetti che gli finiscono sopra (l'ordine dell'elenco è l'ordine di disegno).
 
 ## 5. Le mani private ✅
 
 1. **Components** → crea un **Blank Container** chiamato `Mano`, Rectangle **1000 × 256**.
 2. **Dropzones** → crea un dropzone **Anchor** con Components: `Mazzo Eroi`, `Mazzo Cattivi`.
 3. **Anchors** del dropzone → crea un anchor **Line**.
-4. **Objects** → crea 2 oggetti su *Surface 1*:
-   - il primo con **Seats: Seat 1** e **View Policy: Allow Seats**, sotto il campo;
-   - il secondo con **Seats: Seat 2** e **View Policy: Allow Seats**, sopra il campo.
+4. Crea 2 oggetti `Mano` dal **Chest** (il pulsante "+" in *Objects* non c'è: gli oggetti si creano dal Chest dopo aver fatto *Join*), poi in ognuno imposta:
+   - Mano#1: **Seats: Seat 1**, **View Policy** e **Interact Policy: Allow Seats**, X 0 / Y **880**;
+   - Mano#2: **Seats: Seat 2**, **View Policy** e **Interact Policy: Allow Seats**, X 0 / Y **−880**, Rotation **180**.
 
 Le carte in una Mano sono visibili solo a chi siede in quel posto.
 
@@ -72,10 +73,31 @@ Le carte in una Mano sono visibili solo a chi siede in quel posto.
 
 I punti vita usano **due contatori**: migliaia (0–15) e centinaia (000–950, a passi di 50). 6000 LP = `6` + `000`.
 
-1. **Components** → crea un **Counter** `LP Migliaia` con **Size 16** e asset `LP Migliaia`.
-2. Crea un **Counter** `LP Centinaia` con **Size 20** e asset `LP Centinaia`.
-3. Crea **2 oggetti** di ciascuno (uno per giocatore) e impostali su `6` e `000`.
+1. **Components** → crea un **Counter** `LP Migliaia` con **Size 16**, forma **128 × 64** e asset `LP Migliaia` nella variante.
+2. Crea un **Counter** `LP Centinaia` con **Size 20**, forma **128 × 64** e asset `LP Centinaia`.
+3. Crea **2 oggetti** di ciascuno dal Chest. Il valore si chiama **State**: Migliaia su `6`, Centinaia su `0` (= "000").
 4. **Components** → crea un **Die** `Moneta` con **Sides 2** e asset `Moneta`; crea 1 oggetto.
+
+**Posizioni usate** (X / Y / Rotation):
+
+| Oggetto | Seat 1 | Seat 2 |
+|---|---|---|
+| LP Migliaia | −720 / 880 / 0 | 720 / −880 / 180 |
+| LP Centinaia | −590 / 880 / 0 | 590 / −880 / 180 |
+| Mazzo (45 carte, coperte) | 891 / 436 / 0 | −891 / −436 / 180 |
+| Territori + Token (7, scoperti) | 1250 / 436 / 0 | −1250 / −436 / 180 |
+| Moneta | 1180 / 0 / 0 | — |
+
+Per spostare tante carte insieme: in *Objects* seleziona tutto (casella in alto), clicca la **matita** (Update) e incolla uno script come questo, che usa il componente e il numero (`tag`) di ogni oggetto:
+
+```js
+export default function(object, index) {
+  const t = parseInt(object.tag);
+  if (object.component === "Mazzo Eroi") return t <= 45 ? {x: 891, y: 436, rotation: 0, state: "DOWN"} : {x: 1250, y: 436, rotation: 0, state: "UP"};
+  if (object.component === "Mazzo Cattivi") return t <= 45 ? {x: -891, y: -436, rotation: 180, state: "DOWN"} : {x: -1250, y: -436, rotation: 180, state: "UP"};
+  return {};
+}
+```
 
 > Esempio: 6000 − 1450 = 4550 → migliaia da 6 a 4, centinaia da 000 a 550.
 
