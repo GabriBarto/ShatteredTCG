@@ -299,14 +299,16 @@ Famiglie di carte che si supportano a vicenda, con un nome comune nel testo.
 ## 14. Set base (100 carte)
 
 ### Composizione per archetipo (22 carte diverse)
-| Tipo | Quantità |
-|---|---|
-| Creatura Suprema | 1 |
-| Servitori | 6 |
-| Altri mostri | 7 |
-| Magie | 4 |
-| Trappole | 3 |
-| Contro | 1 |
+Regola **variabile**: ogni archetipo ha **22 carte**, di cui **1 Creatura Suprema** e **6 Servitori** fissi. Le altre 15 si distribuiscono secondo l'identità dell'archetipo (con almeno 1 Contro).
+
+| Tipo | Eroi | Cattivi |
+|---|---|---|
+| Creatura Suprema | 1 | 1 |
+| Servitori | 6 | 6 |
+| Altri mostri | 7 | 5 |
+| Magie | 4 | 2 |
+| Trappole | 3 | 7 |
+| Contro | 1 | 1 |
 
 ### Fase 1: Mondo dei Supereroi (66 carte)
 | Cosa | Carte |
@@ -380,6 +382,45 @@ Note di design:
 
 **[DA TESTARE]** Leone di Cromo (Evocazione gratuita con la Suprema in campo), velocità del motore di ricerca (Scudiero + Falco + Gufo + Chiamata + Giuramento).
 
+### Archetipo Cattivi (completo, 22 carte + 2 Territori)
+
+Tutte le carte sono in `cards/cards.csv` (CATT-001…022, CATT-T01/T02, CATT-TK1).
+
+**Identità:** archetipo **a Trappole**. Il campo sembra vuoto, ma ogni carta coperta è una minaccia: punisce le mosse dell'avversario nel suo turno, ricicla le Trappole usate e chiude la partita con pochi mostri grossi. Creature non umane di tema **misto**: animali predatori, robot corrotti, demoni, alieni. Attributo **Oscurità** quasi ovunque; unica eccezione il *Demone dalla Maschera Dorata* (Luce, considerato anche "Eroe").
+
+| Ruolo | Carte |
+|---|---|
+| Suprema | Kraken Sovrano, Signore delle Trame |
+| Servitori (Lv) | Ratto Informatore (2), Ragno Tessitore d'Inganni (3), Imp delle Fiamme Nere (4), Parassita Xenomorfo (1), Scorpione Carceriere (6), Drone Spia Corrotto (4) |
+| Altri mostri | Squalo d'Abisso (senza effetto), Mantide Sicaria, Demone dalla Maschera Dorata, Alieno Divoratore di Stelle, Robo-Despota X-0 |
+| Magie | Piano Diabolico, Covo Segreto (Rapida) |
+| Trappole | Rete d'Ombra, Ostaggio, Imboscata, Fossa dell'Abisso, Specchio Ingannatore, Sussurro Corruttore, Patto di Sangue |
+| Contro | Tradimento |
+| Territori | Prigione Orbitale, Pianeta Alveare (Token Larva) |
+
+Note di design:
+- **Regola chiave:** le Trappole hanno inneschi **vari** (evocazione, attivazione, blocco, Token, attacco, distruzione), così funzionano anche contro chi attacca poco come gli Eroi.
+- *Ragno Tessitore d'Inganni* riporta una Trappola dal Cimitero **in mano** (va poi coperta normalmente). Solo il *Kraken* permette di attivarne 1 nel turno in cui è coperta.
+- *Drone Spia Corrotto* è lo specchio della Robo-Sentinella: recupera la Suprema dall'esilio consumando Trappole.
+- *Covo Segreto* protegge dal punto debole dell'archetipo, cioè la rimozione delle carte coperte.
+- *Demone dalla Maschera Dorata* apre ai mazzi misti Eroi/Cattivi.
+
+### Confronto Eroi / Cattivi
+
+| Aspetto | Eroi | Cattivi |
+|---|---|---|
+| Identità | Resistono e proteggono | Tendono trappole e puniscono |
+| Forti nel… | proprio turno (costruiscono il muro) | turno avversario (scattano le Trappole) |
+| Campo tipico | molti mostri in Difesa e Token | pochi mostri, 3–5 carte coperte |
+| Vantaggio di carte | ricerche costanti | riciclo delle Trappole dal Cimitero |
+| La Suprema… | protegge gli alleati | potenzia le Trappole |
+| Punti vita | li guadagnano | li spendono |
+| Ritmo | inizio solido, chiusura lenta | inizio lento, chiusura esplosiva |
+| Punto debole | pochi danni, faticano a chiudere | carte coperte vulnerabili alla rimozione |
+| Difficoltà | facile | più difficile |
+
+**[DA TESTARE]** Specchio Ingannatore (metà ATK come danno), Tradimento (ruba la carta negata), Pianeta Alveare contro gli Eroi (Token senza blocco).
+
 ---
 
 ## 16. Produzione
@@ -405,5 +446,6 @@ Note per il futuro commerciale: le immagini generate con IA hanno uno status di 
 - [ ] Chi inizia nelle partite 2 e 3 dell'Al meglio di 3
 - [ ] Uso secondario delle copie di Suprema dopo il terzo ingresso
 - [x] Archetipo Eroi completo
-- [ ] Archetipo Cattivi, archetipo Elementali, Territori e carte generiche
+- [x] Archetipo Cattivi completo
+- [ ] Archetipo Elementali, Territori generici e carte generiche
 - [ ] Bilanciamento: scala statistiche, 6000 LP, effetto globale con 4 Territori nel 2 contro 2
