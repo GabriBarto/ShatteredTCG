@@ -1,6 +1,7 @@
 ASSET da creare (Assets > New asset). Il NOME deve essere identico.
 
   Mazzo Cattivi  mazzo_cattivi_ragnatela.jpg   Rows 6  Columns 10   (45 mazzo + 7 Territori/Token, dorso = cella 53)
+  Mazzo Elementali mazzo_elementali_convergenza.jpg   Rows 6  Columns 10   (45 mazzo + 7 Territori/Token, dorso = cella 53)
   Mazzo Eroi     mazzo_eroi_baluardo.jpg   Rows 6  Columns 10   (45 mazzo + 7 Territori/Token, dorso = cella 53)
   Campo          campo.jpg            Rows 1  Columns 1
   LP Migliaia    lp_migliaia.png      Rows 4  Columns 4   (16 valori: 0..15)

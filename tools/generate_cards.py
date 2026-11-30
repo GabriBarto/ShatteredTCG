@@ -43,6 +43,10 @@ ATTRIBUTE_COLORS = {
     "Luce": "#F2CF3A",
     "Oscurità": "#4B2D6E",
 }
+ATTRIBUTE_ABBR = {
+    "Fuoco": "Fu", "Acqua": "Ac", "Terra": "Te", "Aria": "Ar", "Luce": "Lu", "Oscurità": "Os",
+    "Tutti": "Tu", "A scelta": "?",
+}
 LABELS = ("Evocazione", "Resurrezione", "Personale", "Globale", "Costo")
 TYPE_LABEL = {"Suprema": "Creatura Suprema"}
 
@@ -165,8 +169,8 @@ def render(card: dict) -> Image.Image:
         cx, cy = name_box[2] - 14 - badge_r, (name_box[1] + name_box[3]) // 2
         draw.ellipse((cx - badge_r, cy - badge_r, cx + badge_r, cy + badge_r),
                      fill=ATTRIBUTE_COLORS.get(attr, "#999999"), outline="#222222", width=2)
-        initial = attr[0].upper()
-        f = font("bold", 26)
+        initial = ATTRIBUTE_ABBR.get(attr, attr[:2])
+        f = font("bold", 22)
         draw.text((cx, cy), initial, font=f, fill="#111111" if attr == "Luce" else "#FFFFFF", anchor="mm")
         name_right = cx - badge_r - 10
     name_font = fit_font(draw, card["nome"], "bold", 38, 18, name_right - name_box[0] - 18)

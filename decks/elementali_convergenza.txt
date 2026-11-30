@@ -1,0 +1,44 @@
+# Mazzo Elementali: "La Convergenza"
+# Formato: <copie> <id>  (il resto della riga è solo un promemoria)
+
+[mazzo]
+2 ELEM-001  Avatar della Convergenza (Suprema)
+
+# Servitori (uno per elemento)
+3 ELEM-002  Salamandra di Brace (Fuoco, Lv3)
+3 ELEM-003  Ondina delle Maree (Acqua, Lv3)
+3 ELEM-004  Gnomo delle Radici (Terra, Lv4)
+3 ELEM-005  Silfide del Vento (Aria, Lv2)
+3 ELEM-006  Fuoco Fatuo (Luce, Lv1)
+1 ELEM-007  Ombra del Vuoto (Oscurità, Lv4)
+
+# Mostri grandi (uno per elemento)
+2 ELEM-008  Fenice Ardente (Fuoco, Lv7)
+1 ELEM-009  Leviatano Abissale (Acqua, Lv8)
+2 ELEM-010  Behemoth di Granito (Terra, Lv6)
+2 ELEM-011  Grifone delle Tempeste (Aria, Lv5)
+2 ELEM-012  Serafino Prismatico (Luce, Lv6)
+2 ELEM-013  Spettro dell'Eclisse (Oscurità, Lv5)
+
+# Magie
+3 ELEM-014  Convergenza Elementale
+2 ELEM-015  Eruzione
+2 ELEM-016  Marea Rigenerante
+1 ELEM-017  Ciclo degli Elementi
+1 ELEM-018  Prisma
+
+# Trappole
+2 ELEM-019  Muro di Pietra Viva
+1 ELEM-020  Vortice Reciproco
+2 ELEM-021  Esplosione Elementale
+
+# Contro
+2 ELEM-022  Equilibrio Spezzato
+
+[territori]
+1 ELEM-T01  Santuario dei Sei Venti
+1 ELEM-T02  Vulcano Sommerso
+1 GEN-T03   Cuore dell'Eclisse
+
+[token]
+4 ELEM-TK1  Token Scintilla

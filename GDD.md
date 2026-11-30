@@ -282,6 +282,12 @@ Famiglie di carte che si supportano a vicenda, con un nome comune nel testo.
 - Ruolo tipico: **cercare** la Suprema, **evocarla** e **resuscitarla** tramite tributo.
 - I Token **non sono mai** Servitori.
 
+### 12.4 Risonanza (parola chiave degli Elementali)
+- **Risonanza** = numero di **elementi diversi** tra i mostri che controlli (da 0 a 6).
+- Le carte la usano come **soglia** ("*Risonanza 3:* …") o come **moltiplicatore** ("300 danni per ogni punto della tua Risonanza").
+- Una carta "di tutti gli elementi" (Avatar della Convergenza) conta come **1 solo elemento**.
+- Il Token Scintilla ha l'elemento dichiarato quando viene Evocato.
+
 ---
 
 ## 13. Modalità 2 contro 2 (concettuale)
@@ -303,14 +309,14 @@ Famiglie di carte che si supportano a vicenda, con un nome comune nel testo.
 ### Composizione per archetipo (22 carte diverse)
 Regola **variabile**: ogni archetipo ha **22 carte**, di cui **1 Creatura Suprema** e **6 Servitori** fissi. Le altre 15 si distribuiscono secondo l'identità dell'archetipo (con almeno 1 Contro).
 
-| Tipo | Eroi | Cattivi |
-|---|---|---|
-| Creatura Suprema | 1 | 1 |
-| Servitori | 6 | 6 |
-| Altri mostri | 7 | 5 |
-| Magie | 4 | 2 |
-| Trappole | 3 | 7 |
-| Contro | 1 | 1 |
+| Tipo | Eroi | Cattivi | Elementali |
+|---|---|---|---|
+| Creatura Suprema | 1 | 1 | 1 |
+| Servitori | 6 | 6 | 6 |
+| Altri mostri | 7 | 5 | 6 |
+| Magie | 4 | 2 | 5 |
+| Trappole | 3 | 7 | 3 |
+| Contro | 1 | 1 | 1 |
 
 ### Fase 1: Mondo dei Supereroi (66 carte)
 | Cosa | Carte |
@@ -423,6 +429,36 @@ Note di design:
 
 **[DA TESTARE]** Specchio Ingannatore (metà ATK come danno), Tradimento (ruba la carta negata), Pianeta Alveare contro gli Eroi (Token senza blocco).
 
+### Archetipo Elementali (completo, 22 carte + 2 Territori)
+
+Tutte le carte sono in `cards/cards.csv` (ELEM-001…022, ELEM-T01/T02, ELEM-TK1).
+
+**Identità:** archetipo **a convergenza**: più elementi diversi controlli, più diventi forte (parola chiave **Risonanza**, §12.4). Stile combo e crescita: tanti mostri piccoli e diversi, poi mostri grossi e la Suprema. Spiriti della natura dei **6 elementi**, tipo di mostro di lavoro *Spirito*; un Servitore e un mostro grande per ogni elemento.
+
+| Elemento | Ruolo | Servitore (Lv) | Mostro grande (Lv) |
+|---|---|---|---|
+| Fuoco | danni diretti | Salamandra di Brace (3) | Fenice Ardente (7) |
+| Acqua | ricerca e recupero | Ondina delle Maree (3) | Leviatano Abissale (8) |
+| Terra | difesa, evocazioni extra | Gnomo delle Radici (4) | Behemoth di Granito (6) |
+| Aria | velocità, entra nel turno avversario | Silfide del Vento (2) | Grifone delle Tempeste (5) |
+| Luce | punti vita | Fuoco Fatuo (1) | Serafino Prismatico (6) |
+| Oscurità | Cimitero ed esilio | Ombra del Vuoto (4) | Spettro dell'Eclisse (5) |
+
+| Ruolo | Carte |
+|---|---|
+| Suprema | Avatar della Convergenza (tutti gli elementi; evocazione con Servitori di almeno 3 elementi, somma ≥ 10) |
+| Magie | Convergenza Elementale, Eruzione (Rapida), Marea Rigenerante, Ciclo degli Elementi, Prisma (Rapida) |
+| Trappole | Muro di Pietra Viva, Vortice Reciproco, Esplosione Elementale |
+| Contro | Equilibrio Spezzato (costo: un Elementale in campo, quindi abbassa la Risonanza) |
+| Territori | Santuario dei Sei Venti (Token Scintilla), Vulcano Sommerso |
+
+Note di design:
+- **Gnomo**, **Silfide** e **Fuoco Fatuo** permettono più mostri nello stesso turno: è il modo degli Elementali di aggirare "il tributo è l'Evocazione Normale".
+- *Ombra del Vuoto* è il Servitore "difficile" che recupera la Suprema dall'esilio.
+- Punto debole: le **rimozioni di massa** fanno crollare la Risonanza.
+
+**[DA TESTARE]** Gnomo + Fuoco Fatuo + Silfide (troppe evocazioni per turno?), Eruzione ad alta Risonanza, Grifone delle Tempeste (2 attacchi), Avatar con il Cimitero pieno.
+
 ---
 
 ### Territori generici (Fase 1: 3 su 3)
@@ -439,6 +475,7 @@ Note di design:
 |---|---|---|
 | `decks/eroi_baluardo.txt` | Eroi "Il Baluardo" (45: 29 mostri, 9 Magie, 5 Trappole, 2 Contro) | Metropoli Sospesa, Osservatorio Celeste, Rovine Fratturate |
 | `decks/cattivi_ragnatela.txt` | Cattivi "La Ragnatela" (45: 24 mostri, 5 Magie, 14 Trappole, 2 Contro) | Prigione Orbitale, Pianeta Alveare, Crocevia del Multiverso |
+| `decks/elementali_convergenza.txt` | Elementali "La Convergenza" (45: 29 mostri, 9 Magie, 5 Trappole, 2 Contro) | Santuario dei Sei Venti, Vulcano Sommerso, Cuore dell'Eclisse |
 
 `tools/build_deck.py` controlla le regole di costruzione e prepara le immagini per il tavolo virtuale.
 
@@ -473,5 +510,7 @@ Note per il futuro commerciale: le immagini generate con IA hanno uno status di 
 - [x] Archetipo Cattivi completo
 - [x] 3 Territori generici della Fase 1, 2 mazzi di prova, esportazione per Screentop.gg
 - [ ] Prima partita di prova e note di bilanciamento
-- [ ] 15 carte generiche della Fase 1, archetipo Elementali (Fase 2)
+- [x] Archetipo Elementali (Fase 2) completo
+- [ ] 15 carte generiche della Fase 1; 2 Territori generici e 8 carte generiche della Fase 2
+- [x] Mazzo di prova Elementali
 - [ ] Bilanciamento: scala statistiche, 6000 LP, effetto globale con 4 Territori nel 2 contro 2
