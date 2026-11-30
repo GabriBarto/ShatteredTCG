@@ -36,7 +36,7 @@ La partita **si salva da sola** nel browser: riaprendo la pagina riprende da dov
 
 - Preparazione: mescola, estrae 1 Territorio a caso dal pool di 3, lancia la moneta, 5 carte a testa, 6000 LP.
 - Fasi del turno e pescata (chi inizia non pesca e non attacca al primo turno).
-- **Evocazione Normale**: 1 per turno, tributi controllati (Lv 5–6: 1 tributo; Lv 7+: almeno 2 con somma dei livelli sufficiente).
+- **Evocazione Normale**: 1 per turno, tributi controllati (Lv 5–6: 1 tributo; Lv 7+: almeno 2 con somma dei livelli sufficiente). L'Evocazione con tributo **è** l'Evocazione Normale del turno: i mostri da tributare devono essere già in campo (da un turno precedente, da un'Evocazione Speciale o come Token). Se un pulsante è grigio, sotto compare il motivo.
 - **Suprema**: zona dedicata, contatore degli ingressi (massimo 3).
 - **Magie, Trappole, Contro**: coperte; Trappole e Magie Rapide coperte si attivano dal turno dopo; le Trappole non si attivano dalla mano.
 - **Cambio di posizione**: 1 volta per turno, non nel turno in cui il mostro è entrato.

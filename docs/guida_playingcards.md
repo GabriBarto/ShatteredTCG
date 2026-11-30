@@ -95,7 +95,7 @@ Premi **Finish** per uscire dalla modalità modifica. Poi, dal pannello **Room O
 
 **Turno:** Pescata → Preparazione (effetti di inizio turno, Token dei Territori) → Principale 1 → Battaglia → Principale 2 → Fine (mano massimo 7). Chi inizia non pesca e non attacca al primo turno.
 
-**Evocazione:** 1 Evocazione Normale per turno. Lv 1–4 senza tributi · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello.
+**Evocazione:** 1 Evocazione Normale per turno (l'Evocazione con tributo conta come quella del turno). Lv 1–4 senza tributi · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello.
 
 **Battaglia:**
 - Attacchi **il giocatore**; chi difende sceglie se e con chi bloccare.

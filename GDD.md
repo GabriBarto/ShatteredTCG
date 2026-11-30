@@ -129,6 +129,8 @@ Un mazzo senza Suprema **non riceve compensazioni**: il suo vantaggio è avere s
 
 Non esiste il mana. Il modello è quello di Yu-Gi-Oh: **1 Evocazione Normale per turno** (anche coperta in difesa). Le Evocazioni Speciali avvengono tramite effetti.
 
+**L'Evocazione con tributo è l'Evocazione Normale del turno** (decisione confermata il 30/11/2026): non si può evocare un mostro e tributarlo nello stesso turno per evocarne uno più forte. I tributi devono essere già in campo da un turno precedente, oppure arrivati tramite Evocazione Speciale o Token.
+
 | Livello | Requisito |
 |---|---|
 | 1–4 | nessun tributo |

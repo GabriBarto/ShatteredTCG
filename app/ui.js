@@ -216,7 +216,7 @@
 
   // ---------- pannello laterale ----------
   function btn(label, action, opts = {}) {
-    const err = action ? can(action) : null;
+    const err = opts.disabledWhy || (action ? can(action) : null);
     const id = registerAction(action, opts.run);
     return `<button class="${opts.cls || ''}" data-run="${id}" ${err ? `disabled title="${esc(err)}"` : ''}>${label}</button>`;
   }
@@ -278,12 +278,14 @@
     const d = def(state.cards[m.uid]);
     const sum = m.chosen.reduce((n, u) => n + (def(state.cards[u]).level || 0), 0);
     const action = { type: 'normalSummon', player: ui.viewer, uid: m.uid, set: m.set, tributes: m.chosen };
+    const why = can(action);
     acts.innerHTML = `
       <div class="note">Evocazione di <b>${esc(d.name)}</b> (Livello ${d.level}): clicca i mostri da tributare.<br>
       ${d.level <= 6 ? 'Serve 1 tributo.' : `Servono almeno 2 tributi con somma dei livelli ≥ ${d.level}.`}<br>
       Scelti: ${m.chosen.length} · somma livelli: ${sum}</div>
       <div class="row">${btn(m.set ? 'Conferma (coperto)' : 'Conferma Evocazione', action, { cls: 'primary' })}
-      ${btn('Annulla', null, { run: () => { ui.mode = null; render(); } })}</div>`;
+      ${btn('Annulla', null, { run: () => { ui.mode = null; render(); } })}</div>
+      ${why ? `<div class="why">⚠ ${esc(why)}</div>` : ''}`;
   }
 
   function renderBlockPanel(acts) {
@@ -324,12 +326,16 @@
       const main = [];
       if (d.kind === 'Mostro') {
         const needs = (d.level || 0) >= 5;
+        // Motivo per cui l'Evocazione Normale non è possibile, a prescindere dai tributi.
+        const blocked = normalSummonBlocker(c);
+        const opt = (extra) => Object.assign(blocked ? { disabledWhy: blocked } : {}, extra);
         main.push(needs
-          ? btn('Evoca (tributi…)', null, { run: () => startTributes(c, false), cls: 'primary' })
+          ? btn('Evoca (tributi…)', null, opt({ run: () => startTributes(c, false), cls: 'primary' }))
           : btn('Evoca in Attacco', { type: 'normalSummon', player: me, uid: c.uid }, { cls: 'primary' }));
         main.push(needs
-          ? btn('Posiziona coperto (tributi…)', null, { run: () => startTributes(c, true) })
+          ? btn('Posiziona coperto (tributi…)', null, opt({ run: () => startTributes(c, true) }))
           : btn('Posiziona coperto', { type: 'normalSummon', player: me, uid: c.uid, set: true }));
+        if (blocked) main.push(`<div class="why">⚠ ${esc(blocked)}</div>`);
       }
       if (d.kind === 'Suprema') main.push(btn('Evoca nella Zona Suprema', { type: 'specialSummon', player: me, uid: c.uid }, { cls: 'primary' }));
       if (d.kind === 'Magia') main.push(btn('Attiva', { type: 'activate', player: me, uid: c.uid }, { cls: 'primary' }));
@@ -388,7 +394,16 @@
       .map(([to, label]) => btn(label, { type: 'move', player: me, uid: c.uid, to }, { cls: 'small' }));
   }
 
+  // Errore dell'Evocazione Normale che NON dipende dai tributi scelti (fase, turno, già usata...).
+  function normalSummonBlocker(c) {
+    const err = can({ type: 'normalSummon', player: ui.viewer, uid: c.uid, tributes: [] });
+    if (!err || /tribut/i.test(err)) return null;
+    return err;
+  }
+
   function startTributes(c, set) {
+    const blocked = normalSummonBlocker(c);
+    if (blocked) { toast(blocked); return; }
     const options = state.players[ui.viewer].monsters.filter(Boolean);
     if (!options.length) { toast('Non hai mostri da tributare nelle zone Mostro.'); return; }
     ui.mode = { kind: 'tributes', uid: c.uid, set, chosen: [], options };
@@ -480,7 +495,7 @@
   function rulesModal() {
     return `<div class="modal rules"><h2>Regole rapide</h2>
       <h3>Turno</h3>Pescata → Preparazione → Principale 1 → Battaglia → Principale 2 → Fine. Chi inizia non pesca e non attacca al primo turno. Mano massima 7 a fine turno.
-      <h3>Evocazione</h3>1 Evocazione Normale per turno. Lv 1–4: nessun tributo · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello. Le Evocazioni Speciali avvengono solo per effetto.
+      <h3>Evocazione</h3>1 Evocazione Normale per turno: l'Evocazione con tributo conta come quella del turno, quindi i tributi devono essere già in campo. Lv 1–4: nessun tributo · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello. Le Evocazioni Speciali avvengono solo per effetto.
       <h3>Battaglia</h3>Attacchi il giocatore: chi difende sceglie se bloccare. I mostri in Difesa devono bloccare per primi. Ogni mostro attacca e blocca 1 volta per turno. Danni come in Yu-Gi-Oh.
       <h3>Suprema</h3>Zona dedicata, massimo 3 ingressi per partita. Sceglie il bersaglio, non può essere bloccata, non attacca direttamente. In battaglia la distrugge solo un'altra Suprema (il danno al giocatore resta).
       <h3>Catena</h3>Normale (solo nel tuo turno) · Rapida (Trappole, Magie Rapide) · Contro (risponde solo un'altra Contro). Le carte coperte si attivano dal turno dopo.
