@@ -1,0 +1,409 @@
+# ShatteredTCG — Game Design Document
+
+> Nome provvisorio. Versione 0.1 — 30/11/2026.
+> Questo documento raccoglie le decisioni prese finora. Tutto ciò che è marcato **[DA TESTARE]** o **[APERTO]** è un punto di partenza, non una regola definitiva.
+
+---
+
+## 1. Visione
+
+Un gioco di carte collezionabili **1 contro 1** ispirato allo Yu-Gi-Oh "classico": effetti intriganti, archetipi, Trappole che ribaltano la partita. Rifiuta però i mazzi che "giocano da soli" e il campo illimitato.
+
+Due meccaniche lo rendono unico:
+
+- **Territorio**: ogni partita si gioca su un frammento di mondo estratto a caso, diverso ogni volta.
+- **Creatura Suprema**: una creatura unica e potentissima, immune alla distruzione in battaglia tranne che contro un'altra Suprema, resuscitabile solo dai suoi Servitori.
+
+| Aspetto | Decisione |
+|---|---|
+| Formato | Prima digitale, progettato per essere stampabile |
+| Giocatori | 1 contro 1 (2 contro 2 solo concettuale, vedi §13) |
+| Durata | 12–30 minuti a partita |
+| Modalità | Partita Veloce (singola) e Al meglio di 3 |
+| Pubblico | Giocatori occasionali ed esperti |
+| Complessità | 3/5 |
+| Componenti | Carte, segnalini, una moneta |
+| Obiettivo | Progetto personale da provare con amici; possibile videogioco commerciale |
+
+---
+
+## 2. Lore (cornice)
+
+Il **Multiverso si sta frantumando**. I frammenti dei mondi (i **Territori**) collidono tra loro.
+
+Il giocatore è un **Esploratore del Multiverso**, inviato dalla **Creatura Suprema** di un mondo o di un archetipo per garantire la sopravvivenza dei suoi **Servitori**, che a loro volta combattono al suo fianco.
+
+- Gli Esploratori **senza Suprema** sono *esploratori liberi* o *mercenari*: un'identità narrativa a sé, da sviluppare in futuro.
+- L'Esploratore **non è una carta**: esiste solo nella lore.
+- Tono: **multi-mondo**. Ogni mondo ha il suo stile.
+
+**Mondi del set base**
+1. **Mondo dei Supereroi**: Eroi e Cattivi, tutti **non umani**.
+2. **Mondo Elementale**: creature elementali.
+
+**[APERTO]** Nome del gioco, nomi definitivi dei tipi di carta (Territorio, Suprema, Servitore, Contro…), storia dei mondi. Vanno evitati i marchi altrui (per esempio "Synchro", "Duel Monsters", "Planeswalker").
+
+---
+
+## 3. Mazzo e costruzione
+
+| Regola | Valore |
+|---|---|
+| Mazzo principale | minimo **45**, massimo **70** carte |
+| Copie per carta | massimo **3** |
+| Creatura Suprema | opzionale; se presente, **un solo nome**, massimo **2 copie** |
+| Carte Contro | massimo **2 nomi diversi**, 3 copie ciascuno |
+| Pool Territori | **3** Territori, in una zona separata dal mazzo |
+| Side deck | **15** carte (solo Al meglio di 3) |
+| Extra Deck | nessuno (vedi §14) |
+| Banlist | nessuna per ora |
+| Rarità | solo estetica |
+
+Un mazzo senza Suprema **non riceve compensazioni**: il suo vantaggio è avere slot liberi e nessun Servitore "obbligato".
+
+---
+
+## 4. Partita
+
+| Regola | Valore |
+|---|---|
+| Punti vita iniziali | **6000** |
+| Mano iniziale | **5** carte |
+| Limite della mano | **7** (si applica nella Fase Finale) |
+| Chi inizia | lancio della **moneta** |
+| Primo turno | chi inizia **non pesca** e **non attacca** |
+
+### Preparazione della partita
+1. Ogni giocatore mescola il mazzo principale.
+2. Ogni giocatore estrae **a caso 1 Territorio** dal suo pool di 3 e lo mette nella Zona Territorio. Gli altri 2 **escono dalla partita**.
+3. Lancio della moneta per decidere chi inizia.
+4. Ognuno pesca 5 carte.
+
+### Condizioni di vittoria
+- I punti vita dell'avversario scendono a **0**.
+- L'avversario deve pescare ma il suo **mazzo è vuoto**: perde.
+- **Vittorie alternative**: rarissime, stile Exodia. Possono arrivare da singole carte o Territori, ma devono essere lente e difficili.
+
+### Al meglio di 3
+- Tra una partita e l'altra si può scambiare carte con il **side deck** (15).
+- Il Territorio **già estratto** in una partita **non può essere estratto** nella partita successiva.
+- **[APERTO]** Chi inizia nelle partite 2 e 3 (per esempio sceglie chi ha perso).
+
+---
+
+## 5. Campo
+
+```
+ [Territorio]                [Suprema]
+ [M] [M] [M] [M] [M]    <- 5 zone Mostro
+ [S] [S] [S] [S] [S]    <- 5 zone Magia / Trappola / Contro
+ [Mazzo]  [Cimitero]  [Esilio]
+```
+
+- **5 zone Mostro**
+- **5 zone Magia/Trappola** (ci vanno anche le Contro)
+- **1 Zona Territorio**
+- **1 Zona Suprema**: la Suprema occupa solo questa, non una zona Mostro
+
+---
+
+## 6. Struttura del turno
+
+> Bozza **[DA TESTARE]**: le sottofasi verranno ampliate.
+
+1. **Fase di Pescata**: peschi 1 carta.
+2. **Fase di Preparazione**: si risolvono gli effetti "all'inizio del turno"; i Territori generano i Token.
+3. **Fase Principale 1**: evocazioni, Magie, carte coperte, cambi di posizione.
+4. **Fase di Battaglia**
+   1. Inizio
+   2. Dichiarazione degli attaccanti
+   3. Dichiarazione dei bloccanti
+   4. Calcolo dei danni
+   5. Fine
+5. **Fase Principale 2**
+6. **Fase Finale**: si applica il limite della mano (7).
+
+---
+
+## 7. Evocazione
+
+Non esiste il mana. Il modello è quello di Yu-Gi-Oh: **1 Evocazione Normale per turno** (anche coperta in difesa). Le Evocazioni Speciali avvengono tramite effetti.
+
+| Livello | Requisito |
+|---|---|
+| 1–4 | nessun tributo |
+| 5–6 | 1 tributo qualsiasi |
+| 7+ | **almeno 2 tributi**, con somma dei livelli **≥** al livello del mostro |
+
+- **Livello massimo: 15.** Sopra il 10 solo carte rarissime.
+- I **Token** sono mostri: si possono tributare e hanno livello 1–2.
+- Cambio di posizione: 1 volta per turno per mostro.
+
+### Scala delle statistiche [DA TESTARE]
+
+| Livello | ATK tipico |
+|---|---|
+| 1–4 | 1000–1800 (max 1900) |
+| 5–6 | 2000–2400 |
+| 7–8 | 2500–2800 |
+| 9–10 | 2800–3000 |
+| Supreme | 2800–3200 |
+| 11–15 | oltre 3000 (rarissime) |
+
+Con 6000 LP servono circa 4 colpi pieni di un livello 4 non bloccati per chiudere la partita.
+
+---
+
+## 8. Costi ed effetti
+
+Senza mana, gli effetti forti si pagano con:
+- **Punti vita** ("paga 1000 LP")
+- **Scarto** di carte dalla mano
+- **Tributo** di mostri dal campo
+- **Esilio** di carte dal cimitero
+- **Segnalini**: solo per alcuni archetipi
+
+Le limitazioni d'uso hanno **diciture standard e ben visibili**: `[1/turno]`, `[1/partita]`.
+Principio guida: effetti **comprensibili**, scritti in modo chiaro (lo stile di Magic).
+
+---
+
+## 9. Catena e velocità
+
+| Velocità | Cosa | Quando |
+|---|---|---|
+| **1 – Normale** | Magie normali, effetti dei mostri (salvo eccezioni scritte) | Solo nel proprio turno, mai in risposta |
+| **2 – Rapida** | Trappole, Magie Rapide, effetti marcati "Rapido" | In qualsiasi momento, anche in risposta |
+| **3 – Contro** | Carte Contro | In risposta; dopo una Contro risponde **solo un'altra Contro** |
+
+- La catena si risolve **dall'ultima carta alla prima**.
+- **Nessun limite** di lunghezza.
+- Niente regola del "perdere il tempismo".
+- Nel turno avversario rispondono Trappole, Magie Rapide e Contro; i mostri solo con effetti scritti come "Rapido".
+
+---
+
+## 10. Combattimento
+
+Un ibrido tra Yu-Gi-Oh e Magic.
+
+**Attacco e blocco**
+- L'attaccante dichiara un attacco **al giocatore**.
+- Il difensore sceglie **se e con cosa bloccare**.
+- I **mostri in Posizione di Difesa devono bloccare per primi**, finché ce ne sono di disponibili.
+- Il blocco con i mostri in Posizione di Attacco è **facoltativo**.
+- Ogni mostro **blocca 1 volta per turno**; ogni mostro **attacca 1 volta per turno**.
+- I mostri **coperti** che bloccano si scoprono.
+- Un attacco non bloccato infligge danno diretto pari all'ATK.
+- Innesco dedicato: **"Quando questa carta blocca"** (e "quando viene bloccata"), usabile negli effetti delle carte.
+
+**Calcolo dei danni (come Yu-Gi-Oh)**
+- **ATK contro ATK**: il più debole è distrutto e il suo controllore subisce la differenza. In caso di parità sono distrutti entrambi.
+- **ATK contro DEF**: se ATK > DEF, il difensore è distrutto senza danni. Se ATK < DEF, l'attaccante subisce la differenza. Se sono uguali non succede nulla.
+
+**La Suprema in battaglia** (ruling Yu-Gi-Oh)
+- **Sceglie direttamente il mostro bersaglio** e **non può essere bloccata**.
+- **Non può attaccare direttamente** il giocatore.
+- **Può bloccare.**
+
+---
+
+## 11. Tipi di carta
+
+> Nomi di lavoro, da rinominare quando ci sarà la lore.
+
+| Tipo | Note |
+|---|---|
+| **Mostro** | Livello, ATK/DEF, Attributo, Tipo. Può avere la parola chiave **Servitore**. |
+| **Magia** | Normale (velocità 1) o Rapida (velocità 2). |
+| **Trappola** | Si prepara coperta; si attiva dal turno successivo; velocità 2. |
+| **Contro** | Tipo a sé, velocità 3, **nega sempre** qualcosa (più o meno specifico). Si gioca **coperta** come una Trappola oppure **dalla mano** con un costo più alto. Formato del testo: `Costo: <costo base> (se attivata dalla mano: <costo aggiuntivo>).` |
+| **Territorio** | Vedi §12.1. |
+| **Creatura Suprema** | Vedi §12.2. |
+| **Token** | Mostro generato da effetti. Livello 1–2, tributabile, mai Servitore. |
+
+### Attributi (elementi universali)
+**Fuoco · Acqua · Terra · Aria · Luce · Oscurità.** Ogni mostro ne ha uno.
+
+### Tipi di mostro
+**[APERTO]** Lista di tipi stile Yu-Gi-Oh (Guerriero, Incantatore, Drago…). Nome di lavoro usato negli esempi: *Guardiano*.
+
+### Archetipi
+Famiglie di carte che si supportano a vicenda, con un nome comune nel testo.
+
+---
+
+## 12. Meccaniche distintive
+
+### 12.1 Territorio
+- Ogni giocatore ha un **pool di 3 Territori** in una zona separata. A inizio partita ne estrae **1 a caso**; gli altri escono dalla partita.
+- Ogni Territorio ha:
+  - un **effetto personale**, solo per il proprietario;
+  - un **effetto globale**, per tutti i giocatori.
+- È **fisso** per tutta la partita; solo **poche carte rare** possono modificarlo.
+- I Territori sono legati ad **archetipi** o a **tipi di mostro**. Esistono anche Territori **generici**.
+- Alcuni Territori **generano Token**. Quanti, come e quando dipende da ciascun Territorio. I Token sono generati solo per il proprietario.
+- Il Territorio **non genera risorse**.
+
+### 12.2 Creatura Suprema
+**Nel mazzo**
+- Opzionale. Se presente: **un solo nome**, massimo **2 copie**.
+- Sta nel mazzo principale e si pesca normalmente. I **Servitori** aiutano a cercarla.
+
+**Evocazione**
+- È la carta stessa a stabilire come si evoca, di solito tributando Servitori.
+- Va nella **Zona Suprema**. Non possono esserci due Supreme dello stesso giocatore in campo.
+
+**Regole speciali**
+- Conta come **mostro sul terreno** per gli effetti.
+- **Non può essere tributata.**
+- **Non può essere coperta.**
+- **Non può attaccare direttamente** il giocatore; sceglie il suo bersaglio e non può essere bloccata (§10).
+
+**Immunità** (come i Numeri di *Yu-Gi-Oh Zexal*)
+- È **immune alla distruzione in battaglia**, tranne che contro un'altra Suprema.
+- Se combatte contro un mostro più forte non è distrutta, ma il suo controllore **subisce comunque il danno**.
+- Tra due Supreme, in caso di parità sono **distrutte entrambe**.
+- Gli **effetti di distruzione funzionano** su di lei, come ogni altro effetto (rimando in mano, controllo, ecc.).
+- Se viene **esiliata**, può tornare solo tramite **Servitori con effetti appositi e difficili**.
+
+**Ingressi e resurrezione**
+- Massimo **3 ingressi in campo per partita** (1 evocazione + **2 resurrezioni**), **qualunque copia** venga usata.
+- Ogni ritorno in campo dopo il primo conta come resurrezione e **costa sempre**, qualunque sia la causa della morte.
+- Si resuscita **solo tramite i Servitori**, con una condizione specifica scritta su ogni Suprema.
+- **[APERTO]** Uso secondario delle copie rimaste dopo il terzo ingresso (proposta: scartarle per cercare un Servitore), da scrivere nelle regole.
+
+### 12.3 Servitori
+- **Parola chiave** sui mostri normali, non un tipo di carta.
+- Generici, ma ogni Suprema chiede Servitori con caratteristiche precise (livello, attributo, tipo…).
+- In futuro: carte che richiedono Servitori di **archetipi precisi**.
+- Ruolo tipico: **cercare** la Suprema, **evocarla** e **resuscitarla** tramite tributo.
+- I Token **non sono mai** Servitori.
+
+---
+
+## 13. Modalità 2 contro 2 (concettuale)
+
+> Solo nota di design. Si riprenderà più avanti.
+
+- Punti vita **separati**; la squadra perde quando cadono entrambi i giocatori.
+- Turni alternati: A1 → B1 → A2 → B2.
+- Ogni giocatore ha il **proprio campo**, non condiviso.
+- Si può attaccare **qualsiasi avversario**.
+- Le Trappole si possono attivare anche **per proteggere l'alleato**.
+- 4 Territori attivi: ognuno ha il suo effetto personale e valgono **tutti** gli effetti globali **[DA TESTARE]**.
+- **Regola di scrittura già da ora**: i testi dicono "un avversario" / "ogni avversario", mai "l'avversario".
+
+---
+
+## 14. Set base (100 carte)
+
+### Composizione per archetipo (22 carte diverse)
+| Tipo | Quantità |
+|---|---|
+| Creatura Suprema | 1 |
+| Servitori | 6 |
+| Altri mostri | 7 |
+| Magie | 4 |
+| Trappole | 3 |
+| Contro | 1 |
+
+### Fase 1: Mondo dei Supereroi (66 carte)
+| Cosa | Carte |
+|---|---|
+| Archetipo **Eroi** | 22 |
+| Archetipo **Cattivi** | 22 |
+| Territori Eroi + Cattivi (2 + 2) | 4 |
+| Territori generici | 3 |
+| Carte generiche | 15 |
+
+### Fase 2: Mondo Elementale (34 carte)
+| Cosa | Carte |
+|---|---|
+| Archetipo **Elementali** (un unico archetipo, con l'elemento come sotto-tipo; 1 Suprema) | 22 |
+| Territori Elementali | 2 |
+| Territori generici | 2 |
+| Carte generiche | 8 |
+
+**Totale: 100 carte**, di cui 11 Territori (6 di archetipo + 5 generici) e 23 generiche.
+
+### Future espansioni (idee)
+- Un **tipo di evocazione speciale originale** con una propria zona (l'equivalente di un Extra Deck).
+- Una Suprema per ogni elemento.
+- Archetipi per gli "esploratori liberi".
+
+---
+
+## 15. Carte di esempio
+
+Sono nel file `cards/cards.csv`; le immagini si generano con lo script.
+
+**Titano Solare, Ultimo Baluardo** — Creatura Suprema · Eroe · Luce · Guardiano · Livello 10 · ATK 3000 / DEF 2500
+- *Evocazione:* Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori "Eroe" con somma dei livelli ≥ 10.
+- *(1)* Gli altri mostri "Eroe" che controlli guadagnano 500 ATK.
+- *(2)* [1/turno, Rapido] Quando un mostro "Eroe" che controlli viene scelto come bersaglio da un effetto di un avversario: puoi pagare 1000 LP; questa carta diventa il nuovo bersaglio.
+- *Resurrezione:* Se questa carta è nel Cimitero: puoi tributare 2 Servitori "Eroe" con somma dei livelli ≥ 8; Evocala Specialmente nella tua Zona Suprema.
+
+**Scudiero dell'Alba** — Mostro · Servitore · Eroe · Luce · Guardiano · Livello 4 · ATK 1600 / DEF 1800
+- *(1)* [1/turno] Quando questa carta viene Evocata Normalmente: puoi aggiungere alla tua mano dal Mazzo 1 Creatura Suprema "Eroe".
+- *(2)* [1/turno] Se questa carta viene tributata per l'Evocazione o la Resurrezione di una Creatura Suprema "Eroe": peschi 1 carta.
+
+**Metropoli Sospesa** — Territorio · Eroe
+- *Personale:* [1/turno] Nella tua Fase di Preparazione, se controlli un numero di mostri minore o uguale a quello di un avversario: Evoca Specialmente 1 "Token Cittadino" (Luce · Livello 1 · ATK 0 / DEF 1000) in Posizione di Difesa.
+- *Globale:* Tutti i mostri in Posizione di Difesa guadagnano 300 DEF.
+
+**Token Cittadino** — Token · Luce · Livello 1 · ATK 0 / DEF 1000
+
+---
+
+### Archetipo Eroi (completo, 22 carte + 2 Territori)
+
+Tutte le carte sono in `cards/cards.csv` (EROE-001…022, EROE-T01/T02, EROE-TK1).
+
+**Identità:** archetipo **difensivo e protettivo**. Vince bloccando e contrattaccando, protegge i Cittadini (Token), sopravvive alla rimozione e punisce chi distrugge i suoi mostri. Creature **non umane** (animali, robot, costrutti). Attributo **Luce** per quasi tutte le carte; unica eccezione la *Pantera d'Argento* (Oscurità, l'"antieroe").
+
+| Ruolo | Carte |
+|---|---|
+| Suprema | Titano Solare |
+| Servitori (Lv) | Scudiero dell'Alba (4), Falco Vigilante (3), Golem Custode del Viale (5), Volpe Tessiluce (2), Leone di Cromo (6), Robo-Sentinella M-7 (4) |
+| Altri mostri | Tartaruga Bastione, Pantera d'Argento, Gufo Archivista, Rinoceronte Ariete, Ape Soccorritrice, Drago di Vetro Prismatico, Colosso Aurora |
+| Magie | Chiamata all'Alba, Evacuazione Eroica (Rapida), Giuramento del Baluardo, Ritorno all'Alba |
+| Trappole | Muro di Luce, Contrattacco Eroico, Ultima Linea |
+| Contro | Veto della Giustizia |
+| Territori | Metropoli Sospesa, Osservatorio Celeste |
+
+Note di design:
+- *Robo-Sentinella M-7* è il Servitore "difficile" che recupera la Suprema dall'esilio (1/partita, conta come resurrezione).
+- *Chiamata all'Alba* cerca Servitori di Livello ≤ 4 senza condizioni; *Giuramento del Baluardo* ne cerca uno di qualsiasi livello ma richiede di mostrare la Suprema, poi si rimescola il Mazzo.
+- *Contrattacco Eroico* rimanda in mano (non distrugge) e costa 1000 LP: funziona anche contro una Suprema, il cui ritorno conta come uno dei 3 ingressi.
+- *Osservatorio Celeste*: premia chi blocca bene (+500 LP), ma il primo attacco di ogni turno è imbloccabile per tutti.
+
+**[DA TESTARE]** Leone di Cromo (Evocazione gratuita con la Suprema in campo), velocità del motore di ricerca (Scudiero + Falco + Gufo + Chiamata + Giuramento).
+
+---
+
+## 16. Produzione
+
+| Fase | Strumento |
+|---|---|
+| Prototipo | **Untap.gg** (tavolo virtuale online, regole applicate a mano) |
+| Grafica | Segnaposto (testo e cornice) |
+| Dati delle carte | `cards/cards.csv`, la fonte unica di verità |
+| Immagini | `tools/generate_cards.py` → `output/cards/*.png` |
+| Lingua | Italiano; il CSV ha una colonna `id` stabile per le future traduzioni |
+| Dopo i test | Tavolo digitale **automatizzato** online |
+
+Note per il futuro commerciale: le immagini generate con IA hanno uno status di copyright incerto. Per la versione commerciale conviene un illustratore.
+
+---
+
+## 17. Punti aperti
+
+- [ ] Nome del gioco e nomi definitivi dei tipi di carta
+- [ ] Lista dei tipi di mostro
+- [ ] Sottofasi definitive del turno
+- [ ] Chi inizia nelle partite 2 e 3 dell'Al meglio di 3
+- [ ] Uso secondario delle copie di Suprema dopo il terzo ingresso
+- [x] Archetipo Eroi completo
+- [ ] Archetipo Cattivi, archetipo Elementali, Territori e carte generiche
+- [ ] Bilanciamento: scala statistiche, 6000 LP, effetto globale con 4 Territori nel 2 contro 2
