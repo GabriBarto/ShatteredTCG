@@ -173,7 +173,7 @@ table([
     ["Pool di Territori", "<b>3</b> Territori diversi, tenuti a parte (non nel mazzo)."],
     ["Token", "Le carte Token che i tuoi effetti possono creare (es. Token Cittadino)."],
     ["Side deck", "<b>15</b> carte, solo nella modalità Al meglio di 3."],
-    ["Altro", "Una <b>moneta</b>, dei <b>segnalini</b>, qualcosa per segnare i Punti Vita."],
+    ["Altro", "Dei <b>segnalini</b> e qualcosa per segnare i Punti Vita."],
 ], [45 * mm, 125 * mm])
 
 h1("3. Costruire il mazzo")
@@ -195,7 +195,7 @@ table([
     ["Magia", "<b>Normale</b>: si gioca solo nel tuo turno. <b>Rapida</b>: in qualsiasi momento, anche in risposta."],
     ["Trappola", "Va prima <b>coperta</b>; si attiva dal turno successivo, anche nel turno avversario."],
     ["Contro", "Un tipo a sé: <b>nega</b> qualcosa. Si attiva in risposta; dopo una Contro può rispondere solo un'altra Contro."],
-    ["Territorio", "Il frammento su cui giochi: un effetto <b>Personale</b> (solo per te) e uno <b>Globale</b> (per tutti)."],
+    ["Territorio", "Il frammento su cui si gioca: <b>uno solo</b> per partita, condiviso. I suoi effetti valgono per <b>entrambi</b> i giocatori."],
     ["Token", "Mostro creato da un effetto. Se lascia il campo, scompare."],
 ], [38 * mm, 132 * mm])
 h2("Gli elementi")
@@ -211,7 +211,7 @@ h1("5. Il campo")
 p("Ogni giocatore ha davanti a sé:")
 bullets([
     "<b>5 zone Mostro</b> e <b>5 zone Magia/Trappola</b> (ci vanno anche le Contro);",
-    "<b>1 zona Territorio</b> e <b>1 Zona Suprema</b>;",
+    "<b>1 zona Territorio</b> e <b>1 Zona Suprema</b>. Il Territorio però è <b>uno solo per entrambi</b>: va nella zona di chi l'ha portato;",
     "il <b>Mazzo</b>, il <b>Cimitero</b> (carte usate o distrutte, scoperte) e l'<b>Esilio</b> (carte rimosse dal gioco).",
 ])
 image(ROOT / "output" / "campo.png", 165, "Il campo: in basso il tuo lato, in alto quello dell'avversario.")
@@ -219,8 +219,8 @@ image(ROOT / "output" / "campo.png", 165, "Il campo: in basso il tuo lato, in al
 h1("6. Preparare la partita")
 numbered([
     "Ognuno mescola il proprio mazzo.",
-    "Ognuno mescola a faccia in giù i suoi 3 Territori e ne gira <b>uno a caso</b>: va nella zona Territorio. Gli altri 2 escono dalla partita.",
-    "Si lancia la <b>moneta</b> per decidere chi inizia.",
+    "Si mescolano a faccia in giù i <b>6 Territori</b> dei due giocatori (3 a testa) e se ne gira <b>uno</b>: è il Territorio di <b>entrambi</b>. Gli altri 5 restano scoperti a lato del campo.",
+    "<b>Chi inizia:</b> se è uscito un tuo Territorio, sceglie l'avversario; se è uscito uno suo, scegli tu. Il campo favorisce chi l'ha portato, la scelta compensa.",
     "Ognuno pesca <b>5 carte</b>. Si parte con <b>6000 LP</b>.",
 ])
 
@@ -304,9 +304,10 @@ h2("Servitori")
 p("È una <b>parola chiave</b> di alcuni mostri. I Servitori cercano, evocano e resuscitano la Suprema. I Token non sono mai Servitori.")
 h2("Territori")
 bullets([
-    "<b>Personale:</b> vale solo per te (di solito con un limite [1/turno]).",
-    "<b>Globale:</b> vale per <b>tutti</b> i giocatori, anche per l'avversario.",
-    "Il Territorio resta in campo per tutta la partita: solo poche carte rare lo cambiano (es. <i>Sovrano Senza Mondo</i>).",
+    "In campo c'è <b>un solo Territorio</b>, e i suoi effetti valgono per <b>entrambi</b> i giocatori.",
+    "Gli effetti premiano uno <b>stile di gioco</b> (difesa, Trappole, Risonanza…): chi ha portato il Territorio di solito ne approfitta di più, ma anche l'avversario può usarlo.",
+    "Un effetto [1/turno] del Territorio lo può usare <b>ogni giocatore</b>, una volta nel proprio turno.",
+    "Il Territorio resta in campo per tutta la partita: solo poche carte rare lo cambiano con uno dei 5 a lato del campo (es. <i>Sovrano Senza Mondo</i>).",
 ])
 h2("Token")
 p("Sono mostri creati dagli effetti (es. Token Cittadino, Token Larva, Token Scintilla). Si possono tributare. Se lasciano il campo, scompaiono.")
@@ -351,13 +352,12 @@ table([
     ["Costo:", "Quello che paghi per attivare la carta (LP, scarti, tributi, esili). Si paga anche se poi l'effetto viene negato."],
     ["Evocazione:", "Come si mette in campo questa carta (Creature Supreme)."],
     ["Resurrezione:", "Come si riporta in campo la Suprema dal Cimitero."],
-    ["Personale / Globale", "Le due parti dell'effetto di un Territorio."],
     ["un avversario", "Uno qualsiasi dei tuoi avversari (pensato anche per il 2 contro 2)."],
 ], [38 * mm, 132 * mm])
 
 h1("Appendice · 2 contro 2 (sperimentale)")
 p("Punti Vita separati; la squadra perde quando cadono entrambi i giocatori. Turni alternati (A1 → B1 → A2 → B2), ognuno con il proprio campo. "
-  "Si può attaccare qualsiasi avversario e le Trappole possono proteggere l'alleato. Sono attivi tutti e 4 i Territori.")
+  "Si può attaccare qualsiasi avversario e le Trappole possono proteggere l'alleato. Il Territorio è uno solo, estratto dai 12 dei quattro giocatori; sceglie chi inizia la squadra che non l'ha portato.")
 
 p("<i>" + VERSION + " · Le regole possono cambiare dopo i test.</i>")
 

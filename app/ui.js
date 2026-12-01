@@ -297,6 +297,17 @@
       ${content}<span class="label">${label}</span><span class="count">${list.length}</span></div>`;
   }
 
+  // Token evocabili: quelli del mazzo e quelli nominati dal Territorio in campo (vale per tutti).
+  function tokenChoices(p) {
+    const ids = new Set(p.tokens);
+    const t = E.territoryOf(state);
+    if (t) {
+      const text = DATA.cards[state.cards[t].id].text || '';
+      for (const [id, d] of Object.entries(DATA.cards)) if (d.kind === 'Token' && text.includes(`"${d.name}"`)) ids.add(id);
+    }
+    return [...ids];
+  }
+
   function halfHtml(player, bottom) {
     const p = state.players[player];
     const mons = p.monsters.map((u, i) => slotHtml('monster', u, `Mostro ${i + 1}`)).join('');
@@ -304,7 +315,7 @@
     const rows = bottom
       ? `<div class="row-zones">${mons}</div><div class="row-zones">${sts}</div>`
       : `<div class="row-zones">${sts}</div><div class="row-zones">${mons}</div>`;
-    const tokens = p.tokens.map((id) => `<button class="small" data-act="token" data-player="${player}" data-token="${id}">+ ${esc(DATA.cards[id].name)}</button>`).join('');
+    const tokens = tokenChoices(p).map((id) => `<button class="small" data-act="token" data-player="${player}" data-token="${id}">+ ${esc(DATA.cards[id].name)}</button>`).join('');
     const info = `
       <div class="pinfo">
         <span class="name">${esc(p.name)}</span><span class="deck">${esc(p.deckName)}</span>
@@ -326,7 +337,7 @@
       </div>`;
     const field = `
       <div class="field">
-        <div class="side">${slotHtml('territory', p.territory, 'Territorio')}${slotHtml('suprema', p.suprema, 'Zona Suprema')}</div>
+        <div class="side">${slotHtml('territory', E.territoryOf(state), 'Territorio')}${slotHtml('suprema', p.suprema, 'Zona Suprema')}</div>
         <div class="rows">${rows}</div>
         <div class="side">${pileHtml(player, 'deck', 'Mazzo')}${pileHtml(player, 'gy', 'Cimitero')}${pileHtml(player, 'exile', 'Esilio')}</div>
       </div>`;
@@ -352,7 +363,7 @@
     const phases = E.PHASES.map((ph) => `<span class="phase${state.phase === ph ? ' current' : ''}">${E.PHASE_NAMES[ph]}</span>`).join('');
     const p = state.players[state.active];
     const over = state.phase === 'over';
-    const canAdvance = !over && ui.viewer === state.active && !state.battle;
+    const canAdvance = !over && state.phase !== 'setup' && ui.viewer === state.active && !state.battle;
     const o = ui.online;
     const canUndo = o && o.role === 'guest' ? o.canUndo : history.length > 0;
     const statusText = { connected: 'connesso', waiting: 'in attesa', disconnected: 'disconnesso', connecting: 'collegamento…', error: 'errore', starting: 'avvio…' };
@@ -553,10 +564,10 @@
     }
     if (c.zone === 'territory') {
       group('Territorio', [btn('Annuncia effetto', { type: 'announce', player: me, uid: c.uid })]);
-      const pool = state.players[c.ctrl].removedTerritories || [];
-      if (c.ctrl === me && pool.length) {
-        group('Cambia Territorio (per effetto, es. Sovrano Senza Mondo)', pool.map((id) =>
-          btn(`→ ${esc(DATA.cards[id].name)}`, { type: 'changeTerritory', player: me, target: c.ctrl, territoryId: id })));
+      const pool = state.territoryPool || [];
+      if (pool.length) {
+        group('Cambia Territorio (per effetto, es. Sovrano Senza Mondo)', pool.map((t) =>
+          btn(`→ ${esc(DATA.cards[t.id].name)} <span class="note">(di ${esc(state.players[t.owner].name)})</span>`, { type: 'changeTerritory', player: me, territoryId: t.id })));
       }
     }
 
@@ -615,12 +626,14 @@
       const name = state.players[ui.pass].name;
       const why = state.battle
         ? `${esc(state.players[1 - state.battle.defender].name)} ti sta attaccando: scegli se bloccare.`
+        : state.phase === 'setup' ? 'Devi scegliere chi inizia.'
         : (ui.pass === state.active ? 'È il tuo turno.' : 'Tocca a te guardare lo schermo.');
       el.innerHTML = `<div class="modal pass"><h2>Passa il PC a ${esc(name)}</h2><p>${why}</p>
         <button class="primary" data-act="takeover">Sono ${esc(name)}: mostra la mia mano</button></div>`;
       el.hidden = false;
       return;
     }
+    if (!ui.modal && state.phase === 'setup') { el.hidden = false; el.innerHTML = chooseFirstModal(); return; }
     if (!ui.modal) { el.hidden = true; el.innerHTML = ''; return; }
     el.hidden = false;
     if (ui.modal.kind === 'pile') el.innerHTML = pileModal();
@@ -628,6 +641,23 @@
     else if (ui.modal.kind === 'rules') el.innerHTML = rulesModal();
     else if (ui.modal.kind === 'online') el.innerHTML = onlineModal();
     else if (ui.modal.kind === 'feedback') el.innerHTML = feedbackModal();
+  }
+
+  function chooseFirstModal() {
+    const t = state.cards[E.territoryOf(state)];
+    const d = DATA.cards[t.id];
+    const chooser = state.players[state.chooser];
+    const owner = state.players[t.owner];
+    const card = `<div class="card" style="background-image:url('${esc(d.image)}');width:180px;height:252px;flex:none" data-zoom="${t.uid}" title="${esc(d.name)}"></div>`;
+    const info = `<p>È uscito <b>${esc(d.name)}</b>, il Territorio di <b>${esc(owner.name)}</b>: vale per entrambi.</p>
+      <p class="note">Il campo favorisce ${esc(owner.name)}, quindi ${esc(chooser.name)} sceglie chi inizia. Chi inizia non pesca e non attacca al primo turno.</p>`;
+    const mine = !ui.online || ui.online.seat === state.chooser;
+    const actions = mine && ui.viewer === state.chooser
+      ? `<button class="primary" data-act="chooseFirst" data-first="${state.chooser}">Inizio io (${esc(chooser.name)})</button>
+         <button class="primary" data-act="chooseFirst" data-first="${t.owner}">Inizia ${esc(owner.name)}</button>`
+      : `<p>⏳ ${esc(chooser.name)} sta scegliendo chi inizia…</p>`;
+    return `<div class="modal"><h2>Chi inizia?</h2>
+      <div style="display:flex;gap:18px;align-items:flex-start">${card}<div>${info}<div class="footer" style="justify-content:flex-start">${actions}</div></div></div></div>`;
   }
 
   function deckOptions(sel) {
@@ -774,6 +804,7 @@
 
   function rulesModal() {
     return `<div class="modal rules"><h2>Regole rapide</h2>
+      <h3>Territorio</h3>Ognuno porta 3 Territori: si mescolano tutti e 6 e se ne estrae 1, che vale per entrambi. Chi non l'ha portato sceglie chi inizia. Gli altri 5 restano a lato del campo, per le carte che cambiano Territorio.
       <h3>Turno</h3>Pescata → Preparazione → Principale 1 → Battaglia → Principale 2 → Fine. Chi inizia non pesca e non attacca al primo turno. Mano massima 7, controllata a fine turno (modificabile con − / + accanto a "Mano", es. Biblioteca Infinita: 5).
       <h3>Evocazione</h3>1 Evocazione Normale per turno: l'Evocazione con tributo conta come quella del turno, quindi i tributi devono essere già in campo. Lv 1–4: nessun tributo · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello. Le Evocazioni Speciali avvengono solo per effetto.
       <h3>Battaglia</h3>Attacchi il giocatore: chi difende sceglie se bloccare. I mostri in Difesa devono bloccare per primi. Ogni mostro attacca e blocca 1 volta per turno. Danni come in Yu-Gi-Oh.
@@ -875,6 +906,7 @@
       case 'sendFeedback': return submitFeedback();
       case 'skipFeedback': ui.modal = null; return render();
       case 'start': return startGame();
+      case 'chooseFirst': return dispatch({ type: 'chooseFirst', player: ui.viewer, first: +el.dataset.first });
       case 'takeover': ui.viewer = ui.pass; ui.pass = null; ui.selected = null; save(); return render();
       case 'draw': return dispatch({ type: 'draw', player: +el.dataset.player });
       case 'shuffle': return dispatch({ type: 'shuffleDeck', player: +el.dataset.player, target: +el.dataset.player });
@@ -886,7 +918,7 @@
   function boot() {
     try {
       const saved = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
-      if (saved && saved.state && saved.state.version === 1) {
+      if (saved && saved.state && saved.state.version === E.STATE_VERSION) {
         state = saved.state;
         ui.hotseat = saved.hotseat;
         ui.wasOver = state.phase === 'over';

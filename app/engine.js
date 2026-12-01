@@ -25,6 +25,8 @@
     zones: 5,
     maxSupremaEntries: 3,
   };
+  // Versione del formato della partita salvata (2 = un solo Territorio condiviso e scelta di chi inizia).
+  const STATE_VERSION = 2;
   const PHASES = ['draw', 'prep', 'main1', 'battle', 'main2', 'end'];
   const PHASE_NAMES = {
     setup: 'Preparazione partita', draw: 'Pescata', prep: 'Preparazione', main1: 'Principale 1',
@@ -195,10 +197,12 @@
     // ---------- nuova partita ----------
     function newGame(opts) {
       const s = {
-        version: 1, rng: (opts.seed >>> 0) || 1, nextUid: 1,
+        version: STATE_VERSION, rng: (opts.seed >>> 0) || 1, nextUid: 1,
         turn: 0, active: 0, first: 0, phase: 'setup', winner: null, battle: null,
+        chooser: null, territoryPool: [],
         log: [], cards: {}, players: [],
       };
+      const decks = [];
       for (let i = 0; i < 2; i++) {
         const deck = data.decks[opts.decks[i]] || fail(`Mazzo sconosciuto: ${opts.decks[i]}`);
         const name = (opts.names && opts.names[i]) || `Giocatore ${i + 1}`;
@@ -207,27 +211,34 @@
           deck: [], hand: [], gy: [], exile: [],
           monsters: Array(RULES.zones).fill(null), st: Array(RULES.zones).fill(null),
           territory: null, suprema: null, normalSummonUsed: false, supremaEntries: 0, handLimit: RULES.handLimit,
-          tokens: deck.tokens.slice(), removedTerritories: [],
+          tokens: deck.tokens.slice(),
         });
+        decks.push(deck);
         const p = s.players[i];
         for (const id of deck.main) p.deck.push(makeCard(s, id, i, 'deck'));
         shuffle(s, p.deck);
-        const pool = deck.territories.slice();
-        const chosen = pool.splice(Math.floor(random(s) * pool.length), 1)[0];
-        const tUid = makeCard(s, chosen, i, null);
-        s.cards[tUid].faceUp = true;
-        placeOnField(s, s.cards[tUid], i, 'territory');
-        p.removedTerritories = pool;
-        log(s, `${name} (${deck.name}) gioca sul Territorio "${db[chosen].name}".`);
+        log(s, `${name} gioca con "${deck.name}".`);
       }
-      const heads = random(s) < 0.5;
-      s.first = heads ? 0 : 1;
-      log(s, `Moneta: ${heads ? 'Testa' : 'Croce'}. Inizia ${s.players[s.first].name}.`);
-      for (let i = 0; i < 2; i++) for (let k = 0; k < RULES.startHand; k++) drawCard(s, i);
-      s.active = s.first;
-      s.turn = 1;
-      startTurn(s);
+      // Territorio: i 3 di ciascuno si mescolano insieme e se ne estrae 1, condiviso da entrambi.
+      // Gli altri restano scoperti a lato del campo (per gli effetti che cambiano Territorio).
+      const all = [];
+      for (let i = 0; i < 2; i++) for (const id of decks[i].territories) all.push({ id, owner: i });
+      shuffle(s, all);
+      const drawn = all.shift();
+      const tUid = makeCard(s, drawn.id, drawn.owner, null);
+      s.cards[tUid].faceUp = true;
+      placeOnField(s, s.cards[tUid], drawn.owner, 'territory');
+      s.territoryPool = all;
+      // Chi ha portato il Territorio estratto ha il campo a favore: l'avversario sceglie chi inizia.
+      s.chooser = other(drawn.owner);
+      log(s, `Territorio estratto: "${db[drawn.id].name}" (di ${s.players[drawn.owner].name}). ${s.players[s.chooser].name} sceglie chi inizia.`);
+      s.active = s.chooser;
       return s;
+    }
+
+    // Il Territorio in campo (uno solo, condiviso).
+    function territoryOf(s) {
+      return s.players.map((p) => p.territory).find(Boolean) || null;
     }
 
     // ---------- battaglia ----------
@@ -298,6 +309,20 @@
 
     // ---------- azioni ----------
     const handlers = {
+      // Chi non ha portato il Territorio estratto sceglie chi inizia.
+      chooseFirst(s, a) {
+        if (s.phase !== 'setup') fail('La partita è già iniziata.');
+        if (a.player !== s.chooser) fail(`Sceglie ${s.players[s.chooser].name} chi inizia.`);
+        if (a.first !== 0 && a.first !== 1) fail('Giocatore non valido.');
+        log(s, `${s.players[s.chooser].name} sceglie: inizia ${s.players[a.first].name}.`);
+        s.first = a.first;
+        s.active = a.first;
+        s.chooser = null;
+        for (let i = 0; i < 2; i++) for (let k = 0; k < RULES.startHand; k++) drawCard(s, i);
+        s.turn = 1;
+        startTurn(s);
+      },
+
       nextPhase(s, a) {
         if (a.player !== s.active) fail('Non è il tuo turno.');
         if (s.battle) fail('Prima risolvi l\'attacco in corso.');
@@ -480,26 +505,26 @@
         log(s, `${s.players[target].name} ${delta > 0 ? 'guadagna' : 'perde'} ${Math.abs(delta)} LP (ora ${s.players[target].lp}).`);
       },
 
-      // Sostituisce il Territorio con uno degli altri del pool (es. Sovrano Senza Mondo).
-      // Il Territorio sostituito torna fuori dal gioco, tra quelli del pool non in campo.
+      // Sostituisce il Territorio con uno di quelli a lato del campo (es. Sovrano Senza Mondo).
+      // Il Territorio sostituito va a lato del campo al suo posto.
       changeTerritory(s, a) {
-        const target = a.target ?? a.player;
-        const p = s.players[target];
-        const pool = p.removedTerritories || [];
-        const i = pool.indexOf(a.territoryId);
-        if (i < 0) fail('Quel Territorio non è nel pool di questo giocatore.');
-        const old = p.territory ? s.cards[p.territory] : null;
+        const pool = s.territoryPool || [];
+        const i = pool.findIndex((t) => t.id === a.territoryId);
+        if (i < 0) fail('Quel Territorio non è tra quelli a lato del campo.');
+        const entry = pool[i];
+        const oldUid = territoryOf(s);
+        const old = oldUid ? s.cards[oldUid] : null;
         if (old) {
           detach(s, old);
           delete s.cards[old.uid];
-          pool[i] = old.id;
+          pool[i] = { id: old.id, owner: old.owner };
         } else {
           pool.splice(i, 1);
         }
-        const uid = makeCard(s, a.territoryId, target, null);
+        const uid = makeCard(s, entry.id, entry.owner, null);
         s.cards[uid].faceUp = true;
-        placeOnField(s, s.cards[uid], target, 'territory');
-        log(s, `${p.name} cambia Territorio: ${old ? `"${def(old).name}" → ` : ''}"${db[a.territoryId].name}".`);
+        placeOnField(s, s.cards[uid], entry.owner, 'territory');
+        log(s, `${s.players[a.player].name} cambia Territorio: ${old ? `"${def(old).name}" → ` : ''}"${db[entry.id].name}".`);
       },
 
       handLimit(s, a) {
@@ -588,6 +613,7 @@
       const handler = handlers[action && action.type];
       if (!handler) fail(`Azione sconosciuta: ${action && action.type}`);
       if (state.phase === 'over' && !['move', 'lp'].includes(action.type)) fail('La partita è finita.');
+      if (state.phase === 'setup' && !['chooseFirst', 'concede'].includes(action.type)) fail('Prima bisogna scegliere chi inizia.');
       const s = JSON.parse(JSON.stringify(state));
       handler(s, action);
       return s;
@@ -601,8 +627,8 @@
     }
 
     return {
-      RULES, PHASES, PHASE_NAMES, RuleError,
-      newGame, apply, check,
+      RULES, PHASES, PHASE_NAMES, RuleError, STATE_VERSION,
+      newGame, apply, check, territoryOf,
       atkOf, defOf, handLimitOf, blockOptions: (s, p) => blockOptions(s, p),
       cardDef: (s, uid) => def(s.cards[uid]),
     };

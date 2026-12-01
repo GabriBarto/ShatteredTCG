@@ -22,7 +22,7 @@ Due meccaniche lo rendono unico:
 | Modalità | Partita Veloce (singola) e Al meglio di 3 |
 | Pubblico | Giocatori occasionali ed esperti |
 | Complessità | 3/5 |
-| Componenti | Carte, segnalini, una moneta |
+| Componenti | Carte, segnalini |
 | Obiettivo | Progetto personale da provare con amici; possibile videogioco commerciale |
 
 ---
@@ -53,7 +53,7 @@ Il giocatore è un **Esploratore del Multiverso**, inviato dalla **Creatura Supr
 | Copie per carta | massimo **3** |
 | Creatura Suprema | opzionale; se presente, **un solo nome**, massimo **2 copie** |
 | Carte Contro | massimo **2 nomi diversi**, 3 copie ciascuno |
-| Pool Territori | **3** Territori, in una zona separata dal mazzo |
+| Pool Territori | **3** Territori diversi, in una zona separata dal mazzo |
 | Side deck | **15** carte (solo Al meglio di 3) |
 | Extra Deck | nessuno (vedi §14) |
 | Banlist | nessuna per ora |
@@ -70,13 +70,13 @@ Un mazzo senza Suprema **non riceve compensazioni**: il suo vantaggio è avere s
 | Punti vita iniziali | **6000** |
 | Mano iniziale | **5** carte |
 | Limite della mano | **7** (si applica nella Fase Finale); alcuni effetti lo cambiano (es. Biblioteca Infinita: 5) |
-| Chi inizia | lancio della **moneta** |
+| Chi inizia | lo sceglie l'avversario di chi ha portato il Territorio estratto |
 | Primo turno | chi inizia **non pesca** e **non attacca** |
 
 ### Preparazione della partita
 1. Ogni giocatore mescola il mazzo principale.
-2. Ogni giocatore estrae **a caso 1 Territorio** dal suo pool di 3 e lo mette nella Zona Territorio. Gli altri 2 **escono dalla partita**.
-3. Lancio della moneta per decidere chi inizia.
+2. I 3 Territori di ciascuno (6 in tutto) si mescolano coperti e se ne estrae **1**: è il Territorio **di entrambi i giocatori**. Gli altri 5 restano **scoperti a lato del campo** (servono solo alle carte che cambiano Territorio).
+3. **Chi inizia:** se il Territorio estratto è tuo, sceglie l'avversario; se è dell'avversario, scegli tu. Il campo favorisce chi l'ha portato, la scelta compensa.
 4. Ognuno pesca 5 carte.
 
 ### Condizioni di vittoria
@@ -238,13 +238,13 @@ Famiglie di carte che si supportano a vicenda, con un nome comune nel testo.
 ## 12. Meccaniche distintive
 
 ### 12.1 Territorio
-- Ogni giocatore ha un **pool di 3 Territori** in una zona separata. A inizio partita ne estrae **1 a caso**; gli altri escono dalla partita.
-- Ogni Territorio ha:
-  - un **effetto personale**, solo per il proprietario;
-  - un **effetto globale**, per tutti i giocatori.
+- Ogni giocatore ha un **pool di 3 Territori** in una zona separata. A inizio partita i 6 Territori dei due giocatori si mescolano e se ne estrae **1**, **condiviso**: c'è un solo Territorio in campo. Gli altri 5 restano a lato del campo (vedi §4).
+- Gli effetti del Territorio valgono **per tutti i giocatori**: non esiste più l'effetto "personale" (cambio del 2026-12, su consiglio di un playtester).
+- Per mantenere l'identità degli archetipi, gli effetti sono **di parte**: premiano uno **stile di gioco** (difesa, Trappole, Risonanza, mostri grandi…), non un nome d'archetipo. Così chi ha portato il Territorio ne approfitta di più, ma anche l'avversario può usarlo.
+- Un effetto [1/turno] di un Territorio si usa una volta per turno **da ciascun giocatore**, nella propria Fase di Preparazione se lo dice il testo.
 - È **fisso** per tutta la partita; solo **poche carte rare** possono modificarlo.
 - I Territori sono legati ad **archetipi** o a **tipi di mostro**. Esistono anche Territori **generici**.
-- Alcuni Territori **generano Token**. Quanti, come e quando dipende da ciascun Territorio. I Token sono generati solo per il proprietario.
+- Alcuni Territori **generano Token** per **ogni giocatore che rispetta la condizione** (es. "controlla meno mostri del suo avversario").
 - Il Territorio **non genera risorse**.
 
 ### 12.2 Creatura Suprema
@@ -299,7 +299,7 @@ Famiglie di carte che si supportano a vicenda, con un nome comune nel testo.
 - Ogni giocatore ha il **proprio campo**, non condiviso.
 - Si può attaccare **qualsiasi avversario**.
 - Le Trappole si possono attivare anche **per proteggere l'alleato**.
-- 4 Territori attivi: ognuno ha il suo effetto personale e valgono **tutti** gli effetti globali **[DA TESTARE]**.
+- Territorio: 1 solo, estratto dai 12 dei quattro giocatori; sceglie chi inizia la squadra che non l'ha portato **[DA TESTARE]**.
 - **Regola di scrittura già da ora**: i testi dicono "un avversario" / "ogni avversario", mai "l'avversario".
 
 ---
@@ -358,9 +358,9 @@ Sono nel file `cards/cards.csv`; le immagini si generano con lo script.
 - *(1)* [1/turno] Quando questa carta viene Evocata Normalmente: puoi aggiungere alla tua mano dal Mazzo 1 Creatura Suprema "Eroe".
 - *(2)* [1/turno] Se questa carta viene tributata per l'Evocazione o la Resurrezione di una Creatura Suprema "Eroe": peschi 1 carta.
 
-**Metropoli Sospesa** — Territorio · Eroe
-- *Personale:* [1/turno] Nella tua Fase di Preparazione, se controlli un numero di mostri minore o uguale a quello di un avversario: Evoca Specialmente 1 "Token Cittadino" (Luce · Livello 1 · ATK 0 / DEF 1000) in Posizione di Difesa.
-- *Globale:* Tutti i mostri in Posizione di Difesa guadagnano 300 DEF.
+**Metropoli Sospesa** — Territorio · Eroe (vale per tutti)
+- *(1)* Tutti i mostri in Posizione di Difesa guadagnano 300 DEF.
+- *(2)* [1/turno] Nella Fase di Preparazione di ogni giocatore: se quel giocatore controlla meno mostri del suo avversario, Evoca Specialmente 1 "Token Cittadino" (Luce · Livello 1 · ATK 0 / DEF 1000) in Posizione di Difesa.
 
 **Token Cittadino** — Token · Luce · Livello 1 · ATK 0 / DEF 1000
 
@@ -472,8 +472,8 @@ Senza archetipo, utilizzabili in qualsiasi mazzo (ID `GEN-…`, tipo di mostro d
 
 **Creatura Suprema generica — GEN-024 Sovrano Senza Mondo** · Lv 10 · ATK 2800 / DEF 2600 · nessun elemento, nessun archetipo.
 - Evocazione: almeno 2 Servitori **di qualsiasi archetipo**, somma dei livelli ≥ 10.
-- (1) L'effetto Personale del tuo Territorio si usa **2 volte per turno**.
-- (2) [1/partita] Quando lascia il campo: puoi **sostituire il tuo Territorio** con uno degli altri 2 del pool (una delle "poche carte rare che modificano il Territorio").
+- (1) Finché la controlli, puoi usare **2 volte per turno** gli effetti [1/turno] del Territorio.
+- (2) [1/partita] Quando lascia il campo: puoi **sostituire il Territorio** con uno qualsiasi dei 5 a lato del campo (una delle "poche carte rare che modificano il Territorio"). Chi ha iniziato resta invariato.
 - Resurrezione: paga 1000 LP + 2 Servitori con somma ≥ 8.
 - Bilanciamento: statistiche più basse delle Supreme d'archetipo e resurrezione più cara, perché si può giocare in qualsiasi mazzo; non attiva il supporto d'archetipo ("Suprema Eroe", ecc.).
 
@@ -481,13 +481,17 @@ Senza archetipo, utilizzabili in qualsiasi mazzo (ID `GEN-…`, tipo di mostro d
 
 ### Territori generici (5)
 
-Fase 2: **GEN-T04 Biblioteca Infinita** (personale: pesca se hai 3 carte o meno; globale: mano massima 5) e **GEN-T05 Campo di Battaglia Eterno** (personale: 300 danni quando distruggi in battaglia; globale: +300 ATK ai mostri in Attacco). Fase 1:
+Tutti gli effetti valgono per entrambi i giocatori; la colonna "Premia" dice quale stile ne approfitta.
 
-| Id | Nome | Personale | Globale |
+| Id | Nome | Effetto | Premia |
 |---|---|---|---|
-| GEN-T01 | Crocevia del Multiverso | [1/turno] in Preparazione: metti in fondo al Mazzo 1 carta dalla mano e peschi 1 | chi Evoca Specialmente dal Cimitero paga 300 LP |
-| GEN-T02 | Rovine Fratturate | [1/turno] Evocazione Normale di un Lv 5–6 senza tributi, ATK dimezzato nel turno | i mostri Lv 7+ guadagnano 300 ATK |
-| GEN-T03 | Cuore dell'Eclisse | [1/partita] se la tua Suprema viene distrutta: peschi 2 | i mostri di Luce e Oscurità guadagnano 200 ATK |
+| GEN-T01 | Crocevia del Multiverso | [1/turno] in Preparazione: metti in fondo al Mazzo 1 carta dalla mano e peschi 1 · chi Evoca Specialmente dal Cimitero paga 300 LP | mazzi che cercano carte |
+| GEN-T02 | Rovine Fratturate | i mostri Lv 7+ guadagnano 300 ATK · [1/turno] Evocazione Normale di un Lv 5–6 senza tributi, ATK dimezzato nel turno | mostri grandi |
+| GEN-T03 | Cuore dell'Eclisse | i mostri di Luce e Oscurità guadagnano 200 ATK · quando una Suprema viene distrutta, il suo controllore pesca 1 | Suprema |
+| GEN-T04 | Biblioteca Infinita | mano massima 5 · [1/turno] in Preparazione: pesca 1 se hai 3 carte o meno | mazzi veloci |
+| GEN-T05 | Campo di Battaglia Eterno | i mostri in Attacco guadagnano 300 ATK · quando un mostro viene distrutto in battaglia, il suo controllore subisce 300 danni | mazzi aggressivi |
+
+**Territori d'archetipo** (vedi `cards/cards.csv`): Metropoli Sospesa (Difesa +300 DEF, Token Cittadino a chi ha meno mostri), Osservatorio Celeste (+500 LP a chi blocca senza perdere il mostro), Prigione Orbitale (Trappole attivabili nel turno in cui le copri, pagando 500 LP), Pianeta Alveare (i Token non bloccano, Token Larva a chi ha 2+ Trappole nel Cimitero), Santuario dei Sei Venti (cambio d'elemento, Token Scintilla con Risonanza 2+), Vulcano Sommerso (Fuoco e Acqua +300 ATK, 200 danni a chi perde un mostro in battaglia).
 
 ### Mazzi di prova
 

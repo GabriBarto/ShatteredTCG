@@ -365,7 +365,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Nella tua Fase di Preparazione, se controlli un numero di mostri minore o uguale a quello di un avversario: Evoca Specialmente 1 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.\nGlobale: Tutti i mostri in Posizione di Difesa guadagnano 300 DEF.",
+   "text": "(1) Tutti i mostri in Posizione di Difesa guadagnano 300 DEF.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se quel giocatore controlla meno mostri del suo avversario, Evoca Specialmente 1 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.",
    "flavor": "Una città strappata al suo mondo, che si rifiuta di cadere.",
    "image": "../output/cards/EROE-T01.png"
   },
@@ -381,7 +381,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Quando un mostro \"Eroe\" che controlli blocca un attacco e non viene distrutto: guadagni 500 LP.\nGlobale: Il primo attacco di ogni giocatore in ogni turno non può essere bloccato.",
+   "text": "[1/turno per giocatore] Quando un mostro blocca un attacco e non viene distrutto: il suo controllore guadagna 500 LP.",
    "flavor": "Da quassù si vede ogni colpo arrivare. Non tutti si possono fermare.",
    "image": "../output/cards/EROE-T02.png"
   },
@@ -765,7 +765,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Quando attivi una Trappola \"Cattivo\": infliggi 300 danni a ogni avversario.\nGlobale: Ogni volta che un giocatore attiva una Trappola, paga 200 LP.",
+   "text": "Ogni giocatore può attivare una Trappola nello stesso turno in cui l'ha coperta, pagando 500 LP.",
    "flavor": "Nessuno evade. Al massimo, cambia cella.",
    "image": "../output/cards/CATT-T01.png"
   },
@@ -781,7 +781,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Nella tua Fase di Preparazione, se nel tuo Cimitero ci sono 2 o più Trappole: Evoca Specialmente 1 \"Token Larva\" (Oscurità, Livello 2, ATK 500 / DEF 0).\nGlobale: I Token non possono bloccare.",
+   "text": "(1) I Token non possono bloccare.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se nel suo Cimitero ci sono 2 o più Trappole, Evoca Specialmente 1 \"Token Larva\" (Oscurità, Livello 2, ATK 500 / DEF 0).",
    "flavor": "",
    "image": "../output/cards/CATT-T02.png"
   },
@@ -813,7 +813,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Nella tua Fase di Preparazione: puoi mettere in fondo al Mazzo 1 carta dalla tua mano; se lo fai, peschi 1 carta.\nGlobale: Ogni volta che un giocatore Evoca Specialmente un mostro dal Cimitero, paga 300 LP.",
+   "text": "(1) [1/turno] Nella Fase di Preparazione di ogni giocatore: quel giocatore può mettere in fondo al Mazzo 1 carta dalla mano; se lo fa, pesca 1 carta.\n(2) Ogni volta che un giocatore Evoca Specialmente un mostro dal Cimitero, paga 300 LP.",
    "flavor": "Tutte le strade si incrociano qui. Nessuna torna indietro gratis.",
    "image": "../output/cards/GEN-T01.png"
   },
@@ -829,7 +829,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Puoi Evocare Normalmente 1 mostro di Livello 5 o 6 senza tributi; il suo ATK è dimezzato fino alla fine del turno.\nGlobale: I mostri di Livello 7 o superiore guadagnano 300 ATK.",
+   "text": "(1) I mostri di Livello 7 o superiore guadagnano 300 ATK.\n(2) [1/turno per giocatore] Ogni giocatore può Evocare Normalmente 1 mostro di Livello 5 o 6 senza tributi; il suo ATK è dimezzato fino alla fine del turno.",
    "flavor": "",
    "image": "../output/cards/GEN-T02.png"
   },
@@ -845,7 +845,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/partita] Quando la tua Creatura Suprema viene distrutta: peschi 2 carte.\nGlobale: Tutti i mostri di Luce e di Oscurità guadagnano 200 ATK.",
+   "text": "(1) Tutti i mostri di Luce e di Oscurità guadagnano 200 ATK.\n(2) Quando una Creatura Suprema viene distrutta: il suo controllore pesca 1 carta.",
    "flavor": "Dove la luce e l'ombra si toccano, il Multiverso trattiene il fiato.",
    "image": "../output/cards/GEN-T03.png"
   },
@@ -1213,7 +1213,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Nella tua Fase di Preparazione, se hai Risonanza 2 o più: Evoca Specialmente 1 \"Token Scintilla\" (Livello 1, ATK 0 / DEF 0, dell'elemento che dichiari) in Posizione di Difesa.\nGlobale: Una volta per turno, ogni giocatore può cambiare l'elemento di 1 mostro che controlla fino alla fine del turno.",
+   "text": "(1) [1/turno] Ogni giocatore può cambiare l'elemento di 1 mostro che controlla fino alla fine del turno.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se ha Risonanza 2 o più, Evoca Specialmente 1 \"Token Scintilla\" (Livello 1, ATK 0 / DEF 0, dell'elemento che dichiara) in Posizione di Difesa.",
    "flavor": "Qui il vento cambia direzione sei volte al minuto.",
    "image": "../output/cards/ELEM-T01.png"
   },
@@ -1229,7 +1229,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Quando un tuo mostro \"Elementale\" di Fuoco o Acqua distrugge un mostro in battaglia: peschi 1 carta.\nGlobale: Ogni volta che un mostro viene distrutto in battaglia, il suo controllore subisce 200 danni.",
+   "text": "(1) Tutti i mostri di Fuoco e di Acqua guadagnano 300 ATK.\n(2) Ogni volta che un mostro viene distrutto in battaglia, il suo controllore subisce 200 danni.",
    "flavor": "",
    "image": "../output/cards/ELEM-T02.png"
   },
@@ -1629,7 +1629,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Nella tua Fase di Preparazione, se hai 3 carte o meno in mano: peschi 1 carta.\nGlobale: Il limite di carte in mano è 5 invece di 7.",
+   "text": "(1) Il limite di carte in mano è 5 invece di 7.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se ha 3 carte o meno in mano, pesca 1 carta.",
    "flavor": "Ogni libro racconta un mondo che non esiste più.",
    "image": "../output/cards/GEN-T04.png"
   },
@@ -1645,7 +1645,7 @@ window.SHATTERED_DATA = {
    "level": null,
    "atk": null,
    "def": null,
-   "text": "Personale: [1/turno] Quando un tuo mostro distrugge un mostro in battaglia: infliggi 300 danni a un avversario.\nGlobale: Tutti i mostri in Posizione di Attacco guadagnano 300 ATK.",
+   "text": "(1) Tutti i mostri in Posizione di Attacco guadagnano 300 ATK.\n(2) Quando un mostro distrugge un mostro in battaglia: il controllore del mostro distrutto subisce 300 danni.",
    "flavor": "",
    "image": "../output/cards/GEN-T05.png"
   },
@@ -1661,7 +1661,7 @@ window.SHATTERED_DATA = {
    "level": 10,
    "atk": 2800,
    "def": 2600,
-   "text": "Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori di qualsiasi archetipo, con somma dei livelli 10 o più.\n(1) L'effetto Personale del tuo Territorio si può usare 2 volte per turno invece di 1.\n(2) [1/partita] Quando questa carta lascia il campo: puoi sostituire il tuo Territorio con uno degli altri 2 del tuo pool.\nResurrezione: Se questa carta è nel Cimitero: puoi pagare 1000 LP e tributare 2 Servitori con somma dei livelli 8 o più; Evocala Specialmente nella tua Zona Suprema.",
+   "text": "Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori di qualsiasi archetipo, con somma dei livelli 10 o più.\n(1) Finché controlli questa carta, puoi usare 2 volte per turno gli effetti [1/turno] del Territorio.\n(2) [1/partita] Quando questa carta lascia il campo: puoi sostituire il Territorio con uno qualsiasi dei Territori a lato del campo.\nResurrezione: Se questa carta è nel Cimitero: puoi pagare 1000 LP e tributare 2 Servitori con somma dei livelli 8 o più; Evocala Specialmente nella tua Zona Suprema.",
    "flavor": "Il suo mondo è finito. Ogni frammento è il suo regno.",
    "image": "../output/cards/GEN-024.png"
   }

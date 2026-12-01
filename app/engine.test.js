@@ -11,7 +11,12 @@ vm.runInNewContext(fs.readFileSync(path.join(__dirname, 'data.js'), 'utf8'), san
 const data = sandbox.window.SHATTERED_DATA;
 const E = createEngine(data);
 
-const game = (seed = 7) => E.newGame({ decks: ['eroi_baluardo', 'cattivi_ragnatela'], seed });
+const setup = (seed = 7) => E.newGame({ decks: ['eroi_baluardo', 'cattivi_ragnatela'], seed });
+// Partita già iniziata: chi sceglie decide di iniziare lui.
+const game = (seed = 7) => {
+  const s = setup(seed);
+  return E.apply(s, { type: 'chooseFirst', player: s.chooser, first: s.chooser });
+};
 const find = (s, pred) => Object.values(s.cards).find(pred);
 
 // Mette in mano al giocatore una carta con l'id dato (dal mazzo, o già in mano).
@@ -41,10 +46,11 @@ test('preparazione: 5 carte, Territorio, 6000 LP, niente pescata al primo turno'
   for (const p of s.players) {
     assert.strictEqual(p.hand.length, 5);
     assert.strictEqual(p.lp, 6000);
-    assert.ok(p.territory);
     assert.strictEqual(p.deck.length, 40);
-    assert.strictEqual(p.removedTerritories.length, 2);
   }
+  assert.ok(E.territoryOf(s));
+  assert.strictEqual(s.players.filter((p) => p.territory).length, 1);
+  assert.strictEqual(s.territoryPool.length, 5);
   assert.strictEqual(s.turn, 1);
   assert.strictEqual(s.phase, 'draw');
   assert.strictEqual(s.players[s.active].hand.length, 5);
@@ -216,19 +222,48 @@ test('partite salvate prima del limite modificabile: vale 7', () => {
   assert.match(E.check(s, { type: 'nextPhase', player: s.active }), /fino ad averne 7/);
 });
 
-test('cambia Territorio con uno del pool; quello vecchio torna nel pool', () => {
+test('Territorio unico: estratto dai 6, l\'avversario di chi l\'ha portato sceglie chi inizia', () => {
+  for (const seed of [1, 2, 3, 4, 5, 6]) {
+    const s = setup(seed);
+    const t = s.cards[E.territoryOf(s)];
+    const ids = [t.id, ...s.territoryPool.map((x) => x.id)].sort();
+    const decks = [...data.decks.eroi_baluardo.territories, ...data.decks.cattivi_ragnatela.territories].sort();
+    assert.deepStrictEqual(ids, decks);
+    assert.strictEqual(t.owner, 1 - s.chooser);
+    assert.strictEqual(s.phase, 'setup');
+    assert.strictEqual(s.active, s.chooser);
+    assert.strictEqual(s.turn, 0);
+  }
+});
+
+test('scelta di chi inizia: solo chi sceglie, una volta; prima non si gioca', () => {
+  let s = setup();
+  const chooser = s.chooser;
+  assert.match(E.check(s, { type: 'nextPhase', player: chooser }), /scegliere chi inizia/);
+  assert.match(E.check(s, { type: 'chooseFirst', player: 1 - chooser, first: 0 }), /sceglie/i);
+  s = E.apply(s, { type: 'chooseFirst', player: chooser, first: 1 - chooser });
+  assert.strictEqual(s.active, 1 - chooser);
+  assert.strictEqual(s.first, 1 - chooser);
+  assert.strictEqual(s.turn, 1);
+  assert.strictEqual(s.phase, 'draw');
+  assert.strictEqual(s.players[s.active].hand.length, 5);
+  assert.match(E.check(s, { type: 'chooseFirst', player: chooser, first: chooser }), /già iniziata/);
+});
+
+test('cambia Territorio con uno a lato del campo; quello vecchio va a lato', () => {
   let s = game();
-  const p = s.active;
-  const oldId = s.cards[s.players[p].territory].id;
-  const [next, other] = s.players[p].removedTerritories;
-  s = E.apply(s, { type: 'changeTerritory', player: p, territoryId: next });
-  const now = s.cards[s.players[p].territory];
-  assert.strictEqual(now.id, next);
+  const oldCard = s.cards[E.territoryOf(s)];
+  const next = s.territoryPool[0];
+  s = E.apply(s, { type: 'changeTerritory', player: s.active, territoryId: next.id });
+  const now = s.cards[E.territoryOf(s)];
+  assert.strictEqual(now.id, next.id);
+  assert.strictEqual(now.owner, next.owner);
   assert.strictEqual(now.zone, 'territory');
   assert.ok(now.faceUp);
-  assert.deepStrictEqual([...s.players[p].removedTerritories].sort(), [oldId, other].sort());
-  assert.strictEqual(Object.values(s.cards).filter((c) => c.zone === 'territory' && c.ctrl === p).length, 1);
-  assert.match(E.check(s, { type: 'changeTerritory', player: p, territoryId: 'EROE-001' }), /non è nel pool/);
+  assert.strictEqual(s.territoryPool.length, 5);
+  assert.ok(s.territoryPool.some((t) => t.id === oldCard.id && t.owner === oldCard.owner));
+  assert.strictEqual(Object.values(s.cards).filter((c) => c.zone === 'territory').length, 1);
+  assert.match(E.check(s, { type: 'changeTerritory', player: s.active, territoryId: 'EROE-001' }), /a lato del campo/);
 });
 
 test('Fine turno in un\'unica azione; bloccato dal limite di mano senza cambiare lo stato', () => {
