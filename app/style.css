@@ -135,8 +135,9 @@ a.button.primary { background: var(--gold); color: #111; border-color: var(--gol
 .cat-card.in-deck { outline: 3px solid var(--gold); outline-offset: 1px; }
 .cat-count { position: absolute; top: -8px; right: -8px; background: var(--gold); color: #111; font-weight: 800; border-radius: 999px; min-width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
 #deck-pane { background: var(--panel); border-left: 1px solid var(--line); padding: 10px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
-#hover-preview { min-height: 60px; }
-#hover-preview img { width: 100%; max-height: 38vh; object-fit: contain; border-radius: 10px; display: block; }
+#deck-pane > * { flex: none; }  /* niente restringimenti: se manca spazio la colonna scorre */
+#hover-preview { height: 34vh; min-height: 200px; display: flex; align-items: center; justify-content: center; text-align: center; }
+#hover-preview img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 10px; display: block; }
 #deck-name { font-size: 16px; font-weight: 700; }
 #deck-check .why, #deck-check .ok, #deck-check .warn { border-radius: 6px; padding: 5px 8px; font-size: 12.5px; margin-bottom: 4px; }
 #deck-check .why { color: #ffb3a7; background: #3a1d1a; border: 1px solid #6b2b23; }
