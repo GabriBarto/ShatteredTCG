@@ -69,7 +69,7 @@ Un mazzo senza Suprema **non riceve compensazioni**: il suo vantaggio è avere s
 |---|---|
 | Punti vita iniziali | **6000** |
 | Mano iniziale | **5** carte |
-| Limite della mano | **7** (si applica nella Fase Finale) |
+| Limite della mano | **7** (si applica nella Fase Finale); alcuni effetti lo cambiano (es. Biblioteca Infinita: 5) |
 | Chi inizia | lancio della **moneta** |
 | Primo turno | chi inizia **non pesca** e **non attacca** |
 
@@ -461,7 +461,20 @@ Note di design:
 
 ---
 
-### Territori generici (Fase 1: 3 su 3)
+### Carte generiche (complete: 23 carte + 5 Territori)
+
+Senza archetipo, utilizzabili in qualsiasi mazzo (ID `GEN-…`, tipo di mostro di lavoro *Viandante*). Tema comune: gli **esploratori liberi** (mazzi senza Suprema) e carte di supporto.
+
+| Fase | Mostri | Magie | Trappole | Contro |
+|---|---|---|---|---|
+| 1 (GEN-001…015) | Mercenario Errante, Cartografo dei Frammenti, Golem di Frammenti, **Servo Senza Padrone** (Servitore), Bestia del Varco (senza effetto), Custode dei Frammenti | Frammento di Ricordo, Squarcio Dimensionale (R), Tempesta di Frammenti, Ancoraggio, Riflesso del Multiverso (R) | Crollo del Varco, Eco Spezzata, Catene del Vuoto | Rifiuto del Multiverso |
+| 2 (GEN-016…023) | Chimera Instabile, Sentinella di Confine, **Mutaforma del Varco** (Servitore), Spirito Smarrito | Scambio di Frammenti, Ritorno al Varco (R), Patto dell'Esploratore Libero | Frattura Improvvisa | — |
+
+**[DA TESTARE]** Servo Senza Padrone e Mutaforma (Supreme evocate con Servitori di altri archetipi), Frattura Improvvisa (esilia anche le resurrezioni della Suprema), Crollo del Varco (ferma un'intera Battaglia), Biblioteca Infinita (mano massima 5).
+
+### Territori generici (5)
+
+Fase 2: **GEN-T04 Biblioteca Infinita** (personale: pesca se hai 3 carte o meno; globale: mano massima 5) e **GEN-T05 Campo di Battaglia Eterno** (personale: 300 danni quando distruggi in battaglia; globale: +300 ATK ai mostri in Attacco). Fase 1:
 
 | Id | Nome | Personale | Globale |
 |---|---|---|---|
@@ -486,7 +499,7 @@ Note di design:
 | Fase | Strumento |
 |---|---|
 | Prototipo | **Screentop.gg** (tavolo virtuale online gratuito, regole applicate a mano). Carte caricate come **un foglio a griglia per mazzo** con `tools/export_screentop.py`. Guida: `docs/guida_screentop.md`. Scartati: Untap.gg (nessun supporto confermato alle carte personalizzate), PlayingCards.io (caricamento carta per carta poco affidabile) |
-| App di test | **Tavolo di prova** in `app/` (browser, stesso PC, regole base automatiche, effetti manuali). Guida: `docs/guida_app.md`. Pensata per diventare online: motore separato, azioni JSON |
+| App di test | **Tavolo di prova** in `app/` (browser, stesso PC, regole base automatiche, effetti manuali) e **costruttore di mazzi** (`app/deckbuilder.html`: catalogo con filtri, controllo delle regole di costruzione, mazzi salvati nel browser, import/export .txt). Guida: `docs/guida_app.md`. Pensata per diventare online: motore separato, azioni JSON |
 | Campo | `tools/generate_board.py` → `output/campo.png` |
 | Mazzi | `decks/*.txt` → `tools/build_deck.py` → `output/decks/<mazzo>/` |
 | Grafica | Segnaposto (testo e cornice) |
@@ -511,6 +524,7 @@ Note per il futuro commerciale: le immagini generate con IA hanno uno status di 
 - [x] 3 Territori generici della Fase 1, 2 mazzi di prova, esportazione per Screentop.gg
 - [ ] Prima partita di prova e note di bilanciamento
 - [x] Archetipo Elementali (Fase 2) completo
-- [ ] 15 carte generiche della Fase 1; 2 Territori generici e 8 carte generiche della Fase 2
+- [x] Carte generiche della Fase 1 e della Fase 2: set base completo
+- [ ] Mazzi di prova che usano le carte generiche
 - [x] Mazzo di prova Elementali
 - [ ] Bilanciamento: scala statistiche, 6000 LP, effetto globale con 4 Territori nel 2 contro 2

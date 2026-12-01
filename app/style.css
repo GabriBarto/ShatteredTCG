@@ -63,6 +63,8 @@ select, input { font: inherit; background: var(--panel-2); color: var(--text); b
 .lp-buttons { display: flex; gap: 3px; flex-wrap: wrap; }
 .lp-buttons input { width: 70px; padding: 2px 6px; }
 .pinfo .meta { color: var(--muted); font-size: 12px; }
+.pinfo .hand-limit { display: inline-flex; align-items: center; gap: 3px; }
+.pinfo .hand-limit button { padding: 0 6px; line-height: 1.4; }
 .field { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; }
 .side { display: flex; gap: 8px; }
 .rows { display: flex; flex-direction: column; gap: 8px; align-items: center; }
@@ -117,6 +119,33 @@ select, input { font: inherit; background: var(--panel-2); color: var(--text); b
 .pass p { color: var(--muted); }
 .rules { line-height: 1.55; }
 .rules h3 { color: var(--gold); margin: 14px 0 4px; }
+
+/* ---------- costruttore di mazzi ---------- */
+a.button { font: inherit; text-decoration: none; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; }
+a.button.primary { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }
+.field-inline { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; }
+.note { color: var(--muted); font-size: 12.5px; }
+#builder { flex: 1; display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
+#catalog-pane { overflow: auto; padding: 10px 14px; }
+#filters { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; position: sticky; top: -10px; background: var(--bg); padding: 6px 0; z-index: 2; }
+#filters input { min-width: 240px; }
+#catalog { display: flex; flex-wrap: wrap; gap: 10px; }
+.cat-card { width: 120px; height: 168px; border-radius: 8px; background: #000 center/cover no-repeat; cursor: pointer; position: relative; box-shadow: 0 2px 6px rgba(0,0,0,.5); transition: transform .1s; }
+.cat-card:hover { transform: translateY(-3px); }
+.cat-card.in-deck { outline: 3px solid var(--gold); outline-offset: 1px; }
+.cat-count { position: absolute; top: -8px; right: -8px; background: var(--gold); color: #111; font-weight: 800; border-radius: 999px; min-width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; }
+#deck-pane { background: var(--panel); border-left: 1px solid var(--line); padding: 10px; overflow: auto; display: flex; flex-direction: column; gap: 8px; }
+#hover-preview { min-height: 60px; }
+#hover-preview img { width: 100%; max-height: 38vh; object-fit: contain; border-radius: 10px; display: block; }
+#deck-name { font-size: 16px; font-weight: 700; }
+#deck-check .why, #deck-check .ok, #deck-check .warn { border-radius: 6px; padding: 5px 8px; font-size: 12.5px; margin-bottom: 4px; }
+#deck-check .why { color: #ffb3a7; background: #3a1d1a; border: 1px solid #6b2b23; }
+#deck-check .ok { color: #b8f0c8; background: #16301f; border: 1px solid #2c6a40; }
+#deck-check .warn { color: #ffe3a0; background: #33290f; border: 1px solid #6a5420; }
+#deck-list h4 { margin: 10px 0 4px; font-size: 12px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+.deck-row { display: grid; grid-template-columns: auto 30px 1fr auto auto; gap: 6px; align-items: center; padding: 2px 0; }
+.deck-row .qty { font-weight: 700; text-align: right; }
+.deck-row .meta { color: var(--muted); font-size: 12px; }
 
 #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #3a1d1a; border: 1px solid var(--danger); color: #ffd7d1; padding: 10px 16px; border-radius: 10px; z-index: 30; max-width: 70vw; }
 #toast.info { background: #1d2a3a; border-color: #4da3ff; color: #d6e9ff; }

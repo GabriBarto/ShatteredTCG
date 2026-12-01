@@ -5,6 +5,14 @@
   const DATA = window.SHATTERED_DATA;
   const E = window.ShatteredEngine.createEngine(DATA);
   const SAVE_KEY = 'shattered-save-v1';
+  const DK = window.ShatteredDecks;
+
+  // Aggiunge ai mazzi di prova quelli creati nel costruttore (solo i validi).
+  function refreshCustomDecks() {
+    for (const key of Object.keys(DATA.decks)) if (key.startsWith(DK.CUSTOM_PREFIX)) delete DATA.decks[key];
+    Object.assign(DATA.decks, DK.playableCustom(localStorage, DATA.cards));
+  }
+  refreshCustomDecks();
   const $ = (sel) => document.querySelector(sel);
   const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
 
@@ -150,7 +158,9 @@
           <button class="small" data-lp="500" data-player="${player}">+500</button>
           <input type="number" step="50" placeholder="±LP" data-lp-input="${player}">
         </span>
-        <span class="meta">Mano ${p.hand.length} · Suprema ${p.supremaEntries}/${E.RULES.maxSupremaEntries} · Ev. Normale ${p.normalSummonUsed ? 'usata' : 'disponibile'}</span>
+        <span class="meta hand-limit">Mano ${p.hand.length} · max ${E.handLimitOf(p)}
+          <button class="small" data-hl="-1" data-player="${player}" title="Abbassa il limite di mano (si controlla a fine turno)">−</button><button class="small" data-hl="1" data-player="${player}" title="Alza il limite di mano">+</button></span>
+        <span class="meta">Suprema ${p.supremaEntries}/${E.RULES.maxSupremaEntries} · Ev. Normale ${p.normalSummonUsed ? 'usata' : 'disponibile'}</span>
         <span class="meta">${tokens}</span>
         <button class="small" data-act="draw" data-player="${player}">Pesca</button>
         <button class="small" data-act="shuffle" data-player="${player}">Mescola mazzo</button>
@@ -194,6 +204,7 @@
       <button data-act="undo" ${history.length ? '' : 'disabled'} title="Annulla l'ultima azione">↶ Annulla</button>
       <button data-act="view">${ui.hotseat ? 'Mani nascoste' : 'Vista libera'}</button>
       <button data-act="rules">Regole</button>
+      <a class="button" href="deckbuilder.html">Mazzi</a>
       <button data-act="new">Nuova partita</button>`;
   }
 
@@ -267,7 +278,7 @@
       main1: 'Fase Principale: Evoca, copri e attiva carte. Clicca una carta della mano.',
       battle: 'Battaglia: clicca un tuo mostro in Attacco e scegli "Attacca".',
       main2: 'Seconda Fase Principale.',
-      end: `Fase Finale: se hai più di ${E.RULES.handLimit} carte, scartane fino a ${E.RULES.handLimit}.`,
+      end: `Fase Finale: se hai più di ${E.handLimitOf(state.players[state.active])} carte, scartane fino a ${E.handLimitOf(state.players[state.active])} (clicca una carta della mano → Scarta).`,
       over: 'La partita è finita. Puoi iniziarne una nuova dalla barra in alto.',
     };
     return `<div class="note">${tips[state.phase] || ''}</div>`;
@@ -472,8 +483,15 @@
   function closeModalIfEmpty() { /* la finestra resta aperta per altre azioni */ }
 
   function startModal() {
+    refreshCustomDecks();
     const decks = Object.entries(DATA.decks);
-    const opts = (sel) => decks.map(([k, d]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(d.name)}</option>`).join('');
+    const option = (sel) => ([k, d]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(d.name)}</option>`;
+    const opts = (sel) => {
+      const builtIn = decks.filter(([k]) => !k.startsWith(DK.CUSTOM_PREFIX)).map(option(sel)).join('');
+      const custom = decks.filter(([k]) => k.startsWith(DK.CUSTOM_PREFIX)).map(option(sel)).join('');
+      return `<optgroup label="Mazzi di prova">${builtIn}</optgroup>`
+        + (custom ? `<optgroup label="I miei mazzi">${custom}</optgroup>` : '');
+    };
     // Di default: Eroi al Giocatore 1, Cattivi al Giocatore 2 (se esistono).
     decks.sort(([a], [b]) => (a.startsWith('eroi') ? -1 : b.startsWith('eroi') ? 1 : 0));
     const hasSave = !!localStorage.getItem(SAVE_KEY) && state;
@@ -486,6 +504,7 @@
           <option value="free">Vista libera (vedi tutto: per provare da solo)</option></select></span>
         <label>Seme (facoltativo)</label><span><input id="seed" placeholder="casuale"> <span class="note">stesso seme = stesso mescolamento</span></span>
       </div>
+      <p class="note">Vuoi un mazzo tuo? <a href="deckbuilder.html" style="color:var(--gold)">Apri il costruttore di mazzi</a>: i mazzi validi compaiono qui sotto "I miei mazzi".</p>
       <p class="note">Automatico: preparazione, fasi, pescata, Evocazione Normale e tributi, Suprema, coperture, attacchi, blocchi, danni, vittoria.
       Manuale: gli effetti delle carte (usa i pulsanti Sposta, Modifica ATK/DEF, Segnalini, Token, LP).</p>
       <div class="footer">${hasSave ? '<button data-act="closeModal">Torna alla partita</button>' : ''}
@@ -494,7 +513,7 @@
 
   function rulesModal() {
     return `<div class="modal rules"><h2>Regole rapide</h2>
-      <h3>Turno</h3>Pescata → Preparazione → Principale 1 → Battaglia → Principale 2 → Fine. Chi inizia non pesca e non attacca al primo turno. Mano massima 7 a fine turno.
+      <h3>Turno</h3>Pescata → Preparazione → Principale 1 → Battaglia → Principale 2 → Fine. Chi inizia non pesca e non attacca al primo turno. Mano massima 7, controllata a fine turno (modificabile con − / + accanto a "Mano", es. Biblioteca Infinita: 5).
       <h3>Evocazione</h3>1 Evocazione Normale per turno: l'Evocazione con tributo conta come quella del turno, quindi i tributi devono essere già in campo. Lv 1–4: nessun tributo · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello. Le Evocazioni Speciali avvengono solo per effetto.
       <h3>Battaglia</h3>Attacchi il giocatore: chi difende sceglie se bloccare. I mostri in Difesa devono bloccare per primi. Ogni mostro attacca e blocca 1 volta per turno. Danni come in Yu-Gi-Oh.
       <h3>Suprema</h3>Zona dedicata, massimo 3 ingressi per partita. Sceglie il bersaglio, non può essere bloccata, non attacca direttamente. In battaglia la distrugge solo un'altra Suprema (il danno al giocatore resta).
@@ -512,6 +531,7 @@
     ui.modal = null; ui.mode = null; ui.selected = null;
     ui.viewer = state.active;
     ui.pass = ui.hotseat ? state.active : null;
+    $('#toast').hidden = true;
     save();
     render();
   }
@@ -523,6 +543,13 @@
 
     const act = ev.target.closest('[data-act]');
     if (act) return onAct(act.dataset.act, act);
+
+    const hl = ev.target.closest('[data-hl]');
+    if (hl) {
+      const target = +hl.dataset.player;
+      const value = E.handLimitOf(state.players[target]) + (+hl.dataset.hl);
+      return dispatch({ type: 'handLimit', player: ui.viewer, target, value });
+    }
 
     const lp = ev.target.closest('[data-lp]');
     if (lp) return dispatch({ type: 'lp', player: ui.viewer, target: +lp.dataset.player, delta: +lp.dataset.lp });

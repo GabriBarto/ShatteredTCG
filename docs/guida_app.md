@@ -14,6 +14,8 @@ python -m http.server 8765
 
 e apri <http://localhost:8765/app/> nel browser. (Chiudi il server con Ctrl + C.)
 
+**Dopo un aggiornamento dell'app**, se qualcosa non funziona o manca, ricarica la pagina con **Ctrl + F5**: il browser potrebbe usare ancora i file vecchi.
+
 Se cambi carte o mazzi, prima di riaprire l'app:
 
 ```powershell
@@ -31,6 +33,20 @@ Scegli nomi e mazzi, poi la modalità:
 Il **seme** è facoltativo: con lo stesso seme i mazzi vengono mescolati allo stesso modo (utile per rigiocare una partita).
 
 La partita **si salva da sola** nel browser: riaprendo la pagina riprende da dove eri.
+
+## Costruire i tuoi mazzi
+
+Clicca **Mazzi** in alto (oppure apri `app/deckbuilder.html`).
+
+- **Nuovo** crea un mazzo vuoto; **Parti da** copia un mazzo di prova da modificare.
+- A sinistra c'è il catalogo di tutte le carte, con filtri per archetipo, tipo, elemento e una ricerca nel nome e nel testo (es. "Risonanza").
+- **Clic** su una carta: la aggiungi · **clic destro**: la togli · passa sopra: la vedi in grande. Puoi anche usare − / + nell'elenco a destra.
+- Territori e Token vanno da soli nella loro sezione.
+- A destra vedi il conteggio, la curva dei livelli e il **controllo delle regole**: in rosso gli errori (il mazzo non si può usare), in giallo i consigli.
+- Il mazzo si salva da solo nel browser. Quelli **validi** compaiono nella finestra **Nuova partita**, sotto "I miei mazzi" (con la ★).
+- **Esporta .txt** / **Importa .txt** usano lo stesso formato dei file in `decks/`: puoi scambiarti i mazzi con gli amici o salvarli nel progetto.
+
+Regole di costruzione controllate: 45–70 carte, massimo 3 copie per nome, al massimo 1 Creatura Suprema (2 copie), al massimo 2 carte Contro diverse, esattamente 3 Territori diversi nel pool.
 
 ## Cosa fa da sola l'app
 
@@ -55,6 +71,7 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 | +500 ATK, −600 DEF… | sezione "Modifica ATK / DEF" |
 | Segnalini | sezione "Segnalini" |
 | Token dei Territori | pulsante **"+ Token …"** accanto ai punti vita |
+| Limite di mano diverso (es. Biblioteca Infinita: 5) | pulsanti **− / +** accanto a "Mano … max": vale da subito e si controlla a fine turno |
 | Danni o cura da effetti | pulsanti −1000…+500 accanto ai punti vita, oppure scrivi un numero e premi Invio |
 | Effetto di un mostro o del Territorio | **"Annuncia effetto"** (lo scrive nel registro) |
 | Magia o Trappola risolta | **"Risolta → Cimitero"** |
@@ -76,6 +93,8 @@ Il motore (`app/engine.js`) è separato dall'interfaccia e ogni mossa è un'"azi
 
 ## Per chi sviluppa
 
-- `app/engine.js` — regole e stato (nessun DOM). Test: `node --test app/engine.test.js`
+- `app/engine.js` — regole e stato (nessun DOM). Test: `node --test app/engine.test.js app/decks.test.js`
+- `app/decks.js` — regole di costruzione, mazzi personali, formato .txt
+- `app/deckbuilder.html`, `app/deckbuilder.js` — costruttore di mazzi
 - `app/ui.js`, `app/style.css`, `app/index.html` — interfaccia
 - `app/data.js` — generato da `tools/export_app.py`, non modificarlo a mano

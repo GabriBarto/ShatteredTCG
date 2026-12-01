@@ -61,6 +61,8 @@
     const nameOf = (s, c) => def(c).name;
     function log(s, text) { s.log.push({ turn: s.turn, text }); }
     const isMain = (s) => s.phase === 'main1' || s.phase === 'main2';
+    // Limite di mano del giocatore (modificabile da effetti, es. Biblioteca Infinita). Si controlla a fine turno.
+    const handLimitOf = (p) => (Number.isInteger(p.handLimit) ? p.handLimit : RULES.handLimit);
     const atkOf = (c) => Math.max(0, (def(c).atk || 0) + (c.atkMod || 0));
     const defOf = (c) => Math.max(0, (def(c).def || 0) + (c.defMod || 0));
 
@@ -204,7 +206,7 @@
           name, deckKey: opts.decks[i], deckName: deck.name, lp: RULES.startLp,
           deck: [], hand: [], gy: [], exile: [],
           monsters: Array(RULES.zones).fill(null), st: Array(RULES.zones).fill(null),
-          territory: null, suprema: null, normalSummonUsed: false, supremaEntries: 0,
+          territory: null, suprema: null, normalSummonUsed: false, supremaEntries: 0, handLimit: RULES.handLimit,
           tokens: deck.tokens.slice(), removedTerritories: [],
         });
         const p = s.players[i];
@@ -301,7 +303,8 @@
         if (s.battle) fail('Prima risolvi l\'attacco in corso.');
         if (s.phase === 'end') {
           const p = s.players[s.active];
-          if (p.hand.length > RULES.handLimit) fail(`Hai ${p.hand.length} carte in mano: scartane fino ad averne ${RULES.handLimit}.`);
+          const limit = handLimitOf(p);
+          if (p.hand.length > limit) fail(`Hai ${p.hand.length} carte in mano: scartane fino ad averne ${limit}.`);
           s.active = other(s.active);
           s.turn += 1;
           startTurn(s);
@@ -470,6 +473,14 @@
         log(s, `${s.players[target].name} ${delta > 0 ? 'guadagna' : 'perde'} ${Math.abs(delta)} LP (ora ${s.players[target].lp}).`);
       },
 
+      handLimit(s, a) {
+        const target = a.target ?? a.player;
+        const value = Math.trunc(a.value);
+        if (!(value >= 0 && value <= 20)) fail('Il limite di mano deve essere tra 0 e 20.');
+        s.players[target].handLimit = value;
+        log(s, `Limite di mano di ${s.players[target].name}: ${value} carte (si controlla a fine turno).`);
+      },
+
       stat(s, a) {
         const c = card(s, a.uid);
         if (!FIELD.includes(c.zone) || !isMonsterCard(def(c))) fail('Puoi modificare solo mostri sul campo.');
@@ -563,7 +574,7 @@
     return {
       RULES, PHASES, PHASE_NAMES, RuleError,
       newGame, apply, check,
-      atkOf, defOf, blockOptions: (s, p) => blockOptions(s, p),
+      atkOf, defOf, handLimitOf, blockOptions: (s, p) => blockOptions(s, p),
       cardDef: (s, uid) => def(s.cards[uid]),
     };
   }

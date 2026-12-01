@@ -77,3 +77,28 @@ ELEM-022;2;Equilibrio Spezzato;Contro;;Elementale;;;;;;;"Costo: manda al Cimiter
 ELEM-T01;2;Santuario dei Sei Venti;Territorio;;Elementale;no;;;;;;"Personale: [1/turno] Nella tua Fase di Preparazione, se hai Risonanza 2 o più: Evoca Specialmente 1 ""Token Scintilla"" (Livello 1, ATK 0 / DEF 0, dell'elemento che dichiari) in Posizione di Difesa.\nGlobale: Una volta per turno, ogni giocatore può cambiare l'elemento di 1 mostro che controlla fino alla fine del turno.";Qui il vento cambia direzione sei volte al minuto.;Rara
 ELEM-T02;2;Vulcano Sommerso;Territorio;;Elementale;no;;;;;;"Personale: [1/turno] Quando un tuo mostro ""Elementale"" di Fuoco o Acqua distrugge un mostro in battaglia: peschi 1 carta.\nGlobale: Ogni volta che un mostro viene distrutto in battaglia, il suo controllore subisce 200 danni.";;Rara
 ELEM-TK1;2;Token Scintilla;Token;;Elementale;no;A scelta;Scintilla;1;0;0;"Questa carta è generata da effetti come ""Santuario dei Sei Venti"". Il suo elemento è quello dichiarato quando viene Evocata.";;Comune
+GEN-001;1;Mercenario Errante;Mostro;;;no;Terra;Viandante;4;1700;1100;Se non controlli una Creatura Suprema, questa carta guadagna 300 ATK.;Nessun padrone. Solo un prezzo.;Comune
+GEN-002;1;Cartografo dei Frammenti;Mostro;;;no;Aria;Viandante;3;1100;1300;"[1/turno] Quando questa carta viene Evocata: guarda la prima carta del tuo Mazzo; puoi metterla in fondo al Mazzo.";;Comune
+GEN-003;1;Golem di Frammenti;Mostro;;;no;Terra;Viandante;5;2100;1800;Se un avversario controlla almeno 2 mostri più di te, puoi Evocare Specialmente questa carta dalla mano.;;Comune
+GEN-004;1;Servo Senza Padrone;Mostro;;;si;Oscurità;Viandante;2;600;600;Per i tributi di una Creatura Suprema, questa carta conta come Servitore di qualsiasi archetipo.;;Rara
+GEN-005;1;Bestia del Varco;Mostro;;;no;Fuoco;Viandante;7;2600;2200;Nessun effetto.;È passata da un frammento all'altro. Non ha ancora smesso di avere fame.;Comune
+GEN-006;1;Custode dei Frammenti;Mostro;;;no;Luce;Viandante;4;1000;2000;Quando questa carta blocca: guadagni 500 LP.;;Comune
+GEN-007;1;Frammento di Ricordo;Magia;Normale;;;;;;;;[1/turno] Peschi 2 carte, poi scarti 1 carta.;;Comune
+GEN-008;1;Squarcio Dimensionale;Magia;Rapida;;;;;;;;Esilia fino a 2 carte dal Cimitero di un avversario.;;Comune
+GEN-009;1;Tempesta di Frammenti;Magia;Normale;;;;;;;;[1/turno] Distruggi fino a 2 Magie o Trappole sul campo.;;Rara
+GEN-010;1;Ancoraggio;Magia;Normale;;;;;;;;Evoca Specialmente dal tuo Cimitero 1 mostro di Livello 4 o inferiore (non una Creatura Suprema) in Posizione di Difesa.;;Comune
+GEN-011;1;Riflesso del Multiverso;Magia;Rapida;;;;;;;;1 mostro che controlli guadagna 500 ATK e 500 DEF fino alla fine del turno.;;Comune
+GEN-012;1;Crollo del Varco;Trappola;;;;;;;;;"Quando un avversario dichiara un attacco: paga 1000 LP; termina la Fase di Battaglia.";;Rara
+GEN-013;1;Eco Spezzata;Trappola;;;;;;;;;Quando un mostro che controlli viene distrutto in battaglia: peschi 1 carta.;;Comune
+GEN-014;1;Catene del Vuoto;Trappola;;;;;;;;;Scegli 1 mostro controllato da un avversario: finché questa carta resta sul campo, quel mostro non può attaccare né cambiare posizione.;;Rara
+GEN-015;1;Rifiuto del Multiverso;Contro;;;;;;;;;Costo: scarta 1 carta (se attivata dalla mano: paga anche 1000 LP).\nQuando un avversario Evoca un mostro (non una Creatura Suprema): nega l'Evocazione e distruggi quel mostro.;;Super
+GEN-016;2;Chimera Instabile;Mostro;;;no;Oscurità;Viandante;6;2400;1000;"Quando questa carta viene Evocata: scegli un elemento; finché resta sul campo, questa carta è di quell'elemento.";;Rara
+GEN-017;2;Sentinella di Confine;Mostro;;;no;Terra;Viandante;3;800;1800;Gli altri mostri in Posizione di Difesa che controlli guadagnano 200 DEF.;;Comune
+GEN-018;2;Mutaforma del Varco;Mostro;;;si;Aria;Viandante;4;1600;1400;[1/partita] Puoi dichiarare un archetipo: questa carta è considerata anche di quell'archetipo.;;Super
+GEN-019;2;Spirito Smarrito;Mostro;;;no;Acqua;Viandante;1;0;0;Se questa carta va al Cimitero: peschi 1 carta.;;Comune
+GEN-020;2;Scambio di Frammenti;Magia;Normale;;;;;;;;Ogni giocatore rimescola la propria mano nel Mazzo e pesca lo stesso numero di carte.;;Rara
+GEN-021;2;Ritorno al Varco;Magia;Rapida;;;;;;;;Fai tornare in mano 1 mostro sul campo (non una Creatura Suprema).;;Comune
+GEN-022;2;Frattura Improvvisa;Trappola;;;;;;;;;"Quando un avversario Evoca Specialmente un mostro dal Cimitero: paga 1500 LP; esilia quel mostro.";;Super
+GEN-023;2;Patto dell'Esploratore Libero;Magia;Normale;;;;;;;;[1/turno] Se non hai Evocato una Creatura Suprema in questa partita e non ne hai una in mano: peschi 2 carte.;Nessuno mi ha mandato. Per questo nessuno mi fermerà.;Rara
+GEN-T04;2;Biblioteca Infinita;Territorio;;;no;;;;;;Personale: [1/turno] Nella tua Fase di Preparazione, se hai 3 carte o meno in mano: peschi 1 carta.\nGlobale: Il limite di carte in mano è 5 invece di 7.;Ogni libro racconta un mondo che non esiste più.;Rara
+GEN-T05;2;Campo di Battaglia Eterno;Territorio;;;no;;;;;;Personale: [1/turno] Quando un tuo mostro distrugge un mostro in battaglia: infliggi 300 danni a un avversario.\nGlobale: Tutti i mostri in Posizione di Attacco guadagnano 300 ATK.;;Rara

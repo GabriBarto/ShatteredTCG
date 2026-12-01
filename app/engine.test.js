@@ -194,6 +194,28 @@ test('limite di mano a fine turno', () => {
   assert.match(E.check(s, { type: 'nextPhase', player: p }), /scartane/);
 });
 
+test('limite di mano modificabile, controllato solo a fine turno', () => {
+  let s = game();
+  const p = s.active;
+  assert.strictEqual(s.players[p].handLimit, 7);
+  s = E.apply(s, { type: 'handLimit', player: p, target: p, value: 5 });
+  assert.strictEqual(s.players[p].hand.length, 5);
+  s = E.apply(s, { type: 'draw', player: p }); // 6 carte: si può continuare a giocare
+  s = goTo(s, 'end');
+  assert.match(E.check(s, { type: 'nextPhase', player: p }), /fino ad averne 5/);
+  s = E.apply(s, { type: 'move', player: p, uid: s.players[p].hand[0], to: 'gy' });
+  assert.strictEqual(E.check(s, { type: 'nextPhase', player: p }), null);
+  assert.match(E.check(s, { type: 'handLimit', player: p, value: -1 }), /tra 0 e 20/);
+});
+
+test('partite salvate prima del limite modificabile: vale 7', () => {
+  let s = game();
+  delete s.players[s.active].handLimit;
+  for (let i = 0; i < 3; i++) s = E.apply(s, { type: 'draw', player: s.active });
+  s = goTo(s, 'end');
+  assert.match(E.check(s, { type: 'nextPhase', player: s.active }), /fino ad averne 7/);
+});
+
 test('mazzo vuoto: chi deve pescare perde', () => {
   let s = game();
   const second = 1 - s.active;

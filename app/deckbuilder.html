@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShatteredTCG · Costruttore di mazzi</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="builder">
+  <header id="topbar">
+    <span class="title">SHATTERED · costruttore di mazzi</span>
+    <label class="field-inline">I miei mazzi <select id="my-decks"></select></label>
+    <button id="new-deck">Nuovo</button>
+    <label class="field-inline">Parti da <select id="template"><option value="">— mazzo di prova —</option></select></label>
+    <span class="spacer"></span>
+    <button id="import">Importa .txt</button>
+    <button id="export">Esporta .txt</button>
+    <button id="delete" class="danger">Elimina</button>
+    <a class="button primary" href="index.html">Gioca ▶</a>
+    <input id="import-file" type="file" accept=".txt,text/plain" hidden>
+  </header>
+  <main id="builder">
+    <section id="catalog-pane">
+      <div id="filters">
+        <input id="f-search" type="search" placeholder="Cerca per nome o testo…">
+        <select id="f-arch"></select>
+        <select id="f-kind"></select>
+        <select id="f-attr"></select>
+        <span id="f-count" class="note"></span>
+      </div>
+      <p class="note">Clic su una carta: aggiungi · Clic destro: togli · Passa sopra per vederla in grande</p>
+      <div id="catalog"></div>
+    </section>
+    <aside id="deck-pane">
+      <div id="hover-preview" class="hint">Passa sopra una carta per vederla qui.</div>
+      <input id="deck-name" placeholder="Nome del mazzo">
+      <div id="deck-summary"></div>
+      <div id="deck-check"></div>
+      <div id="deck-list"></div>
+    </aside>
+  </main>
+  <div id="toast" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="decks.js"></script>
+  <script src="deckbuilder.js"></script>
+</body>
+</html>
