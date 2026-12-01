@@ -1,0 +1,388 @@
+"""Genera il regolamento di ShatteredTCG in PDF (docs/Regolamento_ShatteredTCG.pdf).
+
+Uso (dalla cartella del progetto):
+    python tools/build_rulebook.py
+
+Richiede reportlab (pip install reportlab). Usa le immagini già generate:
+output/cards/*.png e output/campo.png.
+"""
+
+from __future__ import annotations
+
+from pathlib import Path
+
+from reportlab.lib import colors
+from reportlab.lib.enums import TA_CENTER
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle
+from reportlab.lib.units import mm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.platypus import (
+    Image, KeepTogether, PageBreak, Paragraph, SimpleDocTemplate, Spacer, Table, TableStyle,
+)
+
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "docs" / "Regolamento_ShatteredTCG.pdf"
+CARDS = ROOT / "output" / "cards"
+VERSION = "Versione 0.1 · regolamento di prova · dicembre 2026"
+
+GOLD = colors.HexColor("#A8861A")
+DARK = colors.HexColor("#1F232B")
+SOFT = colors.HexColor("#F4EEDC")
+LINE = colors.HexColor("#C9BFA3")
+
+# ---------- font (Arial di Windows: copre tutti i simboli usati) ----------
+FONT_DIR = Path("C:/Windows/Fonts")
+try:
+    pdfmetrics.registerFont(TTFont("Body", str(FONT_DIR / "arial.ttf")))
+    pdfmetrics.registerFont(TTFont("Body-Bold", str(FONT_DIR / "arialbd.ttf")))
+    pdfmetrics.registerFont(TTFont("Body-Italic", str(FONT_DIR / "ariali.ttf")))
+    pdfmetrics.registerFont(TTFont("Body-BoldItalic", str(FONT_DIR / "arialbi.ttf")))
+    from reportlab.pdfbase.pdfmetrics import registerFontFamily
+    registerFontFamily("Body", normal="Body", bold="Body-Bold", italic="Body-Italic", boldItalic="Body-BoldItalic")
+    BODY, BOLD = "Body", "Body-Bold"
+except Exception:  # fuori da Windows: font standard
+    BODY, BOLD = "Helvetica", "Helvetica-Bold"
+
+S = {
+    "title": ParagraphStyle("title", fontName=BOLD, fontSize=34, leading=40, alignment=TA_CENTER, textColor=GOLD),
+    "subtitle": ParagraphStyle("subtitle", fontName=BODY, fontSize=14, leading=20, alignment=TA_CENTER, textColor=DARK),
+    "h1": ParagraphStyle("h1", fontName=BOLD, fontSize=19, leading=24, textColor=GOLD, spaceBefore=6, spaceAfter=8, keepWithNext=1),
+    "h2": ParagraphStyle("h2", fontName=BOLD, fontSize=13, leading=17, textColor=DARK, spaceBefore=9, spaceAfter=4, keepWithNext=1),
+    "body": ParagraphStyle("body", fontName=BODY, fontSize=10.3, leading=14.6, spaceAfter=5),
+    "bullet": ParagraphStyle("bullet", fontName=BODY, fontSize=10.3, leading=14.2, leftIndent=14, bulletIndent=3, spaceAfter=2),
+    "small": ParagraphStyle("small", fontName=BODY, fontSize=8.8, leading=12, textColor=colors.HexColor("#555555")),
+    "cell": ParagraphStyle("cell", fontName=BODY, fontSize=9.4, leading=12.5),
+    "cellb": ParagraphStyle("cellb", fontName=BOLD, fontSize=9.4, leading=12.5),
+    "box": ParagraphStyle("box", fontName=BODY, fontSize=10, leading=14),
+    "caption": ParagraphStyle("caption", fontName=BODY, fontSize=8.8, leading=11.5, alignment=TA_CENTER, textColor=colors.HexColor("#555555")),
+}
+
+story: list = []
+
+
+def h1(t):
+    story.append(Paragraph(t, S["h1"]))
+
+
+def h2(t):
+    story.append(Paragraph(t, S["h2"]))
+
+
+def p(t):
+    story.append(Paragraph(t, S["body"]))
+
+
+def bullets(items):
+    for it in items:
+        story.append(Paragraph(it, S["bullet"], bulletText="•"))
+    story.append(Spacer(1, 3))
+
+
+def numbered(items):
+    for i, it in enumerate(items, 1):
+        story.append(Paragraph(it, S["bullet"], bulletText=f"{i}."))
+    story.append(Spacer(1, 3))
+
+
+def table(rows, widths, header=True):
+    data = [[Paragraph(str(c), S["cellb"] if (header and r == 0) else S["cell"]) for c in row] for r, row in enumerate(rows)]
+    t = Table(data, colWidths=widths, repeatRows=1 if header else 0)
+    style = [
+        ("GRID", (0, 0), (-1, -1), 0.5, LINE),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LEFTPADDING", (0, 0), (-1, -1), 5), ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+        ("TOPPADDING", (0, 0), (-1, -1), 3), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ]
+    if header:
+        style.append(("BACKGROUND", (0, 0), (-1, 0), SOFT))
+    t.setStyle(TableStyle(style))
+    # Le tabelle brevi non si spezzano tra due pagine e restano insieme al titolo che le precede.
+    head = []
+    while story and isinstance(story[-1], Paragraph) and story[-1].style.name in ("h1", "h2"):
+        head.insert(0, story.pop())
+    story.append(KeepTogether(head + [t, Spacer(1, 7)]) if len(rows) <= 10 else KeepTogether(head + [t]))
+    if len(rows) > 10:
+        story.append(Spacer(1, 7))
+
+
+def box(title, text):
+    content = [Paragraph(f"<b>{title}</b>", S["box"]), Spacer(1, 2), Paragraph(text, S["box"])]
+    t = Table([[content]], colWidths=[170 * mm])
+    t.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), SOFT), ("BOX", (0, 0), (-1, -1), 1, GOLD),
+        ("LEFTPADDING", (0, 0), (-1, -1), 9), ("RIGHTPADDING", (0, 0), (-1, -1), 9),
+        ("TOPPADDING", (0, 0), (-1, -1), 7), ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+    ]))
+    story.append(KeepTogether([t, Spacer(1, 8)]))
+
+
+def image(path, width_mm, caption=None):
+    if not Path(path).exists():
+        return
+    from PIL import Image as PILImage
+    w, h = PILImage.open(path).size
+    img = Image(str(path), width=width_mm * mm, height=width_mm * mm * h / w)
+    parts = [img]
+    if caption:
+        parts += [Spacer(1, 3), Paragraph(caption, S["caption"])]
+    story.append(KeepTogether(parts + [Spacer(1, 8)]))
+
+
+def cards_row(ids, width_mm=40):
+    imgs = []
+    for cid in ids:
+        path = CARDS / f"{cid}.png"
+        if path.exists():
+            imgs.append(Image(str(path), width=width_mm * mm, height=width_mm * mm * 1050 / 750))
+    if imgs:
+        t = Table([imgs], colWidths=[(width_mm + 4) * mm] * len(imgs))
+        t.setStyle(TableStyle([("ALIGN", (0, 0), (-1, -1), "CENTER")]))
+        story.append(t)
+        story.append(Spacer(1, 6))
+
+
+# =====================================================================
+# Copertina
+# =====================================================================
+story += [Spacer(1, 40 * mm), Paragraph("SHATTERED", S["title"]), Spacer(1, 4),
+          Paragraph("gioco di carte collezionabili", S["subtitle"]), Spacer(1, 3),
+          Paragraph("<b>Regolamento</b>", S["subtitle"]), Spacer(1, 14 * mm)]
+cards_row(["EROE-001", "CATT-001", "ELEM-001"], 48)
+story += [Spacer(1, 12 * mm), Paragraph("Il Multiverso si sta frantumando. Scegli il tuo frammento, evoca la tua Creatura Suprema e difendi i suoi Servitori.", S["subtitle"]),
+          Spacer(1, 30 * mm), Paragraph(VERSION, S["caption"]), PageBreak()]
+
+# =====================================================================
+h1("1. Il gioco in breve")
+p("<b>ShatteredTCG</b> è un gioco di carte per <b>2 giocatori</b>. Ognuno ha un mazzo costruito prima della partita, "
+  "gioca su un <b>Territorio</b> estratto a caso e può contare su una <b>Creatura Suprema</b>, la carta più potente del suo mazzo.")
+bullets([
+    "<b>Obiettivo:</b> portare a <b>0</b> i Punti Vita (LP) dell'avversario, che partono da <b>6000</b>.",
+    "<b>Durata:</b> 12–30 minuti a partita.",
+    "<b>Due novità rispetto ad altri giochi di carte:</b> il <b>Territorio</b>, diverso a ogni partita, e la <b>Creatura Suprema</b>, che in battaglia può essere distrutta solo da un'altra Suprema.",
+])
+box("La storia", "I mondi del Multiverso si stanno spezzando e i loro frammenti — i <b>Territori</b> — collidono tra loro. "
+    "Ogni giocatore è un <b>Esploratore</b>, inviato dalla Creatura Suprema del suo mondo per proteggere i suoi <b>Servitori</b>. "
+    "Chi gioca senza Suprema è un <b>esploratore libero</b>: nessuno lo ha mandato, nessuno lo ferma.")
+
+h1("2. Cosa serve")
+table([
+    ["Componente", "Quantità e note"],
+    ["Mazzo principale", "Da <b>45 a 70</b> carte."],
+    ["Pool di Territori", "<b>3</b> Territori diversi, tenuti a parte (non nel mazzo)."],
+    ["Token", "Le carte Token che i tuoi effetti possono creare (es. Token Cittadino)."],
+    ["Side deck", "<b>15</b> carte, solo nella modalità Al meglio di 3."],
+    ["Altro", "Una <b>moneta</b>, dei <b>segnalini</b>, qualcosa per segnare i Punti Vita."],
+], [45 * mm, 125 * mm])
+
+h1("3. Costruire il mazzo")
+bullets([
+    "Massimo <b>3 copie</b> di ogni carta (conta il nome).",
+    "<b>Creatura Suprema</b>: facoltativa. Se la metti, <b>un solo nome</b> e al massimo <b>2 copie</b>.",
+    "<b>Carte Contro</b>: al massimo <b>2 nomi diversi</b> (3 copie ciascuno).",
+    "<b>Territori</b>: esattamente <b>3, diversi</b>, nel pool. Territori e Token non vanno nel mazzo principale.",
+    "Puoi mescolare archetipi diversi e carte generiche, ma le sinergie migliori sono dentro lo stesso archetipo.",
+])
+
+# =====================================================================
+story.append(PageBreak())
+h1("4. Le carte")
+table([
+    ["Tipo", "Cos'è"],
+    ["Mostro", "Combatte. Ha Livello, ATK (attacco), DEF (difesa), Elemento e Tipo. Alcuni hanno la parola chiave <b>Servitore</b>."],
+    ["Creatura Suprema", "Il mostro più forte del mazzo. Ha una zona tutta sua e regole speciali (capitolo 10)."],
+    ["Magia", "<b>Normale</b>: si gioca solo nel tuo turno. <b>Rapida</b>: in qualsiasi momento, anche in risposta."],
+    ["Trappola", "Va prima <b>coperta</b>; si attiva dal turno successivo, anche nel turno avversario."],
+    ["Contro", "Un tipo a sé: <b>nega</b> qualcosa. Si attiva in risposta; dopo una Contro può rispondere solo un'altra Contro."],
+    ["Territorio", "Il frammento su cui giochi: un effetto <b>Personale</b> (solo per te) e uno <b>Globale</b> (per tutti)."],
+    ["Token", "Mostro creato da un effetto. Se lascia il campo, scompare."],
+], [38 * mm, 132 * mm])
+h2("Gli elementi")
+p("Ogni mostro ha uno dei <b>6 elementi</b>, indicato nel cerchio in alto a destra: "
+  "<b>Fu</b> Fuoco · <b>Ac</b> Acqua · <b>Te</b> Terra · <b>Ar</b> Aria · <b>Lu</b> Luce · <b>Os</b> Oscurità.")
+h2("Esempi")
+cards_row(["EROE-002", "CATT-015", "EROE-T01"], 50)
+story.append(Paragraph("Un Servitore (Scudiero dell'Alba), una Trappola (Rete d'Ombra) e un Territorio (Metropoli Sospesa).", S["caption"]))
+
+# =====================================================================
+story.append(PageBreak())
+h1("5. Il campo")
+p("Ogni giocatore ha davanti a sé:")
+bullets([
+    "<b>5 zone Mostro</b> e <b>5 zone Magia/Trappola</b> (ci vanno anche le Contro);",
+    "<b>1 zona Territorio</b> e <b>1 Zona Suprema</b>;",
+    "il <b>Mazzo</b>, il <b>Cimitero</b> (carte usate o distrutte, scoperte) e l'<b>Esilio</b> (carte rimosse dal gioco).",
+])
+image(ROOT / "output" / "campo.png", 165, "Il campo: in basso il tuo lato, in alto quello dell'avversario.")
+
+h1("6. Preparare la partita")
+numbered([
+    "Ognuno mescola il proprio mazzo.",
+    "Ognuno mescola a faccia in giù i suoi 3 Territori e ne gira <b>uno a caso</b>: va nella zona Territorio. Gli altri 2 escono dalla partita.",
+    "Si lancia la <b>moneta</b> per decidere chi inizia.",
+    "Ognuno pesca <b>5 carte</b>. Si parte con <b>6000 LP</b>.",
+])
+
+# =====================================================================
+h1("7. Il turno")
+table([
+    ["Fase", "Cosa succede"],
+    ["1. Pescata", "Peschi 1 carta. <b>Chi inizia non pesca al primo turno.</b>"],
+    ["2. Preparazione", "Si risolvono gli effetti \"all'inizio del turno\"; i Territori creano i loro Token."],
+    ["3. Principale 1", "Evochi mostri, giochi e copri Magie, Trappole e Contro, cambi le posizioni."],
+    ["4. Battaglia", "I tuoi mostri attaccano (capitolo 9). <b>Chi inizia non attacca al primo turno.</b>"],
+    ["5. Principale 2", "Come la Principale 1."],
+    ["6. Fine", "Se hai più carte del <b>limite di mano (7)</b>, scarti fino al limite. Poi tocca all'avversario."],
+], [38 * mm, 132 * mm])
+p("Il limite di mano si controlla <b>solo a fine turno</b>: durante il turno puoi avere più carte. Alcuni effetti lo cambiano (es. <i>Biblioteca Infinita</i>: 5).")
+
+# =====================================================================
+h1("8. Evocare i mostri")
+h2("Evocazione Normale")
+p("Una volta per turno, nella tua Fase Principale, puoi Evocare un mostro dalla mano: <b>scoperto in Attacco</b> oppure <b>coperto in Difesa</b>.")
+table([
+    ["Livello del mostro", "Cosa serve"],
+    ["1 – 4", "Nessun tributo."],
+    ["5 – 6", "<b>1 tributo</b>: mandi al Cimitero 1 tuo mostro in campo."],
+    ["7 o più", "<b>Almeno 2 tributi</b>, con la <b>somma dei loro livelli</b> pari o superiore al livello del mostro."],
+], [45 * mm, 125 * mm])
+box("Importante", "L'Evocazione con tributo <b>è</b> l'Evocazione Normale del turno. Non puoi evocare un mostro e tributarlo nello stesso turno per "
+    "evocarne uno più forte: i tributi devono essere già in campo (da un turno precedente, da un'Evocazione Speciale o come Token).")
+h2("Evocazione Speciale")
+p("Avviene <b>solo tramite effetti</b> delle carte e non ha limiti per turno. L'effetto dice da dove arriva il mostro (mano, Cimitero, Mazzo, Esilio).")
+h2("Posizioni")
+bullets([
+    "<b>Attacco</b> (carta dritta): può attaccare. <b>Difesa</b> (carta girata di lato): usa la DEF quando blocca.",
+    "Una volta per turno puoi <b>cambiare posizione</b> a un mostro, ma non nel turno in cui è entrato in campo.",
+    "Un mostro <b>coperto</b> in Difesa si gira scoperto in Attacco con una <b>Evocazione per Scoperta</b> (conta come il suo cambio di posizione del turno), oppure si scopre quando blocca.",
+])
+
+h1("9. La Battaglia")
+p("Nella Fase di Battaglia ogni tuo mostro <b>scoperto in Attacco</b> può attaccare <b>una volta</b>.")
+numbered([
+    "<b>Attacchi il giocatore</b>, non un mostro.",
+    "<b>Chi difende sceglie se bloccare</b> e con quale suo mostro. I mostri in <b>Difesa devono bloccare per primi</b>, finché ce ne sono disponibili; "
+    "il blocco con i mostri in Attacco è facoltativo. Ogni mostro blocca <b>una volta per turno</b>.",
+    "Prima di decidere, chi difende può attivare Trappole, Magie Rapide e Contro.",
+    "Si calcolano i danni.",
+])
+table([
+    ["Situazione", "Risultato"],
+    ["Nessun blocco", "Il difensore perde LP pari all'ATK dell'attaccante."],
+    ["ATK contro ATK", "Il più debole è distrutto e il suo controllore perde la differenza. In parità sono distrutti entrambi, nessun danno."],
+    ["ATK contro DEF", "Se l'ATK è più alto, il bloccante è distrutto senza danni. Se è più basso, l'attaccante perde la differenza in LP. Se sono uguali, non succede nulla."],
+], [40 * mm, 130 * mm])
+
+# =====================================================================
+story.append(PageBreak())
+h1("10. La Creatura Suprema")
+cards_row(["EROE-001", "GEN-024"], 50)
+h2("Evocarla")
+bullets([
+    "Non si Evoca Normalmente: <b>la carta stessa dice come si evoca</b>, di solito tributando i suoi <b>Servitori</b>.",
+    "Va nella <b>Zona Suprema</b>, non in una zona Mostro. Non puoi averne due in campo.",
+    "Non può essere tributata né coperta.",
+])
+h2("In battaglia")
+bullets([
+    "<b>Sceglie il bersaglio</b>: attacca direttamente un mostro avversario e <b>non può essere bloccata</b>.",
+    "<b>Non può attaccare direttamente</b> il giocatore. Può bloccare.",
+    "<b>In battaglia la distrugge solo un'altra Creatura Suprema.</b> Se perde contro un mostro normale non è distrutta, "
+    "ma il suo controllore <b>subisce comunque il danno</b>. Tra due Supreme alla pari, sono distrutte entrambe.",
+    "Gli <b>effetti</b> delle carte (distruggi, rimanda in mano, esilia…) funzionano normalmente su di lei.",
+])
+h2("Resurrezione")
+bullets([
+    "Ogni Suprema ha la sua condizione di <b>Resurrezione</b>, scritta sulla carta: si resuscita <b>solo tramite i Servitori</b>.",
+    "Può entrare in campo al massimo <b>3 volte per partita</b> (la prima evocazione + 2 resurrezioni), qualunque copia tu usi.",
+    "Se è stata <b>esiliata</b>, torna solo con i Servitori che lo dicono espressamente (es. Robo-Sentinella M-7).",
+])
+
+h1("11. Servitori, Territori, Token")
+h2("Servitori")
+p("È una <b>parola chiave</b> di alcuni mostri. I Servitori cercano, evocano e resuscitano la Suprema. I Token non sono mai Servitori.")
+h2("Territori")
+bullets([
+    "<b>Personale:</b> vale solo per te (di solito con un limite [1/turno]).",
+    "<b>Globale:</b> vale per <b>tutti</b> i giocatori, anche per l'avversario.",
+    "Il Territorio resta in campo per tutta la partita: solo poche carte rare lo cambiano (es. <i>Sovrano Senza Mondo</i>).",
+])
+h2("Token")
+p("Sono mostri creati dagli effetti (es. Token Cittadino, Token Larva, Token Scintilla). Si possono tributare. Se lasciano il campo, scompaiono.")
+h2("Risonanza (Elementali)")
+p("La <b>Risonanza</b> è il numero di <b>elementi diversi</b> tra i mostri che controlli (da 0 a 6). Le carte Elementali la usano come soglia "
+  "(\"<i>Risonanza 3:</i> …\") o come moltiplicatore.")
+
+# =====================================================================
+h1("12. Magie, Trappole, Contro e la catena")
+p("Quando una carta o un effetto si attiva, l'avversario può <b>rispondere</b>. Le risposte formano una <b>catena</b>, "
+  "che si risolve <b>dall'ultima carta alla prima</b>. Non c'è un limite alla lunghezza della catena.")
+table([
+    ["Velocità", "Carte", "Quando"],
+    ["1 · Normale", "Magie Normali, effetti dei mostri", "Solo nel tuo turno, mai in risposta."],
+    ["2 · Rapida", "Trappole, Magie Rapide, effetti con [Rapido]", "In qualsiasi momento, anche in risposta."],
+    ["3 · Contro", "Carte Contro", "In risposta; dopo una Contro risponde solo un'altra Contro."],
+], [32 * mm, 62 * mm, 76 * mm])
+bullets([
+    "Le Trappole e le Magie Rapide <b>coperte</b> si attivano solo <b>dal turno successivo</b>.",
+    "Le Trappole non si attivano dalla mano.",
+    "Le Contro si possono attivare anche <b>dalla mano</b>, pagando il costo aggiuntivo scritto sulla carta.",
+])
+
+h1("13. Vincere e perdere")
+bullets([
+    "Vinci quando i <b>LP dell'avversario</b> scendono a <b>0</b>.",
+    "Perdi se devi <b>pescare</b> e il tuo <b>mazzo è vuoto</b>.",
+    "Alcune carte rarissime offrono <b>condizioni di vittoria alternative</b>.",
+])
+h2("Al meglio di 3")
+bullets([
+    "Tra una partita e l'altra puoi scambiare carte con il tuo <b>side deck</b> (15 carte).",
+    "Il Territorio estratto in una partita <b>non può uscire</b> nella partita successiva.",
+])
+
+h1("14. Come leggere i testi delle carte")
+table([
+    ["Dicitura", "Significato"],
+    ["[1/turno]", "L'effetto si usa al massimo una volta per turno."],
+    ["[1/partita]", "L'effetto si usa al massimo una volta per partita."],
+    ["Rapido", "L'effetto ha velocità 2: si può usare anche nel turno avversario, in risposta."],
+    ["Costo:", "Quello che paghi per attivare la carta (LP, scarti, tributi, esili). Si paga anche se poi l'effetto viene negato."],
+    ["Evocazione:", "Come si mette in campo questa carta (Creature Supreme)."],
+    ["Resurrezione:", "Come si riporta in campo la Suprema dal Cimitero."],
+    ["Personale / Globale", "Le due parti dell'effetto di un Territorio."],
+    ["un avversario", "Uno qualsiasi dei tuoi avversari (pensato anche per il 2 contro 2)."],
+], [38 * mm, 132 * mm])
+
+h1("Appendice · 2 contro 2 (sperimentale)")
+p("Punti Vita separati; la squadra perde quando cadono entrambi i giocatori. Turni alternati (A1 → B1 → A2 → B2), ognuno con il proprio campo. "
+  "Si può attaccare qualsiasi avversario e le Trappole possono proteggere l'alleato. Sono attivi tutti e 4 i Territori.")
+
+p("<i>" + VERSION + " · Le regole possono cambiare dopo i test.</i>")
+
+
+def on_page(canvas, doc):
+    if doc.page == 1:
+        return
+    canvas.saveState()
+    canvas.setFont(BODY, 8)
+    canvas.setFillColor(colors.HexColor("#777777"))
+    canvas.drawString(20 * mm, 12 * mm, "ShatteredTCG · Regolamento")
+    canvas.drawRightString(190 * mm, 12 * mm, f"{doc.page}")
+    canvas.setStrokeColor(LINE)
+    canvas.line(20 * mm, 16 * mm, 190 * mm, 16 * mm)
+    canvas.restoreState()
+
+
+def main() -> int:
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    doc = SimpleDocTemplate(str(OUT), pagesize=A4, leftMargin=20 * mm, rightMargin=20 * mm, topMargin=18 * mm, bottomMargin=22 * mm,
+                            title="ShatteredTCG — Regolamento", author="ShatteredTCG", subject="Regolamento del gioco")
+    doc.build(story, onFirstPage=on_page, onLaterPages=on_page)
+    print(f"Creato {OUT.relative_to(ROOT)}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
