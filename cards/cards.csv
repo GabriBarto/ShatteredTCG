@@ -102,3 +102,7 @@ GEN-022;2;Frattura Improvvisa;Trappola;;;;;;;;;"Quando un avversario Evoca Speci
 GEN-023;2;Patto dell'Esploratore Libero;Magia;Normale;;;;;;;;[1/turno] Se non hai Evocato una Creatura Suprema in questa partita e non ne hai una in mano: peschi 2 carte.;Nessuno mi ha mandato. Per questo nessuno mi fermerà.;Rara
 GEN-T04;2;Biblioteca Infinita;Territorio;;;no;;;;;;Personale: [1/turno] Nella tua Fase di Preparazione, se hai 3 carte o meno in mano: peschi 1 carta.\nGlobale: Il limite di carte in mano è 5 invece di 7.;Ogni libro racconta un mondo che non esiste più.;Rara
 GEN-T05;2;Campo di Battaglia Eterno;Territorio;;;no;;;;;;Personale: [1/turno] Quando un tuo mostro distrugge un mostro in battaglia: infliggi 300 danni a un avversario.\nGlobale: Tutti i mostri in Posizione di Attacco guadagnano 300 ATK.;;Rara
+GEN-024;2;Sovrano Senza Mondo;Suprema;;;no;;Viandante;10;2800;2600;"Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori di qualsiasi archetipo, con somma dei livelli 10 o più.
+(1) L'effetto Personale del tuo Territorio si può usare 2 volte per turno invece di 1.
+(2) [1/partita] Quando questa carta lascia il campo: puoi sostituire il tuo Territorio con uno degli altri 2 del tuo pool.
+Resurrezione: Se questa carta è nel Cimitero: puoi pagare 1000 LP e tributare 2 Servitori con somma dei livelli 8 o più; Evocala Specialmente nella tua Zona Suprema.";Il suo mondo è finito. Ogni frammento è il suo regno.;Ultra

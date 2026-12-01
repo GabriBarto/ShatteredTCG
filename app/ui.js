@@ -383,7 +383,14 @@
       st.push(btn('Risolta → Cimitero', { type: 'move', player: me, uid: c.uid, to: 'gy' }));
       group('Magia / Trappola', st);
     }
-    if (c.zone === 'territory') group('Territorio', [btn('Annuncia effetto', { type: 'announce', player: me, uid: c.uid })]);
+    if (c.zone === 'territory') {
+      group('Territorio', [btn('Annuncia effetto', { type: 'announce', player: me, uid: c.uid })]);
+      const pool = state.players[c.ctrl].removedTerritories || [];
+      if (c.ctrl === me && pool.length) {
+        group('Cambia Territorio (per effetto, es. Sovrano Senza Mondo)', pool.map((id) =>
+          btn(`→ ${esc(DATA.cards[id].name)}`, { type: 'changeTerritory', player: me, target: c.ctrl, territoryId: id })));
+      }
+    }
 
     if (['monster', 'suprema', 'st', 'territory'].includes(c.zone)) {
       group('Segnalini', [btn('+1', { type: 'counter', player: me, uid: c.uid, delta: 1 }, { cls: 'small' }), btn('−1', { type: 'counter', player: me, uid: c.uid, delta: -1 }, { cls: 'small' })]);

@@ -1648,6 +1648,22 @@ window.SHATTERED_DATA = {
    "text": "Personale: [1/turno] Quando un tuo mostro distrugge un mostro in battaglia: infliggi 300 danni a un avversario.\nGlobale: Tutti i mostri in Posizione di Attacco guadagnano 300 ATK.",
    "flavor": "",
    "image": "../output/cards/GEN-T05.png"
+  },
+  "GEN-024": {
+   "id": "GEN-024",
+   "name": "Sovrano Senza Mondo",
+   "kind": "Suprema",
+   "subtype": "",
+   "archetype": "",
+   "servant": false,
+   "attribute": "",
+   "type": "Viandante",
+   "level": 10,
+   "atk": 2800,
+   "def": 2600,
+   "text": "Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori di qualsiasi archetipo, con somma dei livelli 10 o più.\n(1) L'effetto Personale del tuo Territorio si può usare 2 volte per turno invece di 1.\n(2) [1/partita] Quando questa carta lascia il campo: puoi sostituire il tuo Territorio con uno degli altri 2 del tuo pool.\nResurrezione: Se questa carta è nel Cimitero: puoi pagare 1000 LP e tributare 2 Servitori con somma dei livelli 8 o più; Evocala Specialmente nella tua Zona Suprema.",
+   "flavor": "Il suo mondo è finito. Ogni frammento è il suo regno.",
+   "image": "../output/cards/GEN-024.png"
   }
  },
  "decks": {

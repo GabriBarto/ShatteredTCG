@@ -73,6 +73,7 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 | Token dei Territori | pulsante **"+ Token …"** accanto ai punti vita |
 | Limite di mano diverso (es. Biblioteca Infinita: 5) | pulsanti **− / +** accanto a "Mano … max": vale da subito e si controlla a fine turno |
 | Danni o cura da effetti | pulsanti −1000…+500 accanto ai punti vita, oppure scrivi un numero e premi Invio |
+| Sostituire il Territorio (es. Sovrano Senza Mondo) | clicca il tuo Territorio → **Cambia Territorio** → scegli uno degli altri 2 del pool (quello vecchio torna nel pool) |
 | Effetto di un mostro o del Territorio | **"Annuncia effetto"** (lo scrive nel registro) |
 | Magia o Trappola risolta | **"Risolta → Cimitero"** |
 

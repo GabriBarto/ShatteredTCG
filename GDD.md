@@ -461,7 +461,7 @@ Note di design:
 
 ---
 
-### Carte generiche (complete: 23 carte + 5 Territori)
+### Carte generiche (24 carte + 5 Territori)
 
 Senza archetipo, utilizzabili in qualsiasi mazzo (ID `GEN-…`, tipo di mostro di lavoro *Viandante*). Tema comune: gli **esploratori liberi** (mazzi senza Suprema) e carte di supporto.
 
@@ -470,7 +470,14 @@ Senza archetipo, utilizzabili in qualsiasi mazzo (ID `GEN-…`, tipo di mostro d
 | 1 (GEN-001…015) | Mercenario Errante, Cartografo dei Frammenti, Golem di Frammenti, **Servo Senza Padrone** (Servitore), Bestia del Varco (senza effetto), Custode dei Frammenti | Frammento di Ricordo, Squarcio Dimensionale (R), Tempesta di Frammenti, Ancoraggio, Riflesso del Multiverso (R) | Crollo del Varco, Eco Spezzata, Catene del Vuoto | Rifiuto del Multiverso |
 | 2 (GEN-016…023) | Chimera Instabile, Sentinella di Confine, **Mutaforma del Varco** (Servitore), Spirito Smarrito | Scambio di Frammenti, Ritorno al Varco (R), Patto dell'Esploratore Libero | Frattura Improvvisa | — |
 
-**[DA TESTARE]** Servo Senza Padrone e Mutaforma (Supreme evocate con Servitori di altri archetipi), Frattura Improvvisa (esilia anche le resurrezioni della Suprema), Crollo del Varco (ferma un'intera Battaglia), Biblioteca Infinita (mano massima 5).
+**Creatura Suprema generica — GEN-024 Sovrano Senza Mondo** · Lv 10 · ATK 2800 / DEF 2600 · nessun elemento, nessun archetipo.
+- Evocazione: almeno 2 Servitori **di qualsiasi archetipo**, somma dei livelli ≥ 10.
+- (1) L'effetto Personale del tuo Territorio si usa **2 volte per turno**.
+- (2) [1/partita] Quando lascia il campo: puoi **sostituire il tuo Territorio** con uno degli altri 2 del pool (una delle "poche carte rare che modificano il Territorio").
+- Resurrezione: paga 1000 LP + 2 Servitori con somma ≥ 8.
+- Bilanciamento: statistiche più basse delle Supreme d'archetipo e resurrezione più cara, perché si può giocare in qualsiasi mazzo; non attiva il supporto d'archetipo ("Suprema Eroe", ecc.).
+
+**[DA TESTARE]** Sovrano Senza Mondo (finisce in tutti i mazzi?), Servo Senza Padrone e Mutaforma (Supreme evocate con Servitori di altri archetipi), Frattura Improvvisa (esilia anche le resurrezioni della Suprema), Crollo del Varco (ferma un'intera Battaglia), Biblioteca Infinita (mano massima 5).
 
 ### Territori generici (5)
 

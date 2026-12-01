@@ -216,6 +216,21 @@ test('partite salvate prima del limite modificabile: vale 7', () => {
   assert.match(E.check(s, { type: 'nextPhase', player: s.active }), /fino ad averne 7/);
 });
 
+test('cambia Territorio con uno del pool; quello vecchio torna nel pool', () => {
+  let s = game();
+  const p = s.active;
+  const oldId = s.cards[s.players[p].territory].id;
+  const [next, other] = s.players[p].removedTerritories;
+  s = E.apply(s, { type: 'changeTerritory', player: p, territoryId: next });
+  const now = s.cards[s.players[p].territory];
+  assert.strictEqual(now.id, next);
+  assert.strictEqual(now.zone, 'territory');
+  assert.ok(now.faceUp);
+  assert.deepStrictEqual([...s.players[p].removedTerritories].sort(), [oldId, other].sort());
+  assert.strictEqual(Object.values(s.cards).filter((c) => c.zone === 'territory' && c.ctrl === p).length, 1);
+  assert.match(E.check(s, { type: 'changeTerritory', player: p, territoryId: 'EROE-001' }), /non è nel pool/);
+});
+
 test('mazzo vuoto: chi deve pescare perde', () => {
   let s = game();
   const second = 1 - s.active;

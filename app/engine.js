@@ -473,6 +473,28 @@
         log(s, `${s.players[target].name} ${delta > 0 ? 'guadagna' : 'perde'} ${Math.abs(delta)} LP (ora ${s.players[target].lp}).`);
       },
 
+      // Sostituisce il Territorio con uno degli altri del pool (es. Sovrano Senza Mondo).
+      // Il Territorio sostituito torna fuori dal gioco, tra quelli del pool non in campo.
+      changeTerritory(s, a) {
+        const target = a.target ?? a.player;
+        const p = s.players[target];
+        const pool = p.removedTerritories || [];
+        const i = pool.indexOf(a.territoryId);
+        if (i < 0) fail('Quel Territorio non è nel pool di questo giocatore.');
+        const old = p.territory ? s.cards[p.territory] : null;
+        if (old) {
+          detach(s, old);
+          delete s.cards[old.uid];
+          pool[i] = old.id;
+        } else {
+          pool.splice(i, 1);
+        }
+        const uid = makeCard(s, a.territoryId, target, null);
+        s.cards[uid].faceUp = true;
+        placeOnField(s, s.cards[uid], target, 'territory');
+        log(s, `${p.name} cambia Territorio: ${old ? `"${def(old).name}" → ` : ''}"${db[a.territoryId].name}".`);
+      },
+
       handLimit(s, a) {
         const target = a.target ?? a.player;
         const value = Math.trunc(a.value);
