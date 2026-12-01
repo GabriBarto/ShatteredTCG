@@ -15,7 +15,7 @@ window.SHATTERED_DATA = {
    "def": 2500,
    "text": "Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori \"Eroe\" con somma dei livelli 10 o più.\n(1) Gli altri mostri \"Eroe\" che controlli guadagnano 500 ATK.\n(2) [1/turno, Rapido] Quando un mostro \"Eroe\" che controlli viene scelto come bersaglio da un effetto di un avversario: puoi pagare 1000 LP; questa carta diventa il nuovo bersaglio.\nResurrezione: Se questa carta è nel Cimitero: puoi tributare 2 Servitori \"Eroe\" con somma dei livelli 8 o più; Evocala Specialmente nella tua Zona Suprema.",
    "flavor": "Finché un frammento di cielo resta acceso, lui resta in piedi.",
-   "image": "../output/cards/EROE-001.png"
+   "image": "../output/cards/EROE-001.png?v=cde0bb01"
   },
   "EROE-002": {
    "id": "EROE-002",
@@ -31,7 +31,7 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "(1) [1/turno] Quando questa carta viene Evocata Normalmente: puoi aggiungere alla tua mano dal Mazzo 1 Creatura Suprema \"Eroe\".\n(2) [1/turno] Se questa carta viene tributata per l'Evocazione o la Resurrezione di una Creatura Suprema \"Eroe\": peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/EROE-002.png"
+   "image": "../output/cards/EROE-002.png?v=856a587c"
   },
   "EROE-003": {
    "id": "EROE-003",
@@ -47,7 +47,7 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "[1/turno] Quando questa carta viene Evocata: puoi aggiungere alla tua mano dal Mazzo 1 Magia o Trappola \"Eroe\".",
    "flavor": "",
-   "image": "../output/cards/EROE-003.png"
+   "image": "../output/cards/EROE-003.png?v=bdc4ebd5"
   },
   "EROE-004": {
    "id": "EROE-004",
@@ -63,7 +63,7 @@ window.SHATTERED_DATA = {
    "def": 2300,
    "text": "(1) Puoi Evocare Specialmente questa carta dalla mano tributando 1 \"Token Cittadino\".\n(2) Quando questa carta blocca: guadagna 500 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/EROE-004.png"
+   "image": "../output/cards/EROE-004.png?v=c8b74e1f"
   },
   "EROE-005": {
    "id": "EROE-005",
@@ -79,7 +79,7 @@ window.SHATTERED_DATA = {
    "def": 600,
    "text": "[1/turno, Rapido] Durante il turno di un avversario, se un mostro \"Eroe\" che controlli viene distrutto: puoi Evocare Specialmente questa carta dalla mano in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/EROE-005.png"
+   "image": "../output/cards/EROE-005.png?v=9e0f816d"
   },
   "EROE-006": {
    "id": "EROE-006",
@@ -95,7 +95,7 @@ window.SHATTERED_DATA = {
    "def": 1700,
    "text": "(1) [1/turno] Se controlli una Creatura Suprema \"Eroe\": puoi Evocare Specialmente questa carta dalla mano.\n(2) Quando questa carta distrugge un mostro in battaglia: guadagni 500 LP.",
    "flavor": "",
-   "image": "../output/cards/EROE-006.png"
+   "image": "../output/cards/EROE-006.png?v=3e43c777"
   },
   "EROE-007": {
    "id": "EROE-007",
@@ -111,7 +111,7 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "[1/partita] Se la tua Creatura Suprema \"Eroe\" è esiliata: puoi esiliare questa carta e 2 Servitori \"Eroe\" dal tuo Cimitero; Evoca Specialmente quella Creatura Suprema nella tua Zona Suprema. Questa Evocazione conta come Resurrezione.",
    "flavor": "",
-   "image": "../output/cards/EROE-007.png"
+   "image": "../output/cards/EROE-007.png?v=f2603ca2"
   },
   "EROE-008": {
    "id": "EROE-008",
@@ -127,7 +127,7 @@ window.SHATTERED_DATA = {
    "def": 2100,
    "text": "Quando questa carta blocca: il mostro attaccante perde 500 ATK fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/EROE-008.png"
+   "image": "../output/cards/EROE-008.png?v=d104c02d"
   },
   "EROE-009": {
    "id": "EROE-009",
@@ -143,7 +143,7 @@ window.SHATTERED_DATA = {
    "def": 900,
    "text": "[1/turno] Se un avversario controlla più mostri di te: puoi Evocare Specialmente questa carta dalla mano.",
    "flavor": "Non chiede grazie. Non le serve.",
-   "image": "../output/cards/EROE-009.png"
+   "image": "../output/cards/EROE-009.png?v=a81043cd"
   },
   "EROE-010": {
    "id": "EROE-010",
@@ -159,7 +159,7 @@ window.SHATTERED_DATA = {
    "def": 1500,
    "text": "[1/turno] Quando questa carta viene Evocata Normalmente: guarda le prime 3 carte del tuo Mazzo, aggiungine alla tua mano 1 \"Eroe\" e metti le altre in fondo al Mazzo in qualsiasi ordine.",
    "flavor": "",
-   "image": "../output/cards/EROE-010.png"
+   "image": "../output/cards/EROE-010.png?v=6ea1438e"
   },
   "EROE-011": {
    "id": "EROE-011",
@@ -175,7 +175,7 @@ window.SHATTERED_DATA = {
    "def": 1600,
    "text": "Quando questa carta viene bloccata da un mostro in Posizione di Difesa: se il suo ATK supera la DEF del bloccante, infligge la differenza come danno.",
    "flavor": "",
-   "image": "../output/cards/EROE-011.png"
+   "image": "../output/cards/EROE-011.png?v=e9ff8bee"
   },
   "EROE-012": {
    "id": "EROE-012",
@@ -191,7 +191,7 @@ window.SHATTERED_DATA = {
    "def": 300,
    "text": "[1/turno, Rapido] Puoi tributare questa carta; fino alla fine del turno, i mostri \"Eroe\" che controlli non possono essere distrutti da effetti.",
    "flavor": "",
-   "image": "../output/cards/EROE-012.png"
+   "image": "../output/cards/EROE-012.png?v=381fef9d"
   },
   "EROE-013": {
    "id": "EROE-013",
@@ -207,7 +207,7 @@ window.SHATTERED_DATA = {
    "def": 2400,
    "text": "(1) Quando questa carta viene Evocata con un tributo che include almeno 1 Token: peschi 1 carta.\n(2) [1/turno] Puoi far tornare in mano 1 Magia o Trappola che un avversario controlla.",
    "flavor": "",
-   "image": "../output/cards/EROE-013.png"
+   "image": "../output/cards/EROE-013.png?v=535c077f"
   },
   "EROE-014": {
    "id": "EROE-014",
@@ -223,7 +223,7 @@ window.SHATTERED_DATA = {
    "def": 2500,
    "text": "Se controlli una Creatura Suprema \"Eroe\", gli avversari non possono scegliere questa carta come bersaglio con effetti.",
    "flavor": "",
-   "image": "../output/cards/EROE-014.png"
+   "image": "../output/cards/EROE-014.png?v=62b2e27a"
   },
   "EROE-015": {
    "id": "EROE-015",
@@ -239,7 +239,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano dal Mazzo 1 Servitore \"Eroe\" di Livello 4 o inferiore.",
    "flavor": "",
-   "image": "../output/cards/EROE-015.png"
+   "image": "../output/cards/EROE-015.png?v=0e1c2130"
   },
   "EROE-016": {
    "id": "EROE-016",
@@ -255,7 +255,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fai tornare in mano 1 mostro \"Eroe\" che controlli; poi puoi Evocare Specialmente 1 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/EROE-016.png"
+   "image": "../output/cards/EROE-016.png?v=e302debd"
   },
   "EROE-017": {
    "id": "EROE-017",
@@ -271,7 +271,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Mostra 1 Creatura Suprema \"Eroe\" dalla tua mano; aggiungi alla tua mano dal Mazzo 1 Servitore \"Eroe\", poi rimescola il tuo Mazzo.",
    "flavor": "",
-   "image": "../output/cards/EROE-017.png"
+   "image": "../output/cards/EROE-017.png?v=4ed3babd"
   },
   "EROE-018": {
    "id": "EROE-018",
@@ -287,7 +287,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano 1 Servitore \"Eroe\" dal tuo Cimitero.",
    "flavor": "",
-   "image": "../output/cards/EROE-018.png"
+   "image": "../output/cards/EROE-018.png?v=e2115470"
   },
   "EROE-019": {
    "id": "EROE-019",
@@ -303,7 +303,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: cambia 1 mostro \"Eroe\" che controlli in Posizione di Difesa; quel mostro guadagna 1000 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/EROE-019.png"
+   "image": "../output/cards/EROE-019.png?v=5ab8494a"
   },
   "EROE-020": {
    "id": "EROE-020",
@@ -319,7 +319,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un mostro \"Eroe\" che controlli viene distrutto in battaglia: paga 1000 LP; fai tornare in mano il mostro che lo ha distrutto.",
    "flavor": "",
-   "image": "../output/cards/EROE-020.png"
+   "image": "../output/cards/EROE-020.png?v=0e199ee9"
   },
   "EROE-021": {
    "id": "EROE-021",
@@ -335,7 +335,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco e non controlli mostri: Evoca Specialmente 2 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/EROE-021.png"
+   "image": "../output/cards/EROE-021.png?v=2ea357e5"
   },
   "EROE-022": {
    "id": "EROE-022",
@@ -351,7 +351,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: paga 1000 LP (se attivata dalla mano: paga altri 1000 LP).\nQuando un avversario attiva una carta o un effetto che distruggerebbe uno o più mostri \"Eroe\" che controlli: nega l'attivazione e distruggi quella carta.",
    "flavor": "",
-   "image": "../output/cards/EROE-022.png"
+   "image": "../output/cards/EROE-022.png?v=3c5bbef9"
   },
   "EROE-T01": {
    "id": "EROE-T01",
@@ -367,7 +367,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutti i mostri in Posizione di Difesa guadagnano 300 DEF.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se quel giocatore controlla meno mostri del suo avversario, Evoca Specialmente 1 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.",
    "flavor": "Una città strappata al suo mondo, che si rifiuta di cadere.",
-   "image": "../output/cards/EROE-T01.png"
+   "image": "../output/cards/EROE-T01.png?v=01bcbea3"
   },
   "EROE-T02": {
    "id": "EROE-T02",
@@ -383,7 +383,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno per giocatore] Quando un mostro blocca un attacco e non viene distrutto: il suo controllore guadagna 500 LP.",
    "flavor": "Da quassù si vede ogni colpo arrivare. Non tutti si possono fermare.",
-   "image": "../output/cards/EROE-T02.png"
+   "image": "../output/cards/EROE-T02.png?v=32a3f2d4"
   },
   "EROE-TK1": {
    "id": "EROE-TK1",
@@ -399,7 +399,7 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "Questa carta è generata da effetti come \"Metropoli Sospesa\".",
    "flavor": "",
-   "image": "../output/cards/EROE-TK1.png"
+   "image": "../output/cards/EROE-TK1.png?v=e5792399"
   },
   "CATT-001": {
    "id": "CATT-001",
@@ -415,7 +415,7 @@ window.SHATTERED_DATA = {
    "def": 2200,
    "text": "Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori \"Cattivo\" con somma dei livelli 10 o più.\n(1) [1/turno] Puoi attivare 1 Trappola \"Cattivo\" nel turno in cui l'hai coperta.\n(2) Ogni volta che attivi una Trappola \"Cattivo\": 1 mostro controllato da un avversario perde 500 ATK fino alla fine del turno.\nResurrezione: Se questa carta è nel Cimitero: puoi tributare 2 Servitori \"Cattivo\" con somma dei livelli 8 o più e mandare al Cimitero 1 Trappola coperta che controlli; Evocala Specialmente nella tua Zona Suprema.",
    "flavor": "Ogni filo della rete porta a lui.",
-   "image": "../output/cards/CATT-001.png"
+   "image": "../output/cards/CATT-001.png?v=667e63d9"
   },
   "CATT-002": {
    "id": "CATT-002",
@@ -431,7 +431,7 @@ window.SHATTERED_DATA = {
    "def": 500,
    "text": "[1/turno] Quando questa carta viene Evocata: puoi aggiungere alla tua mano dal Mazzo 1 Creatura Suprema \"Cattivo\".",
    "flavor": "",
-   "image": "../output/cards/CATT-002.png"
+   "image": "../output/cards/CATT-002.png?v=c9f6bf15"
   },
   "CATT-003": {
    "id": "CATT-003",
@@ -447,7 +447,7 @@ window.SHATTERED_DATA = {
    "def": 1200,
    "text": "[1/turno] Quando questa carta viene Evocata Normalmente: puoi aggiungere alla tua mano 1 Trappola \"Cattivo\" dal tuo Cimitero.",
    "flavor": "",
-   "image": "../output/cards/CATT-003.png"
+   "image": "../output/cards/CATT-003.png?v=35ea9794"
   },
   "CATT-004": {
    "id": "CATT-004",
@@ -463,7 +463,7 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "[1/turno] Puoi pagare 500 LP; aggiungi alla tua mano dal Mazzo 1 Trappola \"Cattivo\".",
    "flavor": "",
-   "image": "../output/cards/CATT-004.png"
+   "image": "../output/cards/CATT-004.png?v=c63aa7fb"
   },
   "CATT-005": {
    "id": "CATT-005",
@@ -479,7 +479,7 @@ window.SHATTERED_DATA = {
    "def": 200,
    "text": "[1/turno, Rapido] Quando attivi una Trappola \"Cattivo\": puoi Evocare Specialmente questa carta dalla mano in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/CATT-005.png"
+   "image": "../output/cards/CATT-005.png?v=fe041007"
   },
   "CATT-006": {
    "id": "CATT-006",
@@ -495,7 +495,7 @@ window.SHATTERED_DATA = {
    "def": 1500,
    "text": "[1/turno] Se nel tuo Cimitero ci sono 3 o più Trappole: puoi Evocare Specialmente questa carta dalla mano.",
    "flavor": "",
-   "image": "../output/cards/CATT-006.png"
+   "image": "../output/cards/CATT-006.png?v=bd101a01"
   },
   "CATT-007": {
    "id": "CATT-007",
@@ -511,7 +511,7 @@ window.SHATTERED_DATA = {
    "def": 1300,
    "text": "[1/partita] Se la tua Creatura Suprema \"Cattivo\" è esiliata: puoi esiliare questa carta e 2 Trappole \"Cattivo\" dal tuo Cimitero; Evoca Specialmente quella Creatura Suprema nella tua Zona Suprema. Questa Evocazione conta come Resurrezione.",
    "flavor": "",
-   "image": "../output/cards/CATT-007.png"
+   "image": "../output/cards/CATT-007.png?v=c3e1ca2c"
   },
   "CATT-008": {
    "id": "CATT-008",
@@ -527,7 +527,7 @@ window.SHATTERED_DATA = {
    "def": 600,
    "text": "Nessun effetto.",
    "flavor": "Non ha piani. Ha solo fame.",
-   "image": "../output/cards/CATT-008.png"
+   "image": "../output/cards/CATT-008.png?v=693d6619"
   },
   "CATT-009": {
    "id": "CATT-009",
@@ -543,7 +543,7 @@ window.SHATTERED_DATA = {
    "def": 1200,
    "text": "Quando questa carta viene bloccata: il mostro bloccante perde 600 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/CATT-009.png"
+   "image": "../output/cards/CATT-009.png?v=30447a96"
   },
   "CATT-010": {
    "id": "CATT-010",
@@ -559,7 +559,7 @@ window.SHATTERED_DATA = {
    "def": 1600,
    "text": "(1) Questa carta è considerata anche un mostro \"Eroe\".\n(2) [1/turno] Quando questa carta viene scoperta: puoi aggiungere alla tua mano 1 Trappola \"Cattivo\" dal tuo Cimitero.",
    "flavor": "Il sorriso più luminoso nasconde i denti più affilati.",
-   "image": "../output/cards/CATT-010.png"
+   "image": "../output/cards/CATT-010.png?v=9be3431f"
   },
   "CATT-011": {
    "id": "CATT-011",
@@ -575,7 +575,7 @@ window.SHATTERED_DATA = {
    "def": 2200,
    "text": "Quando questa carta viene Evocata: puoi esiliare fino a 2 carte dal Cimitero di un avversario.",
    "flavor": "",
-   "image": "../output/cards/CATT-011.png"
+   "image": "../output/cards/CATT-011.png?v=c86976b4"
   },
   "CATT-012": {
    "id": "CATT-012",
@@ -591,7 +591,7 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "Ogni volta che una Trappola \"Cattivo\" si risolve: questa carta guadagna 300 ATK (massimo +900).",
    "flavor": "",
-   "image": "../output/cards/CATT-012.png"
+   "image": "../output/cards/CATT-012.png?v=ba938f4b"
   },
   "CATT-013": {
    "id": "CATT-013",
@@ -607,7 +607,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano dal Mazzo 1 Trappola \"Cattivo\", poi scarta 1 carta.",
    "flavor": "",
-   "image": "../output/cards/CATT-013.png"
+   "image": "../output/cards/CATT-013.png?v=7d9702cf"
   },
   "CATT-014": {
    "id": "CATT-014",
@@ -623,7 +623,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fino alla fine del turno, le carte coperte che controlli non possono essere distrutte né fatte tornare in mano da effetti.",
    "flavor": "",
-   "image": "../output/cards/CATT-014.png"
+   "image": "../output/cards/CATT-014.png?v=8ee6d1aa"
   },
   "CATT-015": {
    "id": "CATT-015",
@@ -639,7 +639,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario Evoca un mostro: quel mostro non può attaccare né bloccare fino alla fine del prossimo turno.",
    "flavor": "",
-   "image": "../output/cards/CATT-015.png"
+   "image": "../output/cards/CATT-015.png?v=7468f51d"
   },
   "CATT-016": {
    "id": "CATT-016",
@@ -655,7 +655,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Se un avversario controlla un Token: prendi il controllo di quel Token fino alla fine del turno. Puoi tributarlo.",
    "flavor": "",
-   "image": "../output/cards/CATT-016.png"
+   "image": "../output/cards/CATT-016.png?v=b6152857"
   },
   "CATT-017": {
    "id": "CATT-017",
@@ -671,7 +671,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un mostro di un avversario blocca: distruggi quel mostro dopo il calcolo dei danni.",
    "flavor": "",
-   "image": "../output/cards/CATT-017.png"
+   "image": "../output/cards/CATT-017.png?v=072c3d01"
   },
   "CATT-018": {
    "id": "CATT-018",
@@ -687,7 +687,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario Evoca Specialmente un mostro con 2000 o più ATK (non una Creatura Suprema): paga 1000 LP; metti quel mostro in fondo al Mazzo del suo proprietario.",
    "flavor": "",
-   "image": "../output/cards/CATT-018.png"
+   "image": "../output/cards/CATT-018.png?v=ad029c6f"
   },
   "CATT-019": {
    "id": "CATT-019",
@@ -703,7 +703,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: infliggi a quell'avversario danno pari alla metà dell'ATK del mostro attaccante.",
    "flavor": "",
-   "image": "../output/cards/CATT-019.png"
+   "image": "../output/cards/CATT-019.png?v=ecf0bf8c"
   },
   "CATT-020": {
    "id": "CATT-020",
@@ -719,7 +719,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario attiva una Magia: quell'avversario scarta 1 carta a caso.",
    "flavor": "",
-   "image": "../output/cards/CATT-020.png"
+   "image": "../output/cards/CATT-020.png?v=a95aef32"
   },
   "CATT-021": {
    "id": "CATT-021",
@@ -735,7 +735,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un mostro \"Cattivo\" che controlli viene distrutto: Evoca Specialmente dal tuo Cimitero 1 Servitore \"Cattivo\" di Livello 4 o inferiore.",
    "flavor": "",
-   "image": "../output/cards/CATT-021.png"
+   "image": "../output/cards/CATT-021.png?v=4c777df6"
   },
   "CATT-022": {
    "id": "CATT-022",
@@ -751,7 +751,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: paga 1000 LP (se attivata dalla mano: paga altri 1000 LP).\nQuando un avversario attiva una Trappola o una Contro: nega l'attivazione; poi puoi coprire quella carta nel tuo campo.",
    "flavor": "",
-   "image": "../output/cards/CATT-022.png"
+   "image": "../output/cards/CATT-022.png?v=814d4fba"
   },
   "CATT-T01": {
    "id": "CATT-T01",
@@ -767,7 +767,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Ogni giocatore può attivare una Trappola nello stesso turno in cui l'ha coperta, pagando 500 LP.",
    "flavor": "Nessuno evade. Al massimo, cambia cella.",
-   "image": "../output/cards/CATT-T01.png"
+   "image": "../output/cards/CATT-T01.png?v=1a675fcf"
   },
   "CATT-T02": {
    "id": "CATT-T02",
@@ -783,7 +783,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) I Token non possono bloccare.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se nel suo Cimitero ci sono 2 o più Trappole, Evoca Specialmente 1 \"Token Larva\" (Oscurità, Livello 2, ATK 500 / DEF 0).",
    "flavor": "",
-   "image": "../output/cards/CATT-T02.png"
+   "image": "../output/cards/CATT-T02.png?v=7d506345"
   },
   "CATT-TK1": {
    "id": "CATT-TK1",
@@ -799,7 +799,7 @@ window.SHATTERED_DATA = {
    "def": 0,
    "text": "Questa carta è generata da effetti come \"Pianeta Alveare\".",
    "flavor": "",
-   "image": "../output/cards/CATT-TK1.png"
+   "image": "../output/cards/CATT-TK1.png?v=480c82b9"
   },
   "GEN-T01": {
    "id": "GEN-T01",
@@ -815,7 +815,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) [1/turno] Nella Fase di Preparazione di ogni giocatore: quel giocatore può mettere in fondo al Mazzo 1 carta dalla mano; se lo fa, pesca 1 carta.\n(2) Ogni volta che un giocatore Evoca Specialmente un mostro dal Cimitero, paga 300 LP.",
    "flavor": "Tutte le strade si incrociano qui. Nessuna torna indietro gratis.",
-   "image": "../output/cards/GEN-T01.png"
+   "image": "../output/cards/GEN-T01.png?v=91f14805"
   },
   "GEN-T02": {
    "id": "GEN-T02",
@@ -831,7 +831,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) I mostri di Livello 7 o superiore guadagnano 300 ATK.\n(2) [1/turno per giocatore] Ogni giocatore può Evocare Normalmente 1 mostro di Livello 5 o 6 senza tributi; il suo ATK è dimezzato fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/GEN-T02.png"
+   "image": "../output/cards/GEN-T02.png?v=4d00dcb4"
   },
   "GEN-T03": {
    "id": "GEN-T03",
@@ -847,7 +847,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutti i mostri di Luce e di Oscurità guadagnano 200 ATK.\n(2) Quando una Creatura Suprema viene distrutta: il suo controllore pesca 1 carta.",
    "flavor": "Dove la luce e l'ombra si toccano, il Multiverso trattiene il fiato.",
-   "image": "../output/cards/GEN-T03.png"
+   "image": "../output/cards/GEN-T03.png?v=03c94316"
   },
   "ELEM-001": {
    "id": "ELEM-001",
@@ -863,7 +863,7 @@ window.SHATTERED_DATA = {
    "def": 2800,
    "text": "Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori \"Elementale\" di almeno 3 elementi diversi, con somma dei livelli 10 o più.\n(1) Questa carta è di tutti gli elementi, ma per la Risonanza conta come 1 solo elemento.\n(2) Guadagna 200 ATK per ogni elemento diverso tra i mostri nel tuo Cimitero.\nResurrezione: Se questa carta è nel Cimitero: puoi tributare 2 Servitori \"Elementale\" di elementi diversi con somma dei livelli 8 o più; Evocala Specialmente nella tua Zona Suprema.",
    "flavor": "Sei voci, un solo respiro.",
-   "image": "../output/cards/ELEM-001.png"
+   "image": "../output/cards/ELEM-001.png?v=5bf420c3"
   },
   "ELEM-002": {
    "id": "ELEM-002",
@@ -879,7 +879,7 @@ window.SHATTERED_DATA = {
    "def": 800,
    "text": "[1/turno] Quando questa carta viene Evocata: infliggi 300 danni a un avversario (600 se hai Risonanza 3 o più).",
    "flavor": "",
-   "image": "../output/cards/ELEM-002.png"
+   "image": "../output/cards/ELEM-002.png?v=22c37544"
   },
   "ELEM-003": {
    "id": "ELEM-003",
@@ -895,7 +895,7 @@ window.SHATTERED_DATA = {
    "def": 1400,
    "text": "[1/turno] Quando questa carta viene Evocata: puoi aggiungere alla tua mano dal Mazzo 1 Creatura Suprema \"Elementale\".",
    "flavor": "",
-   "image": "../output/cards/ELEM-003.png"
+   "image": "../output/cards/ELEM-003.png?v=6ae7fe0c"
   },
   "ELEM-004": {
    "id": "ELEM-004",
@@ -911,7 +911,7 @@ window.SHATTERED_DATA = {
    "def": 1900,
    "text": "[1/turno] Quando questa carta viene Evocata Normalmente: puoi Evocare Specialmente dalla mano 1 Servitore \"Elementale\" di Livello 3 o inferiore e di un elemento diverso.",
    "flavor": "",
-   "image": "../output/cards/ELEM-004.png"
+   "image": "../output/cards/ELEM-004.png?v=5f9accec"
   },
   "ELEM-005": {
    "id": "ELEM-005",
@@ -927,7 +927,7 @@ window.SHATTERED_DATA = {
    "def": 500,
    "text": "[1/turno, Rapido] Quando un mostro avversario dichiara un attacco: puoi Evocare Specialmente questa carta dalla mano in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/ELEM-005.png"
+   "image": "../output/cards/ELEM-005.png?v=a7dcfc2f"
   },
   "ELEM-006": {
    "id": "ELEM-006",
@@ -943,7 +943,7 @@ window.SHATTERED_DATA = {
    "def": 300,
    "text": "(1) [1/turno] Se controlli un mostro \"Elementale\": puoi Evocare Specialmente questa carta dalla mano.\n(2) Se questa carta viene tributata per una Creatura Suprema \"Elementale\": guadagni 1000 LP.",
    "flavor": "",
-   "image": "../output/cards/ELEM-006.png"
+   "image": "../output/cards/ELEM-006.png?v=c65eb6af"
   },
   "ELEM-007": {
    "id": "ELEM-007",
@@ -959,7 +959,7 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "[1/partita] Se la tua Creatura Suprema \"Elementale\" è esiliata: puoi esiliare questa carta e 2 Servitori \"Elementale\" di elementi diversi dal tuo Cimitero; Evoca Specialmente quella Creatura Suprema nella tua Zona Suprema. Questa Evocazione conta come Resurrezione.",
    "flavor": "",
-   "image": "../output/cards/ELEM-007.png"
+   "image": "../output/cards/ELEM-007.png?v=e86a6f31"
   },
   "ELEM-008": {
    "id": "ELEM-008",
@@ -975,7 +975,7 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "(1) Quando questa carta distrugge un mostro in battaglia: infliggi 500 danni a un avversario.\n(2) [1/partita] Se questa carta è nel Cimitero e hai Risonanza 3 o più: puoi Evocarla Specialmente.",
    "flavor": "",
-   "image": "../output/cards/ELEM-008.png"
+   "image": "../output/cards/ELEM-008.png?v=f1da5af7"
   },
   "ELEM-009": {
    "id": "ELEM-009",
@@ -991,7 +991,7 @@ window.SHATTERED_DATA = {
    "def": 2400,
    "text": "Quando questa carta viene Evocata: puoi far tornare in mano 1 Magia o Trappola controllata da un avversario.",
    "flavor": "",
-   "image": "../output/cards/ELEM-009.png"
+   "image": "../output/cards/ELEM-009.png?v=dca7d59e"
   },
   "ELEM-010": {
    "id": "ELEM-010",
@@ -1007,7 +1007,7 @@ window.SHATTERED_DATA = {
    "def": 2600,
    "text": "Risonanza 2: gli altri mostri \"Elementale\" che controlli guadagnano 300 DEF.",
    "flavor": "",
-   "image": "../output/cards/ELEM-010.png"
+   "image": "../output/cards/ELEM-010.png?v=4cbe535b"
   },
   "ELEM-011": {
    "id": "ELEM-011",
@@ -1023,7 +1023,7 @@ window.SHATTERED_DATA = {
    "def": 1300,
    "text": "Risonanza 3: questa carta può attaccare 2 volte per turno.",
    "flavor": "",
-   "image": "../output/cards/ELEM-011.png"
+   "image": "../output/cards/ELEM-011.png?v=267b572a"
   },
   "ELEM-012": {
    "id": "ELEM-012",
@@ -1039,7 +1039,7 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "Quando questa carta viene Evocata: guadagni 300 LP per ogni punto della tua Risonanza.",
    "flavor": "",
-   "image": "../output/cards/ELEM-012.png"
+   "image": "../output/cards/ELEM-012.png?v=a36d2d4a"
   },
   "ELEM-013": {
    "id": "ELEM-013",
@@ -1055,7 +1055,7 @@ window.SHATTERED_DATA = {
    "def": 1500,
    "text": "(1) [1/turno] Puoi esiliare 1 carta dal Cimitero di un avversario.\n(2) Risonanza 4: questa carta guadagna 500 ATK.",
    "flavor": "",
-   "image": "../output/cards/ELEM-013.png"
+   "image": "../output/cards/ELEM-013.png?v=c7e26d9d"
   },
   "ELEM-014": {
    "id": "ELEM-014",
@@ -1071,7 +1071,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano dal Mazzo 1 Servitore \"Elementale\" di un elemento che non controlli.",
    "flavor": "",
-   "image": "../output/cards/ELEM-014.png"
+   "image": "../output/cards/ELEM-014.png?v=9e6b2acf"
   },
   "ELEM-015": {
    "id": "ELEM-015",
@@ -1087,7 +1087,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Risonanza 2: distruggi 1 mostro controllato da un avversario con ATK pari o inferiore a 600 × la tua Risonanza.",
    "flavor": "",
-   "image": "../output/cards/ELEM-015.png"
+   "image": "../output/cards/ELEM-015.png?v=15e50b8d"
   },
   "ELEM-016": {
    "id": "ELEM-016",
@@ -1103,7 +1103,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano 1 Servitore \"Elementale\" dal tuo Cimitero; se hai Risonanza 4 o più, peschi anche 1 carta.",
    "flavor": "",
-   "image": "../output/cards/ELEM-016.png"
+   "image": "../output/cards/ELEM-016.png?v=003e5d1c"
   },
   "ELEM-017": {
    "id": "ELEM-017",
@@ -1119,7 +1119,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Rimescola nel tuo Mazzo fino a 3 mostri \"Elementale\" dal tuo Cimitero, poi peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/ELEM-017.png"
+   "image": "../output/cards/ELEM-017.png?v=4de3a0c4"
   },
   "ELEM-018": {
    "id": "ELEM-018",
@@ -1135,7 +1135,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fino alla fine del turno, 1 mostro \"Elementale\" che controlli diventa dell'elemento che scegli.",
    "flavor": "",
-   "image": "../output/cards/ELEM-018.png"
+   "image": "../output/cards/ELEM-018.png?v=6f94a323"
   },
   "ELEM-019": {
    "id": "ELEM-019",
@@ -1151,7 +1151,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: il mostro attaccante perde 300 ATK per ogni punto della tua Risonanza fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/ELEM-019.png"
+   "image": "../output/cards/ELEM-019.png?v=8c181fbe"
   },
   "ELEM-020": {
    "id": "ELEM-020",
@@ -1167,7 +1167,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario Evoca un mostro: manda al Cimitero 1 mostro \"Elementale\" che controlli; fai tornare in mano quel mostro.",
    "flavor": "",
-   "image": "../output/cards/ELEM-020.png"
+   "image": "../output/cards/ELEM-020.png?v=f9dea46c"
   },
   "ELEM-021": {
    "id": "ELEM-021",
@@ -1183,7 +1183,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un mostro \"Elementale\" che controlli viene distrutto: infliggi a un avversario 300 danni per ogni elemento diverso tra i mostri nel tuo Cimitero.",
    "flavor": "",
-   "image": "../output/cards/ELEM-021.png"
+   "image": "../output/cards/ELEM-021.png?v=1bfd7668"
   },
   "ELEM-022": {
    "id": "ELEM-022",
@@ -1199,7 +1199,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: manda al Cimitero 1 mostro \"Elementale\" che controlli (se attivata dalla mano: paga anche 1000 LP).\nQuando un avversario attiva una Magia: nega l'attivazione e distruggi quella carta.",
    "flavor": "",
-   "image": "../output/cards/ELEM-022.png"
+   "image": "../output/cards/ELEM-022.png?v=bd3a62ef"
   },
   "ELEM-T01": {
    "id": "ELEM-T01",
@@ -1215,7 +1215,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) [1/turno] Ogni giocatore può cambiare l'elemento di 1 mostro che controlla fino alla fine del turno.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se ha Risonanza 2 o più, Evoca Specialmente 1 \"Token Scintilla\" (Livello 1, ATK 0 / DEF 0, dell'elemento che dichiara) in Posizione di Difesa.",
    "flavor": "Qui il vento cambia direzione sei volte al minuto.",
-   "image": "../output/cards/ELEM-T01.png"
+   "image": "../output/cards/ELEM-T01.png?v=fecdea97"
   },
   "ELEM-T02": {
    "id": "ELEM-T02",
@@ -1231,7 +1231,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutti i mostri di Fuoco e di Acqua guadagnano 300 ATK.\n(2) Ogni volta che un mostro viene distrutto in battaglia, il suo controllore subisce 200 danni.",
    "flavor": "",
-   "image": "../output/cards/ELEM-T02.png"
+   "image": "../output/cards/ELEM-T02.png?v=c7ae2921"
   },
   "ELEM-TK1": {
    "id": "ELEM-TK1",
@@ -1247,7 +1247,7 @@ window.SHATTERED_DATA = {
    "def": 0,
    "text": "Questa carta è generata da effetti come \"Santuario dei Sei Venti\". Il suo elemento è quello dichiarato quando viene Evocata.",
    "flavor": "",
-   "image": "../output/cards/ELEM-TK1.png"
+   "image": "../output/cards/ELEM-TK1.png?v=f354a97e"
   },
   "GEN-001": {
    "id": "GEN-001",
@@ -1263,7 +1263,7 @@ window.SHATTERED_DATA = {
    "def": 1100,
    "text": "Se non controlli una Creatura Suprema, questa carta guadagna 300 ATK.",
    "flavor": "Nessun padrone. Solo un prezzo.",
-   "image": "../output/cards/GEN-001.png"
+   "image": "../output/cards/GEN-001.png?v=4ae4b028"
   },
   "GEN-002": {
    "id": "GEN-002",
@@ -1279,7 +1279,7 @@ window.SHATTERED_DATA = {
    "def": 1300,
    "text": "[1/turno] Quando questa carta viene Evocata: guarda la prima carta del tuo Mazzo; puoi metterla in fondo al Mazzo.",
    "flavor": "",
-   "image": "../output/cards/GEN-002.png"
+   "image": "../output/cards/GEN-002.png?v=0bf21e17"
   },
   "GEN-003": {
    "id": "GEN-003",
@@ -1295,7 +1295,7 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "Se un avversario controlla almeno 2 mostri più di te, puoi Evocare Specialmente questa carta dalla mano.",
    "flavor": "",
-   "image": "../output/cards/GEN-003.png"
+   "image": "../output/cards/GEN-003.png?v=22131103"
   },
   "GEN-004": {
    "id": "GEN-004",
@@ -1311,7 +1311,7 @@ window.SHATTERED_DATA = {
    "def": 600,
    "text": "Per i tributi di una Creatura Suprema, questa carta conta come Servitore di qualsiasi archetipo.",
    "flavor": "",
-   "image": "../output/cards/GEN-004.png"
+   "image": "../output/cards/GEN-004.png?v=1807f7f7"
   },
   "GEN-005": {
    "id": "GEN-005",
@@ -1327,7 +1327,7 @@ window.SHATTERED_DATA = {
    "def": 2200,
    "text": "Nessun effetto.",
    "flavor": "È passata da un frammento all'altro. Non ha ancora smesso di avere fame.",
-   "image": "../output/cards/GEN-005.png"
+   "image": "../output/cards/GEN-005.png?v=07f20f3d"
   },
   "GEN-006": {
    "id": "GEN-006",
@@ -1343,7 +1343,7 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "Quando questa carta blocca: guadagni 500 LP.",
    "flavor": "",
-   "image": "../output/cards/GEN-006.png"
+   "image": "../output/cards/GEN-006.png?v=bf078405"
   },
   "GEN-007": {
    "id": "GEN-007",
@@ -1359,7 +1359,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Peschi 2 carte, poi scarti 1 carta.",
    "flavor": "",
-   "image": "../output/cards/GEN-007.png"
+   "image": "../output/cards/GEN-007.png?v=dff3ff74"
   },
   "GEN-008": {
    "id": "GEN-008",
@@ -1375,7 +1375,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Esilia fino a 2 carte dal Cimitero di un avversario.",
    "flavor": "",
-   "image": "../output/cards/GEN-008.png"
+   "image": "../output/cards/GEN-008.png?v=8351b629"
   },
   "GEN-009": {
    "id": "GEN-009",
@@ -1391,7 +1391,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Distruggi fino a 2 Magie o Trappole sul campo.",
    "flavor": "",
-   "image": "../output/cards/GEN-009.png"
+   "image": "../output/cards/GEN-009.png?v=ad7daec1"
   },
   "GEN-010": {
    "id": "GEN-010",
@@ -1407,7 +1407,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Evoca Specialmente dal tuo Cimitero 1 mostro di Livello 4 o inferiore (non una Creatura Suprema) in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/GEN-010.png"
+   "image": "../output/cards/GEN-010.png?v=f0793186"
   },
   "GEN-011": {
    "id": "GEN-011",
@@ -1423,7 +1423,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "1 mostro che controlli guadagna 500 ATK e 500 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/GEN-011.png"
+   "image": "../output/cards/GEN-011.png?v=0dcbc9c4"
   },
   "GEN-012": {
    "id": "GEN-012",
@@ -1439,7 +1439,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: paga 1000 LP; termina la Fase di Battaglia.",
    "flavor": "",
-   "image": "../output/cards/GEN-012.png"
+   "image": "../output/cards/GEN-012.png?v=f724d3d0"
   },
   "GEN-013": {
    "id": "GEN-013",
@@ -1455,7 +1455,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un mostro che controlli viene distrutto in battaglia: peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/GEN-013.png"
+   "image": "../output/cards/GEN-013.png?v=e51e57b0"
   },
   "GEN-014": {
    "id": "GEN-014",
@@ -1471,7 +1471,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Scegli 1 mostro controllato da un avversario: finché questa carta resta sul campo, quel mostro non può attaccare né cambiare posizione.",
    "flavor": "",
-   "image": "../output/cards/GEN-014.png"
+   "image": "../output/cards/GEN-014.png?v=0748fcf6"
   },
   "GEN-015": {
    "id": "GEN-015",
@@ -1487,7 +1487,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: scarta 1 carta (se attivata dalla mano: paga anche 1000 LP).\nQuando un avversario Evoca un mostro (non una Creatura Suprema): nega l'Evocazione e distruggi quel mostro.",
    "flavor": "",
-   "image": "../output/cards/GEN-015.png"
+   "image": "../output/cards/GEN-015.png?v=70baacfb"
   },
   "GEN-016": {
    "id": "GEN-016",
@@ -1503,7 +1503,7 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "Quando questa carta viene Evocata: scegli un elemento; finché resta sul campo, questa carta è di quell'elemento.",
    "flavor": "",
-   "image": "../output/cards/GEN-016.png"
+   "image": "../output/cards/GEN-016.png?v=18cee8c6"
   },
   "GEN-017": {
    "id": "GEN-017",
@@ -1519,7 +1519,7 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "Gli altri mostri in Posizione di Difesa che controlli guadagnano 200 DEF.",
    "flavor": "",
-   "image": "../output/cards/GEN-017.png"
+   "image": "../output/cards/GEN-017.png?v=de11bd38"
   },
   "GEN-018": {
    "id": "GEN-018",
@@ -1535,7 +1535,7 @@ window.SHATTERED_DATA = {
    "def": 1400,
    "text": "[1/partita] Puoi dichiarare un archetipo: questa carta è considerata anche di quell'archetipo.",
    "flavor": "",
-   "image": "../output/cards/GEN-018.png"
+   "image": "../output/cards/GEN-018.png?v=3162f0cf"
   },
   "GEN-019": {
    "id": "GEN-019",
@@ -1551,7 +1551,7 @@ window.SHATTERED_DATA = {
    "def": 0,
    "text": "Se questa carta va al Cimitero: peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/GEN-019.png"
+   "image": "../output/cards/GEN-019.png?v=0c7411f4"
   },
   "GEN-020": {
    "id": "GEN-020",
@@ -1567,7 +1567,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Ogni giocatore rimescola la propria mano nel Mazzo e pesca lo stesso numero di carte.",
    "flavor": "",
-   "image": "../output/cards/GEN-020.png"
+   "image": "../output/cards/GEN-020.png?v=9f1f04c8"
   },
   "GEN-021": {
    "id": "GEN-021",
@@ -1583,7 +1583,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fai tornare in mano 1 mostro sul campo (non una Creatura Suprema).",
    "flavor": "",
-   "image": "../output/cards/GEN-021.png"
+   "image": "../output/cards/GEN-021.png?v=8143540e"
   },
   "GEN-022": {
    "id": "GEN-022",
@@ -1599,7 +1599,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario Evoca Specialmente un mostro dal Cimitero: paga 1500 LP; esilia quel mostro.",
    "flavor": "",
-   "image": "../output/cards/GEN-022.png"
+   "image": "../output/cards/GEN-022.png?v=825de5c7"
   },
   "GEN-023": {
    "id": "GEN-023",
@@ -1615,7 +1615,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Se non hai Evocato una Creatura Suprema in questa partita e non ne hai una in mano: peschi 2 carte.",
    "flavor": "Nessuno mi ha mandato. Per questo nessuno mi fermerà.",
-   "image": "../output/cards/GEN-023.png"
+   "image": "../output/cards/GEN-023.png?v=27122587"
   },
   "GEN-T04": {
    "id": "GEN-T04",
@@ -1631,7 +1631,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Il limite di carte in mano è 5 invece di 7.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se ha 3 carte o meno in mano, pesca 1 carta.",
    "flavor": "Ogni libro racconta un mondo che non esiste più.",
-   "image": "../output/cards/GEN-T04.png"
+   "image": "../output/cards/GEN-T04.png?v=d57906b7"
   },
   "GEN-T05": {
    "id": "GEN-T05",
@@ -1647,7 +1647,7 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutti i mostri in Posizione di Attacco guadagnano 300 ATK.\n(2) Quando un mostro distrugge un mostro in battaglia: il controllore del mostro distrutto subisce 300 danni.",
    "flavor": "",
-   "image": "../output/cards/GEN-T05.png"
+   "image": "../output/cards/GEN-T05.png?v=bbf5ad7f"
   },
   "GEN-024": {
    "id": "GEN-024",
@@ -1663,7 +1663,7 @@ window.SHATTERED_DATA = {
    "def": 2600,
    "text": "Evocazione: Non può essere Evocata Normalmente. Puoi Evocarla Specialmente dalla mano nella tua Zona Suprema tributando almeno 2 Servitori di qualsiasi archetipo, con somma dei livelli 10 o più.\n(1) Finché controlli questa carta, puoi usare 2 volte per turno gli effetti [1/turno] del Territorio.\n(2) [1/partita] Quando questa carta lascia il campo: puoi sostituire il Territorio con uno qualsiasi dei Territori a lato del campo.\nResurrezione: Se questa carta è nel Cimitero: puoi pagare 1000 LP e tributare 2 Servitori con somma dei livelli 8 o più; Evocala Specialmente nella tua Zona Suprema.",
    "flavor": "Il suo mondo è finito. Ogni frammento è il suo regno.",
-   "image": "../output/cards/GEN-024.png"
+   "image": "../output/cards/GEN-024.png?v=0848fa9e"
   }
  },
  "decks": {

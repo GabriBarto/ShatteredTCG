@@ -337,7 +337,7 @@
       </div>`;
     const field = `
       <div class="field">
-        <div class="side">${slotHtml('territory', E.territoryOf(state), 'Territorio')}${slotHtml('suprema', p.suprema, 'Zona Suprema')}</div>
+        <div class="side">${slotHtml('suprema', p.suprema, 'Zona Suprema')}</div>
         <div class="rows">${rows}</div>
         <div class="side">${pileHtml(player, 'deck', 'Mazzo')}${pileHtml(player, 'gy', 'Cimitero')}${pileHtml(player, 'exile', 'Esilio')}</div>
       </div>`;
@@ -387,12 +387,28 @@
       <button data-act="new">Nuova partita</button>`}`;
   }
 
+  // Zona condivisa al centro del tavolo: il Territorio vale per entrambi i giocatori.
+  function centerHtml() {
+    const uid = E.territoryOf(state);
+    const c = uid ? state.cards[uid] : null;
+    const pool = state.territoryPool || [];
+    const info = c
+      ? `<b>${esc(DATA.cards[c.id].name)}</b><span>Territorio condiviso · portato da ${esc(state.players[c.owner].name)}</span>`
+      : '<b>Nessun Territorio</b>';
+    const aside = pool.length
+      ? `<span title="${esc(pool.map((t) => `${DATA.cards[t.id].name} (di ${state.players[t.owner].name})`).join(' · '))}">A lato del campo: ${pool.length}</span>`
+      : '';
+    return `<div class="center-zone"><div class="center-line"></div>
+      <div class="territory-zone">${slotHtml('territory', uid, 'Territorio')}<div class="territory-info">${info}${aside}</div></div>
+      <div class="center-line"></div></div>`;
+  }
+
   function render() {
     if (!state) { renderOverlay(); return; }
     renderTopbar();
     const bottom = ui.viewer;
     const top = 1 - bottom;
-    $('#board').innerHTML = halfHtml(top, false) + '<div class="center-line"></div>' + halfHtml(bottom, true);
+    $('#board').innerHTML = halfHtml(top, false) + centerHtml() + halfHtml(bottom, true);
     renderSidebar();
     renderLog();
     renderOverlay();

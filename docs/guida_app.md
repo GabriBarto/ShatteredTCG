@@ -67,7 +67,7 @@ Regole di costruzione controllate: 45–70 carte, massimo 3 copie per nome, al m
 
 ## Cosa fa da sola l'app
 
-- Preparazione: mescola, estrae **1 Territorio dai 6** dei due giocatori (vale per entrambi), poi chi **non** l'ha portato sceglie chi inizia (finestra "Chi inizia?"); 5 carte a testa, 6000 LP.
+- Preparazione: mescola, estrae **1 Territorio dai 6** dei due giocatori (vale per entrambi e sta **al centro del tavolo**, tra i due lati), poi chi **non** l'ha portato sceglie chi inizia (finestra "Chi inizia?"); 5 carte a testa, 6000 LP.
 - Fasi del turno e pescata (chi inizia non pesca e non attacca al primo turno).
 - **Evocazione Normale**: 1 per turno, tributi controllati (Lv 5–6: 1 tributo; Lv 7+: almeno 2 con somma dei livelli sufficiente). L'Evocazione con tributo **è** l'Evocazione Normale del turno: i mostri da tributare devono essere già in campo (da un turno precedente, da un'Evocazione Speciale o come Token). Se un pulsante è grigio, sotto compare il motivo.
 - **Suprema**: zona dedicata, contatore degli ingressi (massimo 3).
@@ -90,7 +90,7 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 | Token dei Territori | pulsante **"+ Token …"** accanto ai punti vita: compaiono anche i Token del Territorio in campo, perché valgono per tutti |
 | Limite di mano diverso (es. Biblioteca Infinita: 5) | pulsanti **− / +** accanto a "Mano … max": vale da subito e si controlla a fine turno |
 | Danni o cura da effetti | pulsanti −1000…+500 accanto ai punti vita, oppure scrivi un numero e premi Invio |
-| Sostituire il Territorio (es. Sovrano Senza Mondo) | clicca il Territorio → **Cambia Territorio** → scegli uno dei 5 a lato del campo (quello vecchio va a lato al suo posto) |
+| Sostituire il Territorio (es. Sovrano Senza Mondo) | clicca il Territorio al centro del tavolo → **Cambia Territorio** → scegli uno dei 5 a lato del campo (quello vecchio va a lato al suo posto) |
 | Effetto di un mostro o del Territorio | **"Annuncia effetto"** (lo scrive nel registro) |
 | Magia o Trappola risolta | **"Risolta → Cimitero"** |
 

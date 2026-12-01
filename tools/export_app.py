@@ -11,6 +11,7 @@ Le immagini sono quelle di output/cards/ (rigenerale con generate_cards.py).
 from __future__ import annotations
 
 import csv
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -18,6 +19,17 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_deck as bd  # noqa: E402
 import generate_cards as gc  # noqa: E402
+
+
+def image_url(card_id: str) -> str:
+    """Percorso dell'immagine con un'impronta del file (?v=...).
+
+    Quando la carta cambia, cambia l'impronta: il browser scarica l'immagine nuova
+    invece di usare quella vecchia salvata in cache.
+    """
+    path = gc.ROOT / "output" / "cards" / f"{card_id}.png"
+    version = hashlib.md5(path.read_bytes()).hexdigest()[:8] if path.exists() else "0"
+    return f"../output/cards/{card_id}.png?v={version}"
 
 OUT = gc.ROOT / "app" / "data.js"
 
@@ -47,7 +59,7 @@ def main() -> int:
             "def": to_int(r["def"]),
             "text": r["testo"].replace("\\n", "\n"),
             "flavor": r["flavor"].strip(),
-            "image": f"../output/cards/{r['id']}.png",
+            "image": image_url(r["id"]),
         }
 
     decks = {}

@@ -94,16 +94,21 @@ Un mazzo senza Suprema **non riceve compensazioni**: il suo vantaggio è avere s
 ## 5. Campo
 
 ```
- [Territorio]                [Suprema]
+            (campo dell'avversario)
+ ─────────────── [Territorio] ───────────────   <- zona condivisa, al centro
+ [Suprema]
  [M] [M] [M] [M] [M]    <- 5 zone Mostro
  [S] [S] [S] [S] [S]    <- 5 zone Magia / Trappola / Contro
  [Mazzo]  [Cimitero]  [Esilio]
 ```
 
+Per ogni giocatore:
 - **5 zone Mostro**
 - **5 zone Magia/Trappola** (ci vanno anche le Contro)
-- **1 Zona Territorio**
 - **1 Zona Suprema**: la Suprema occupa solo questa, non una zona Mostro
+
+In comune, al centro del tavolo:
+- **1 Zona Territorio condivisa**: c'è un solo Territorio, che vale per entrambi i giocatori
 
 ---
 

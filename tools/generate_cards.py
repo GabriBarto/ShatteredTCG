@@ -47,7 +47,7 @@ ATTRIBUTE_ABBR = {
     "Fuoco": "Fu", "Acqua": "Ac", "Terra": "Te", "Aria": "Ar", "Luce": "Lu", "Oscurità": "Os",
     "Tutti": "Tu", "A scelta": "?",
 }
-LABELS = ("Evocazione", "Resurrezione", "Personale", "Globale", "Costo")
+LABELS = ("Evocazione", "Resurrezione", "Costo")
 TYPE_LABEL = {"Suprema": "Creatura Suprema"}
 
 FONT_DIR = Path("C:/Windows/Fonts")

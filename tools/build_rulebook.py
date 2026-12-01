@@ -211,10 +211,11 @@ h1("5. Il campo")
 p("Ogni giocatore ha davanti a sé:")
 bullets([
     "<b>5 zone Mostro</b> e <b>5 zone Magia/Trappola</b> (ci vanno anche le Contro);",
-    "<b>1 zona Territorio</b> e <b>1 Zona Suprema</b>. Il Territorio però è <b>uno solo per entrambi</b>: va nella zona di chi l'ha portato;",
+    "<b>1 Zona Suprema</b>;",
     "il <b>Mazzo</b>, il <b>Cimitero</b> (carte usate o distrutte, scoperte) e l'<b>Esilio</b> (carte rimosse dal gioco).",
 ])
-image(ROOT / "output" / "campo.png", 165, "Il campo: in basso il tuo lato, in alto quello dell'avversario.")
+p("Al <b>centro del tavolo</b>, tra i due lati, c'è la <b>zona Territorio condivisa</b>: il Territorio è uno solo e vale per entrambi.")
+image(ROOT / "output" / "campo.png", 150, "Il campo: in basso il tuo lato, in alto quello dell'avversario, al centro il Territorio condiviso.")
 
 h1("6. Preparare la partita")
 numbered([
