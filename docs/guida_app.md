@@ -34,6 +34,23 @@ Il **seme** è facoltativo: con lo stesso seme i mazzi vengono mescolati allo st
 
 La partita **si salva da sola** nel browser: riaprendo la pagina riprende da dove eri.
 
+## Giocare online con un amico lontano
+
+L'app si apre anche dal sito (dopo aver attivato GitHub Pages): **<https://gabribarto.github.io/ShatteredTCG/app/>**. Serve internet.
+
+1. **Chi crea la partita:** **Gioca online** → scrivi il tuo nome, scegli il mazzo → **Crea partita**. Compare un **codice di 6 caratteri** (es. `K7QF2M`): mandalo al tuo amico.
+2. **L'amico:** apre l'app → **Gioca online** → nome e mazzo → scrive il codice → **Unisciti**.
+3. La partita parte da sola. Ognuno vede il **suo** lato del tavolo in basso e solo la **sua** mano.
+
+Come funziona: i due browser si collegano direttamente (WebRTC, con il servizio gratuito PeerJS per "presentarli"). Il PC di chi ha creato la partita fa da **arbitro**: applica le regole e manda lo stato all'altro. Per questo:
+
+- chi ha creato la partita deve **tenere la pagina aperta**;
+- se l'amico perde la connessione, si ricollega con **lo stesso codice** e ritrova la partita;
+- **Annulla** funziona per entrambi (l'altro vede un avviso);
+- si gioca **con fiducia**: i dati della partita arrivano su entrambi i PC.
+
+Il mazzo dell'amico può essere anche uno dei suoi mazzi personali: viene controllato all'inizio.
+
 ## Costruire i tuoi mazzi
 
 Clicca **Mazzi** in alto (oppure apri `app/deckbuilder.html`).
@@ -88,14 +105,11 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 2. Il difensore vede l'attacco: può prima attivare Trappole o Contro, poi clicca un mostro evidenziato → **Blocca con …**, oppure **Non bloccare**.
 3. L'app calcola danni e distruzioni e li scrive nel registro.
 
-## In futuro: online
-
-Il motore (`app/engine.js`) è separato dall'interfaccia e ogni mossa è un'"azione" in formato JSON: per giocare online basterà far viaggiare le azioni tra i due PC tramite un piccolo server, senza riscrivere le regole.
-
 ## Per chi sviluppa
 
 - `app/engine.js` — regole e stato (nessun DOM). Test: `node --test app/engine.test.js app/decks.test.js`
 - `app/decks.js` — regole di costruzione, mazzi personali, formato .txt
+- `app/net.js` — collegamento online (PeerJS): chi crea fa da arbitro, l'altro manda azioni e riceve lo stato
 - `app/deckbuilder.html`, `app/deckbuilder.js` — costruttore di mazzi
 - `app/ui.js`, `app/style.css`, `app/index.html` — interfaccia
 - `app/data.js` — generato da `tools/export_app.py`, non modificarlo a mano

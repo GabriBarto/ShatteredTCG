@@ -506,7 +506,7 @@ Fase 2: **GEN-T04 Biblioteca Infinita** (personale: pesca se hai 3 carte o meno;
 | Fase | Strumento |
 |---|---|
 | Prototipo | **Screentop.gg** (tavolo virtuale online gratuito, regole applicate a mano). Carte caricate come **un foglio a griglia per mazzo** con `tools/export_screentop.py`. Guida: `docs/guida_screentop.md`. Scartati: Untap.gg (nessun supporto confermato alle carte personalizzate), PlayingCards.io (caricamento carta per carta poco affidabile) |
-| App di test | **Tavolo di prova** in `app/` (browser, stesso PC, regole base automatiche, effetti manuali) e **costruttore di mazzi** (`app/deckbuilder.html`: catalogo con filtri, controllo delle regole di costruzione, mazzi salvati nel browser, import/export .txt). Guida: `docs/guida_app.md`. Pensata per diventare online: motore separato, azioni JSON |
+| App di test | **Tavolo di prova** in `app/` (browser, stesso PC, regole base automatiche, effetti manuali) e **costruttore di mazzi** (`app/deckbuilder.html`: catalogo con filtri, controllo delle regole di costruzione, mazzi salvati nel browser, import/export .txt). Guida: `docs/guida_app.md`. **Online** tra due PC con un codice di partita (WebRTC/PeerJS, il PC di chi crea fa da arbitro); pubblicabile su GitHub Pages |
 | Campo | `tools/generate_board.py` → `output/campo.png` |
 | Mazzi | `decks/*.txt` → `tools/build_deck.py` → `output/decks/<mazzo>/` |
 | Grafica | Segnaposto (testo e cornice) |

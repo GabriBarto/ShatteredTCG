@@ -231,6 +231,19 @@ test('cambia Territorio con uno del pool; quello vecchio torna nel pool', () => 
   assert.match(E.check(s, { type: 'changeTerritory', player: p, territoryId: 'EROE-001' }), /non è nel pool/);
 });
 
+test('Fine turno in un\'unica azione; bloccato dal limite di mano senza cambiare lo stato', () => {
+  let s = game();
+  const p = s.active;
+  s = E.apply(s, { type: 'endTurn', player: p });
+  assert.strictEqual(s.active, 1 - p);
+  assert.strictEqual(s.turn, 2);
+  assert.strictEqual(s.phase, 'draw');
+  assert.match(E.check(s, { type: 'endTurn', player: p }), /Non è il tuo turno/);
+  const q = s.active;
+  for (let i = 0; i < 3; i++) s = E.apply(s, { type: 'draw', player: q });
+  assert.match(E.check(s, { type: 'endTurn', player: q }), /scartane/);
+});
+
 test('mazzo vuoto: chi deve pescare perde', () => {
   let s = game();
   const second = 1 - s.active;

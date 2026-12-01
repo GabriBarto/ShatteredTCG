@@ -120,6 +120,15 @@ select, input { font: inherit; background: var(--panel-2); color: var(--text); b
 .rules { line-height: 1.55; }
 .rules h3 { color: var(--gold); margin: 14px 0 4px; }
 
+/* ---------- online ---------- */
+.online-badge { font-size: 12px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.online-badge.connected { border-color: var(--ok); color: #b8f0c8; }
+.online-badge.disconnected, .online-badge.error { border-color: var(--danger); color: #ffb3a7; }
+.online-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 12px 0; }
+.online-box { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; }
+.online-box h3 { margin: 0 0 6px; color: var(--gold); font-size: 16px; }
+.online-code { font-size: 44px; font-weight: 800; letter-spacing: 8px; color: var(--gold); text-align: center; background: var(--panel-2); border-radius: 12px; padding: 10px; margin: 8px 0; user-select: all; }
+
 /* ---------- costruttore di mazzi ---------- */
 a.button { font: inherit; text-decoration: none; color: var(--text); background: var(--panel-2); border: 1px solid var(--line); border-radius: 6px; padding: 5px 10px; }
 a.button.primary { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }

@@ -24,11 +24,20 @@
     selected: null,     // uid della carta selezionata
     mode: null,         // { kind: 'tributes' | 'attackTarget', ... }
     pass: null,         // giocatore a cui passare il PC (schermata di passaggio)
-    modal: null,        // { kind: 'pile' | 'start' | 'rules', ... }
+    modal: null,        // { kind: 'pile' | 'start' | 'rules' | 'online', ... }
+    online: null,       // { role: 'host' | 'guest', seat, net, status, code, name, deckKey, peerName, started, canUndo, error }
   };
+  const GUEST_SEAT = 1;
 
   // ---------- azioni ----------
   function dispatch(action) {
+    // Online, l'ospite non applica le regole: manda l'azione a chi ha creato la partita.
+    if (ui.online && ui.online.role === 'guest') {
+      ui.online.net.send({ t: 'action', action: { ...action } });
+      ui.mode = null;
+      render();
+      return true;
+    }
     try {
       const next = E.apply(state, action);
       history.push(state);
@@ -47,11 +56,129 @@
   const can = (action) => E.check(state, action);
 
   function undo() {
+    if (ui.online && ui.online.role === 'guest') { ui.online.net.send({ t: 'undo' }); return; }
     if (!history.length) return;
     state = history.pop();
     ui.mode = null; ui.selected = null;
     afterChange();
     toast('Azione annullata.', true);
+  }
+
+  // ---------- online ----------
+  function broadcast() {
+    if (ui.online && ui.online.role === 'host' && state) {
+      ui.online.net.send({ t: 'state', state, canUndo: history.length > 0 });
+    }
+  }
+
+  function onlineEvents() {
+    return {
+      onStatus(status, detail) {
+        const o = ui.online;
+        if (!o) return;
+        o.status = status;
+        if (status === 'waiting') o.code = detail;
+        if (status === 'error') o.error = detail;
+        if (status === 'connected' && o.role === 'guest') {
+          const deck = DATA.decks[o.deckKey];
+          o.net.send({ t: 'hello', name: o.name, deck: { name: deck.name, main: deck.main, territories: deck.territories, tokens: deck.tokens } });
+        }
+        if (status === 'connected' && o.role === 'host' && o.started) broadcast();
+        if (status === 'disconnected') {
+          toast(o.role === 'host'
+            ? 'Il tuo amico si è disconnesso: può ricollegarsi con lo stesso codice.'
+            : 'Collegamento perso: apri "Online" e unisciti di nuovo con lo stesso codice.');
+        }
+        render();
+      },
+      onMessage(msg) {
+        const o = ui.online;
+        if (!o || !msg || typeof msg !== 'object') return;
+        if (o.role === 'host') return onHostMessage(msg);
+        return onGuestMessage(msg);
+      },
+    };
+  }
+
+  function onHostMessage(msg) {
+    const o = ui.online;
+    if (msg.t === 'hello') {
+      o.peerName = String(msg.name || 'Ospite').slice(0, 30);
+      if (o.started) { broadcast(); return; }          // si è ricollegato: riceve la partita in corso
+      const deck = msg.deck || {};
+      const check = DK.validate({ main: deck.main || [], territories: deck.territories || [], tokens: deck.tokens || [] }, DATA.cards);
+      if (check.errors.length) { o.net.send({ t: 'error', message: `Il tuo mazzo non è valido: ${check.errors[0]}` }); return; }
+      DATA.decks['remote:guest'] = { name: deck.name || 'Mazzo ospite', main: deck.main, territories: deck.territories, tokens: [...new Set(deck.tokens)] };
+      state = E.newGame({ decks: [o.deckKey, 'remote:guest'], names: [o.name, o.peerName], seed: (Math.random() * 2 ** 32) >>> 0 });
+      history = [];
+      o.started = true;
+      ui.hotseat = true; ui.modal = null; ui.selected = null; ui.mode = null;
+      afterChange();
+      return;
+    }
+    if (msg.t === 'action' && msg.action) {
+      const action = { ...msg.action, player: GUEST_SEAT };   // l'ospite agisce sempre come Giocatore 2
+      try {
+        const next = E.apply(state, action);
+        history.push(state);
+        state = next;
+        if (ui.selected && !state.cards[ui.selected]) ui.selected = null;
+        afterChange();
+      } catch (e) {
+        if (e instanceof window.ShatteredEngine.RuleError) o.net.send({ t: 'error', message: e.message });
+        else throw e;
+      }
+      return;
+    }
+    if (msg.t === 'undo') {
+      if (!history.length) { o.net.send({ t: 'error', message: 'Niente da annullare.' }); return; }
+      undo();
+      o.net.send({ t: 'info', message: 'Azione annullata.' });
+      toast(`${o.peerName} ha annullato l'ultima azione.`, true);
+    }
+  }
+
+  function onGuestMessage(msg) {
+    const o = ui.online;
+    if (msg.t === 'state' && msg.state) {
+      state = msg.state;
+      o.started = true;
+      o.canUndo = !!msg.canUndo;
+      if (ui.modal && ui.modal.kind === 'online') ui.modal = null;
+      if (ui.selected && !state.cards[ui.selected]) ui.selected = null;
+      ui.viewer = o.seat; ui.pass = null; ui.hotseat = true;
+      $('#toast').hidden = true;
+      render();
+    } else if (msg.t === 'error') {
+      toast(msg.message);
+    } else if (msg.t === 'info') {
+      toast(msg.message, true);
+    }
+  }
+
+  function startOnline(role) {
+    const name = ($('#on-name').value.trim() || (role === 'host' ? 'Giocatore 1' : 'Giocatore 2')).slice(0, 30);
+    const deckKey = $('#on-deck').value;
+    try { localStorage.setItem('shattered-online-name', name); } catch (_) { /* ignora */ }
+    const o = { role, seat: role === 'host' ? 0 : GUEST_SEAT, name, deckKey, status: 'starting', started: false, error: null };
+    ui.online = o;
+    try {
+      o.net = role === 'host'
+        ? window.ShatteredNet.host(onlineEvents())
+        : window.ShatteredNet.join($('#on-code').value, onlineEvents());
+      if (role === 'guest') o.code = o.net.code;
+    } catch (e) {
+      ui.online = null;
+      toast(e.message);
+    }
+    render();
+  }
+
+  function leaveOnline() {
+    if (ui.online && ui.online.net) ui.online.net.close();
+    ui.online = null;
+    ui.modal = { kind: 'start' };
+    render();
   }
 
   // Chi deve guardare lo schermo adesso.
@@ -61,6 +188,13 @@
   }
 
   function afterChange() {
+    if (ui.online) {                      // online ognuno guarda sempre il proprio lato
+      ui.viewer = ui.online.seat;
+      ui.pass = null;
+      if (ui.online.role === 'host') { save(); broadcast(); }
+      render();
+      return;
+    }
     const want = desiredViewer();
     if (want !== ui.viewer) {
       if (ui.hotseat && state.phase !== 'over') ui.pass = want;
@@ -194,22 +328,30 @@
     const p = state.players[state.active];
     const over = state.phase === 'over';
     const canAdvance = !over && ui.viewer === state.active && !state.battle;
+    const o = ui.online;
+    const canUndo = o && o.role === 'guest' ? o.canUndo : history.length > 0;
+    const statusText = { connected: 'connesso', waiting: 'in attesa', disconnected: 'disconnesso', connecting: 'collegamento…', error: 'errore', starting: 'avvio…' };
+    const badge = o
+      ? `<span class="online-badge ${o.status}">🌐 Online · ${esc(o.code || '')} · ${o.peerName ? esc(o.peerName) + ' · ' : ''}${statusText[o.status] || o.status}</span>`
+      : '';
     $('#topbar').innerHTML = `
       <span class="title">SHATTERED · tavolo di prova</span>
+      ${badge}
       <span class="turn">Turno <b>${state.turn}</b> · tocca a <b>${esc(p.name)}</b></span>
       <span class="phases">${over ? '<span class="phase current">Partita finita</span>' : phases}</span>
       <button class="primary" data-act="next" ${canAdvance ? '' : 'disabled'}>Fase successiva ▶</button>
       <button data-act="endturn" ${canAdvance ? '' : 'disabled'}>Fine turno ⏭</button>
       <span class="spacer"></span>
-      <button data-act="undo" ${history.length ? '' : 'disabled'} title="Annulla l'ultima azione">↶ Annulla</button>
-      <button data-act="view">${ui.hotseat ? 'Mani nascoste' : 'Vista libera'}</button>
+      <button data-act="undo" ${canUndo ? '' : 'disabled'} title="Annulla l'ultima azione">↶ Annulla</button>
+      ${o ? '' : `<button data-act="view">${ui.hotseat ? 'Mani nascoste' : 'Vista libera'}</button>`}
       <button data-act="rules">Regole</button>
-      <a class="button" href="deckbuilder.html">Mazzi</a>
-      <button data-act="new">Nuova partita</button>`;
+      ${o ? '<button data-act="leaveOnline" class="danger">Esci dall\'online</button>' : `<a class="button" href="deckbuilder.html">Mazzi</a>
+      <button data-act="online">Gioca online</button>
+      <button data-act="new">Nuova partita</button>`}`;
   }
 
   function render() {
-    if (!state) return;
+    if (!state) { renderOverlay(); return; }
     renderTopbar();
     const bottom = ui.viewer;
     const top = 1 - bottom;
@@ -458,6 +600,51 @@
     if (ui.modal.kind === 'pile') el.innerHTML = pileModal();
     else if (ui.modal.kind === 'start') el.innerHTML = startModal();
     else if (ui.modal.kind === 'rules') el.innerHTML = rulesModal();
+    else if (ui.modal.kind === 'online') el.innerHTML = onlineModal();
+  }
+
+  function deckOptions(sel) {
+    refreshCustomDecks();
+    const decks = Object.entries(DATA.decks).filter(([k]) => !k.startsWith('remote:'));
+    const option = ([k, d]) => `<option value="${k}" ${k === sel ? 'selected' : ''}>${esc(d.name)}</option>`;
+    const builtIn = decks.filter(([k]) => !k.startsWith(DK.CUSTOM_PREFIX)).map(option).join('');
+    const custom = decks.filter(([k]) => k.startsWith(DK.CUSTOM_PREFIX)).map(option).join('');
+    return `<optgroup label="Mazzi di prova">${builtIn}</optgroup>` + (custom ? `<optgroup label="I miei mazzi">${custom}</optgroup>` : '');
+  }
+
+  function onlineModal() {
+    const o = ui.online;
+    let savedName = '';
+    try { savedName = localStorage.getItem('shattered-online-name') || ''; } catch (_) { /* ignora */ }
+    if (!o) {
+      return `<div class="modal"><h2>Gioca online</h2>
+        <p class="note">Gioca con un amico che sta da un'altra parte: uno crea la partita e manda il codice, l'altro si unisce. Serve internet.</p>
+        <div class="form">
+          <label>Il tuo nome</label><span><input id="on-name" value="${esc(savedName)}" placeholder="Come ti vede l'avversario"></span>
+          <label>Il tuo mazzo</label><span><select id="on-deck">${deckOptions(Object.keys(DATA.decks)[0])}</select></span>
+        </div>
+        <div class="online-choices">
+          <div class="online-box"><h3>Crea una partita</h3><p class="note">Ottieni un codice da mandare al tuo amico. Il tuo PC farà da arbitro: tienilo acceso.</p>
+            <button class="primary" data-act="onlineHost">Crea partita</button></div>
+          <div class="online-box"><h3>Unisciti</h3><p class="note">Scrivi il codice che ti ha mandato il tuo amico.</p>
+            <input id="on-code" placeholder="Es. K7QF2M" maxlength="8" style="text-transform:uppercase;width:140px"> <button class="primary" data-act="onlineJoin">Unisciti</button></div>
+        </div>
+        <p class="note">Si gioca tra amici, con fiducia: i dati della partita arrivano su entrambi i PC.</p>
+        <div class="footer"><button data-act="${state ? 'closeModal' : 'new'}">Indietro</button></div></div>`;
+    }
+    const err = o.error ? `<div class="why" style="margin:10px 0">⚠ ${esc(o.error)}</div>` : '';
+    if (o.role === 'host') {
+      const body = o.code
+        ? `<p>Manda questo codice al tuo amico:</p><div class="online-code">${esc(o.code)}</div>
+           <p class="note">Lui deve aprire l'app, cliccare <b>Gioca online</b> → <b>Unisciti</b> e scrivere il codice. La partita parte da sola quando si collega.</p>
+           <p>${o.status === 'connected' ? '✔ Collegato: avvio della partita…' : '⏳ In attesa del tuo amico…'}</p>`
+        : '<p>⏳ Creo la partita…</p>';
+      return `<div class="modal"><h2>Partita online</h2>${body}${err}
+        <div class="footer"><button class="danger" data-act="leaveOnline">Annulla</button></div></div>`;
+    }
+    return `<div class="modal"><h2>Partita online</h2>
+      <p>${o.status === 'connected' ? '✔ Collegato: aspetto la partita…' : `⏳ Mi collego alla partita ${esc(o.code || '')}…`}</p>${err}
+      <div class="footer"><button class="danger" data-act="leaveOnline">Annulla</button></div></div>`;
   }
 
   function pileModal() {
@@ -515,6 +702,7 @@
       <p class="note">Automatico: preparazione, fasi, pescata, Evocazione Normale e tributi, Suprema, coperture, attacchi, blocchi, danni, vittoria.
       Manuale: gli effetti delle carte (usa i pulsanti Sposta, Modifica ATK/DEF, Segnalini, Token, LP).</p>
       <div class="footer">${hasSave ? '<button data-act="closeModal">Torna alla partita</button>' : ''}
+        <button data-act="online">🌐 Gioca online…</button>
         <button class="primary" data-act="start">Inizia</button></div></div>`;
   }
 
@@ -601,13 +789,13 @@
   function onAct(name, el) {
     switch (name) {
       case 'next': return dispatch({ type: 'nextPhase', player: state.active });
-      case 'endturn': {
-        const startTurn = state.turn;
-        while (state.turn === startTurn && state.phase !== 'over') {
-          if (!dispatch({ type: 'nextPhase', player: state.active })) break;
-        }
-        return;
-      }
+      case 'endturn': return dispatch({ type: 'endTurn', player: ui.viewer });
+      case 'online': ui.modal = { kind: 'online' }; return render();
+      case 'onlineHost': return startOnline('host');
+      case 'onlineJoin': return startOnline('guest');
+      case 'leaveOnline':
+        if (ui.online && ui.online.started && !confirm('Uscire dalla partita online?')) return;
+        return leaveOnline();
       case 'undo': return undo();
       case 'view':
         ui.hotseat = !ui.hotseat;

@@ -313,6 +313,13 @@
         enterPhase(s, PHASES[PHASES.indexOf(s.phase) + 1]);
       },
 
+      // Avanza le fasi fino al turno dell'avversario, in un'unica azione (utile online).
+      endTurn(s, a) {
+        if (a.player !== s.active) fail('Non è il tuo turno.');
+        const turn = s.turn;
+        while (s.turn === turn && s.phase !== 'over') handlers.nextPhase(s, { type: 'nextPhase', player: a.player });
+      },
+
       draw(s, a) {
         if (drawCard(s, a.player)) log(s, `${s.players[a.player].name} pesca 1 carta (effetto).`);
       },
