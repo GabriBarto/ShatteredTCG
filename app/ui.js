@@ -6,6 +6,7 @@
   const E = window.ShatteredEngine.createEngine(DATA);
   const SAVE_KEY = 'shattered-save-v1';
   const DK = window.ShatteredDecks;
+  const ST = window.ShatteredStats || { event() {}, feedbackEnabled: () => false, sendFeedback: () => Promise.resolve(false) };
 
   // Aggiunge ai mazzi di prova quelli creati nel costruttore (solo i validi).
   function refreshCustomDecks() {
@@ -26,6 +27,8 @@
     pass: null,         // giocatore a cui passare il PC (schermata di passaggio)
     modal: null,        // { kind: 'pile' | 'start' | 'rules' | 'online', ... }
     online: null,       // { role: 'host' | 'guest', seat, net, status, code, name, deckKey, peerName, started, canUndo, error }
+    wasOver: false,     // la partita era già finita all'ultimo aggiornamento
+    feedbackAsked: false, // il modulo di commento è già stato proposto in questa partita
   };
   const GUEST_SEAT = 1;
 
@@ -112,6 +115,8 @@
       state = E.newGame({ decks: [o.deckKey, 'remote:guest'], names: [o.name, o.peerName], seed: (Math.random() * 2 ** 32) >>> 0 });
       history = [];
       o.started = true;
+      resetGameFlags();
+      ST.event('online-creata');
       ui.hotseat = true; ui.modal = null; ui.selected = null; ui.mode = null;
       afterChange();
       return;
@@ -142,12 +147,14 @@
     const o = ui.online;
     if (msg.t === 'state' && msg.state) {
       state = msg.state;
+      if (!o.started) { resetGameFlags(); ST.event('online-unito'); }
       o.started = true;
       o.canUndo = !!msg.canUndo;
       if (ui.modal && ui.modal.kind === 'online') ui.modal = null;
       if (ui.selected && !state.cards[ui.selected]) ui.selected = null;
       ui.viewer = o.seat; ui.pass = null; ui.hotseat = true;
       $('#toast').hidden = true;
+      checkGameOver();
       render();
     } else if (msg.t === 'error') {
       toast(msg.message);
@@ -181,6 +188,22 @@
     render();
   }
 
+  // Nuova partita: si potrà di nuovo proporre il modulo di commento.
+  function resetGameFlags() { ui.wasOver = false; ui.feedbackAsked = false; }
+
+  // Quando la partita finisce: conta l'evento e propone il modulo di commento (una volta per partita).
+  function checkGameOver() {
+    const over = state.phase === 'over';
+    if (over && !ui.wasOver) {
+      ST.event('partita-finita');
+      if (ST.feedbackEnabled() && !ui.feedbackAsked) {
+        ui.feedbackAsked = true;
+        ui.modal = { kind: 'feedback' };
+      }
+    }
+    ui.wasOver = over;
+  }
+
   // Chi deve guardare lo schermo adesso.
   function desiredViewer() {
     if (state.battle) return state.battle.defender;
@@ -192,6 +215,7 @@
       ui.viewer = ui.online.seat;
       ui.pass = null;
       if (ui.online.role === 'host') { save(); broadcast(); }
+      checkGameOver();
       render();
       return;
     }
@@ -201,6 +225,7 @@
       else ui.viewer = want;
     }
     save();
+    checkGameOver();
     render();
   }
 
@@ -345,6 +370,7 @@
       <button data-act="undo" ${canUndo ? '' : 'disabled'} title="Annulla l'ultima azione">↶ Annulla</button>
       ${o ? '' : `<button data-act="view">${ui.hotseat ? 'Mani nascoste' : 'Vista libera'}</button>`}
       <button data-act="rules">Regole</button>
+      <a class="button" href="multiverso.html" target="_blank">Il Multiverso</a>
       ${o ? '<button data-act="leaveOnline" class="danger">Esci dall\'online</button>' : `<a class="button" href="deckbuilder.html">Mazzi</a>
       <button data-act="online">Gioca online</button>
       <button data-act="new">Nuova partita</button>`}`;
@@ -601,6 +627,7 @@
     else if (ui.modal.kind === 'start') el.innerHTML = startModal();
     else if (ui.modal.kind === 'rules') el.innerHTML = rulesModal();
     else if (ui.modal.kind === 'online') el.innerHTML = onlineModal();
+    else if (ui.modal.kind === 'feedback') el.innerHTML = feedbackModal();
   }
 
   function deckOptions(sel) {
@@ -645,6 +672,45 @@
     return `<div class="modal"><h2>Partita online</h2>
       <p>${o.status === 'connected' ? '✔ Collegato: aspetto la partita…' : `⏳ Mi collego alla partita ${esc(o.code || '')}…`}</p>${err}
       <div class="footer"><button class="danger" data-act="leaveOnline">Annulla</button></div></div>`;
+  }
+
+  function feedbackModal() {
+    const names = [...new Set(Object.values(DATA.cards).map((d) => d.name))].sort((a, b) => a.localeCompare(b));
+    const list = names.map((n) => `<option value="${esc(n)}">`).join('');
+    const votes = [1, 2, 3, 4, 5].map((v) => `<label class="vote"><input type="radio" name="fb-voto" value="${v}"> ${v}</label>`).join('');
+    const winner = state.winner !== null && state.winner !== undefined ? `Ha vinto <b>${esc(state.players[state.winner].name)}</b>. ` : '';
+    return `<div class="modal"><h2>Com'è andata?</h2>
+      <p>${winner}Qualche risposta veloce aiuta a migliorare il gioco. È anonima e tutto è facoltativo.</p>
+      <datalist id="fb-cards">${list}</datalist>
+      <div class="form">
+        <label>Carta più forte</label><span><input id="fb-forte" list="fb-cards" placeholder="Scrivi o scegli una carta" style="width:100%"></span>
+        <label>Carta più inutile</label><span><input id="fb-inutile" list="fb-cards" placeholder="Scrivi o scegli una carta" style="width:100%"></span>
+        <label>Voto alla partita</label><span class="votes">${votes} <span class="note">1 = noiosa, 5 = bellissima</span></span>
+        <label>Come hai conosciuto il gioco?</label><span><select id="fb-fonte">
+          <option value="">—</option>
+          <option>Me l'ha mandato chi l'ha creato</option>
+          <option>Gruppo Telegram</option>
+          <option>Un amico</option>
+          <option>Altro</option></select></span>
+        <label>Commento</label><span><textarea id="fb-commento" rows="3" maxlength="500" placeholder="Facoltativo: cosa ti è piaciuto, cosa cambieresti" style="width:100%"></textarea></span>
+      </div>
+      <div class="footer"><button data-act="skipFeedback">Salta</button>
+        <button class="primary" data-act="sendFeedback">Invia</button></div></div>`;
+  }
+
+  function submitFeedback() {
+    const voto = document.querySelector('input[name="fb-voto"]:checked');
+    const answers = {
+      forte: $('#fb-forte').value.trim(),
+      inutile: $('#fb-inutile').value.trim(),
+      voto: voto ? voto.value : '',
+      fonte: $('#fb-fonte').value,
+      commento: $('#fb-commento').value.trim(),
+    };
+    ui.modal = null;
+    render();
+    if (!Object.values(answers).some(Boolean)) return;
+    ST.sendFeedback(answers).then((ok) => toast(ok ? 'Grazie! Commento inviato.' : 'Non sono riuscito a inviare il commento (serve internet).', ok));
   }
 
   function pileModal() {
@@ -722,6 +788,8 @@
     const seed = seedText ? Array.from(seedText).reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) : (Math.random() * 2 ** 32) >>> 0;
     state = E.newGame({ decks: [$('#d0').value, $('#d1').value], names: [$('#n0').value.trim() || 'Giocatore 1', $('#n1').value.trim() || 'Giocatore 2'], seed });
     history = [];
+    resetGameFlags();
+    ST.event('partita-locale');
     ui.hotseat = $('#mode').value === 'hotseat';
     ui.modal = null; ui.mode = null; ui.selected = null;
     ui.viewer = state.active;
@@ -804,6 +872,8 @@
       case 'rules': ui.modal = { kind: 'rules' }; return render();
       case 'new': ui.modal = { kind: 'start' }; return render();
       case 'closeModal': ui.modal = null; return render();
+      case 'sendFeedback': return submitFeedback();
+      case 'skipFeedback': ui.modal = null; return render();
       case 'start': return startGame();
       case 'takeover': ui.viewer = ui.pass; ui.pass = null; ui.selected = null; save(); return render();
       case 'draw': return dispatch({ type: 'draw', player: +el.dataset.player });
@@ -819,6 +889,7 @@
       if (saved && saved.state && saved.state.version === 1) {
         state = saved.state;
         ui.hotseat = saved.hotseat;
+        ui.wasOver = state.phase === 'over';
         ui.viewer = desiredViewer();
         if (ui.hotseat && state.phase !== 'over') ui.pass = ui.viewer;
         render();

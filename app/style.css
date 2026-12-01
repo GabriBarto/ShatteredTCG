@@ -160,3 +160,8 @@ a.button.primary { background: var(--gold); color: #111; border-color: var(--gol
 #toast { position: fixed; bottom: 18px; left: 50%; transform: translateX(-50%); background: #3a1d1a; border: 1px solid var(--danger); color: #ffd7d1; padding: 10px 16px; border-radius: 10px; z-index: 30; max-width: 70vw; }
 #toast.info { background: #1d2a3a; border-color: #4da3ff; color: #d6e9ff; }
 #toast[hidden] { display: none; }
+
+/* ---------- modulo di commento ---------- */
+textarea { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; resize: vertical; }
+.votes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.votes .vote { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }

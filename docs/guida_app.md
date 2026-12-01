@@ -105,6 +105,53 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 2. Il difensore vede l'attacco: può prima attivare Trappole o Contro, poi clicca un mostro evidenziato → **Blocca con …**, oppure **Non bloccare**.
 3. L'app calcola danni e distruzioni e li scrive nel registro.
 
+## Il Multiverso (lore)
+
+Il pulsante **Il Multiverso** apre `app/multiverso.html`: la storia del gioco, i mondi e gli archetipi.
+
+Per aggiungere un tuo racconto in PDF:
+
+1. Metti il file in `docs/lore/` (es. `il_primo_frammento.pdf`).
+2. In `app/multiverso.html` aggiungi una riga all'elenco `CRONACHE`:
+   `{ titolo: 'Il primo frammento', file: '../docs/lore/il_primo_frammento.pdf', descrizione: 'Come è iniziato tutto.' },`
+3. Commit e push: compare sul sito.
+
+## Statistiche e commenti
+
+Due funzioni facoltative, **spente** finché non compili `app/config.js`. Sono gratuite e anonime: niente cookie, niente dati personali.
+
+### Contatore delle partite (GoatCounter)
+
+1. Crea un account gratuito su <https://www.goatcounter.com/signup>. Scegli un codice, es. `shatteredtcg`: la tua pagina sarà `https://shatteredtcg.goatcounter.com`.
+2. In `app/config.js` scrivi il codice: `goatcounter: 'shatteredtcg',`
+3. Commit e push.
+
+Nella tua pagina GoatCounter vedrai:
+
+| Voce | Significato |
+|---|---|
+| `pagina/index.html/…` | visite all'app |
+| `partita-locale/…` | partite iniziate sullo stesso PC |
+| `online-creata/…` · `online-unito/…` | partite online create e raggiunte |
+| `partita-finita/…` | partite arrivate alla fine |
+| `commento-inviato/…` | moduli di commento inviati |
+
+La parte dopo la `/` è **da dove arriva** il giocatore. Quando condividi tu il link, aggiungi un'etichetta:
+
+- `https://gabribarto.github.io/ShatteredTCG/app/?da=telegram`
+- `https://gabribarto.github.io/ShatteredTCG/app/?da=amici`
+
+Chi arriva senza etichetta (es. da un link girato da altri) conta come **esterno**. L'etichetta resta ricordata nel browser, quindi vale anche per le visite successive. Le visite da `localhost` non vengono contate.
+
+### Modulo di fine partita (Google Form)
+
+A fine partita compare "Com'è andata?" con: carta più forte, carta più inutile, voto 1–5, come hai conosciuto il gioco, commento. Si può saltare.
+
+1. Crea un Google Form con 5 domande a **risposta breve** (testo), in quest'ordine: Carta più forte, Carta più inutile, Voto, Come hai conosciuto il gioco, Commento.
+2. Nel Form: ⋮ → **Ottieni link precompilato**, scrivi qualcosa in ogni domanda → **Ottieni link** → copia il link.
+3. Mandami il link (o leggi tu i codici `entry.123…` nel link) e compila `feedbackForm` in `app/config.js`: `action` è l'indirizzo del Form con `/formResponse` al posto di `/viewform`.
+4. Commit e push. Le risposte le trovi nel Form, scheda **Risposte** (anche come foglio Google).
+
 ## Per chi sviluppa
 
 - `app/engine.js` — regole e stato (nessun DOM). Test: `node --test app/engine.test.js app/decks.test.js`
@@ -112,4 +159,6 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 - `app/net.js` — collegamento online (PeerJS): chi crea fa da arbitro, l'altro manda azioni e riceve lo stato
 - `app/deckbuilder.html`, `app/deckbuilder.js` — costruttore di mazzi
 - `app/ui.js`, `app/style.css`, `app/index.html` — interfaccia
+- `app/config.js` — codici di GoatCounter e del Google Form · `app/stats.js` — contatore anonimo e invio del modulo
+- `app/multiverso.html` — pagina della lore
 - `app/data.js` — generato da `tools/export_app.py`, non modificarlo a mano

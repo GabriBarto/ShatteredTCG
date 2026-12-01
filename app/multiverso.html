@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ShatteredTCG · Il Multiverso</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body.lore { height: auto; overflow: auto; display: block; }
+    .lore main { max-width: 860px; margin: 0 auto; padding: 28px 20px 60px; line-height: 1.65; font-size: 16px; }
+    .lore h1 { color: var(--gold); font-size: 34px; letter-spacing: .04em; margin: 10px 0 4px; }
+    .lore .tagline { color: var(--muted); font-style: italic; margin: 0 0 28px; }
+    .lore h2 { color: var(--gold); border-bottom: 1px solid var(--line); padding-bottom: 6px; margin-top: 44px; }
+    .lore h3 { margin: 26px 0 6px; }
+    .lore .world { color: var(--muted); text-transform: uppercase; letter-spacing: .12em; font-size: 12px; margin-top: 30px; }
+    .lore .story { display: grid; grid-template-columns: 1fr 180px; gap: 22px; align-items: start; }
+    .lore .story img { width: 180px; border-radius: 10px; border: 1px solid var(--line); }
+    .lore .places { color: var(--muted); font-size: 14px; }
+    .lore blockquote { margin: 14px 0; padding: 4px 16px; border-left: 3px solid var(--gold); color: var(--muted); font-style: italic; }
+    .lore .pdfs { list-style: none; padding: 0; display: grid; gap: 10px; }
+    .lore .pdfs a { display: block; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; color: var(--text); text-decoration: none; }
+    .lore .pdfs a:hover { border-color: var(--gold); }
+    .lore .pdfs small { display: block; color: var(--muted); }
+    @media (max-width: 640px) { .lore .story { grid-template-columns: 1fr; } .lore .story img { width: 140px; } }
+  </style>
+</head>
+<body class="lore">
+  <header id="topbar">
+    <span class="title">SHATTERED · il Multiverso</span>
+    <span class="spacer"></span>
+    <a class="button" href="deckbuilder.html">Mazzi</a>
+    <a class="button primary" href="index.html">Gioca ▶</a>
+  </header>
+  <main>
+    <h1>Il Multiverso si sta frantumando</h1>
+    <p class="tagline">Ogni partita si combatte su un frammento di mondo che non dovrebbe esistere.</p>
+
+    <p>C'era un tempo in cui i mondi stavano ognuno al suo posto. Poi qualcosa si è rotto. Oggi il Multiverso si sbriciola, e i suoi frammenti, i <b>Territori</b>, si staccano e collidono tra loro: una città sospesa nel vuoto finisce accanto a un vulcano sommerso, una prigione orbitale si schianta contro un santuario dove il vento non sta mai fermo.</p>
+    <p>In questo caos si muovono gli <b>Esploratori del Multiverso</b>. Ognuno è stato scelto e inviato da una <b>Creatura Suprema</b>, il cuore e il sovrano di un mondo, per una sola missione: far sopravvivere i suoi <b>Servitori</b> mentre tutto crolla. I Servitori combattono al fianco dell'Esploratore e, se la loro Suprema cade, possono sacrificarsi per richiamarla.</p>
+    <p>Quando due Esploratori si incontrano sullo stesso frammento, non c'è spazio per entrambi. <b>Tu sei uno di loro.</b></p>
+
+    <h2>I mondi</h2>
+
+    <div class="world">Il Mondo dei Supereroi</div>
+    <h3>Gli Eroi</h3>
+    <div class="story">
+      <div>
+        <p>Nel loro mondo erano i protettori delle città: un leone di cromo, un falco vigilante, un golem che sorvegliava i viali. Nessuno di loro è umano, ma tutti hanno giurato la stessa cosa: <i>nessuno resta indietro</i>. Quando il mondo si è spezzato, la loro metropoli è rimasta sospesa nel vuoto, e loro sono rimasti a difenderla.</p>
+        <p>Li guida il <b>Titano Solare, Ultimo Baluardo</b>. Gli Eroi non attaccano per primi: fanno muro, proteggono i Cittadini e aspettano il momento in cui il nemico si scopre.</p>
+        <blockquote>Finché un frammento di cielo resta acceso, lui resta in piedi.</blockquote>
+        <p class="places">Territori: Metropoli Sospesa · Osservatorio Celeste</p>
+      </div>
+      <img src="../output/cards/EROE-001.png" alt="Titano Solare, Ultimo Baluardo">
+    </div>
+
+    <h3>I Cattivi</h3>
+    <div class="story">
+      <div>
+        <p>Dove gli Eroi costruiscono mura, i Cattivi tessono reti. Ratti informatori, ragni che intrecciano inganni, droni spia, alieni che divorano stelle: nessuno combatte a viso aperto, perché non ce n'è bisogno. Ogni passo dell'avversario finisce in una trappola già pronta.</p>
+        <p>Al centro della rete c'è il <b>Kraken Sovrano, Signore delle Trame</b>. Per lui il crollo del Multiverso non è una tragedia: è un'occasione per allargare la tela.</p>
+        <blockquote>Ogni filo della rete porta a lui.</blockquote>
+        <p class="places">Territori: Prigione Orbitale · Pianeta Alveare</p>
+      </div>
+      <img src="../output/cards/CATT-001.png" alt="Kraken Sovrano, Signore delle Trame">
+    </div>
+
+    <div class="world">Il Mondo Elementale</div>
+    <h3>Gli Elementali</h3>
+    <div class="story">
+      <div>
+        <p>Fuoco, Acqua, Terra, Aria, Luce e Oscurità: nel Mondo Elementale ogni creatura è fatta di una sola di queste forze. Da sole sono fragili; insieme entrano in <b>Risonanza</b>, e più voci diverse cantano, più forte diventa il loro canto.</p>
+        <p>Quando tutte e sei si uniscono, nasce l'<b>Avatar della Convergenza</b>. Gli Elementali non cercano di dominare il Multiverso: vogliono rimetterlo in equilibrio, un frammento alla volta.</p>
+        <blockquote>Sei voci, un solo respiro.</blockquote>
+        <p class="places">Territori: Santuario dei Sei Venti · Vulcano Sommerso</p>
+      </div>
+      <img src="../output/cards/ELEM-001.png" alt="Avatar della Convergenza">
+    </div>
+
+    <div class="world">Tra i mondi</div>
+    <h3>Gli Esploratori liberi</h3>
+    <div class="story">
+      <div>
+        <p>Non tutti gli Esploratori hanno una Suprema da servire. Alcuni hanno perso il loro mondo, altri non ne hanno mai avuto uno. Sono mercenari, cartografi dei frammenti, bestie passate da un varco all'altro: combattono per un prezzo, per curiosità o per sopravvivere.</p>
+        <p>Si racconta di uno di loro che un tempo era una Suprema: il <b>Sovrano Senza Mondo</b>. Il suo regno è finito, e da allora reclama come suo ogni frammento su cui mette piede.</p>
+        <blockquote>Il suo mondo è finito. Ogni frammento è il suo regno.</blockquote>
+        <p class="places">Territori: Crocevia del Multiverso · Rovine Fratturate · Cuore dell'Eclisse · Biblioteca Infinita · Campo di Battaglia Eterno</p>
+      </div>
+      <img src="../output/cards/GEN-024.png" alt="Sovrano Senza Mondo">
+    </div>
+
+    <h2>Cronache del Multiverso</h2>
+    <p>Racconti scritti a mano dal creatore del gioco, da leggere o scaricare.</p>
+    <ul class="pdfs" id="pdfs"></ul>
+  </main>
+
+  <script>
+    // Per aggiungere un racconto: metti il PDF in docs/lore/ e aggiungi una riga qui sotto.
+    const CRONACHE = [
+      // { titolo: 'Il primo frammento', file: '../docs/lore/il_primo_frammento.pdf', descrizione: 'Come è iniziato tutto.' },
+    ];
+    const el = document.getElementById('pdfs');
+    const esc = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+    el.innerHTML = CRONACHE.length
+      ? CRONACHE.map((c) => `<li><a href="${esc(c.file)}" target="_blank">📜 ${esc(c.titolo)}<small>${esc(c.descrizione || '')}</small></a></li>`).join('')
+      : '<li class="places">Le prime cronache arriveranno presto.</li>';
+  </script>
+  <script src="config.js"></script>
+  <script src="stats.js"></script>
+</body>
+</html>
