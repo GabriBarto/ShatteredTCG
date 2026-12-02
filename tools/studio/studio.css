@@ -58,3 +58,10 @@ body.studio { height: 100vh; overflow: hidden; }
   .studio #view.decks { grid-template-columns: 200px 1fr 1fr; }
 }
 .studio #view.lore { grid-template-columns: minmax(420px, 1fr) minmax(380px, 1fr); }
+
+/* Pubblicazione */
+.studio #publish .badge-count { background: #111; color: var(--gold); border-radius: 999px; padding: 0 7px; margin-left: 6px; font-size: 12px; }
+.studio .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px 22px; width: min(640px, 94vw); max-height: 88vh; overflow: auto; }
+.studio .modal h2 { margin: 0 0 12px; }
+.studio .files { max-height: 240px; overflow: auto; font-family: Consolas, monospace; font-size: 12px; background: #111; border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+.studio .files .st { color: var(--muted); display: inline-block; width: 82px; }

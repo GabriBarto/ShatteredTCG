@@ -57,12 +57,17 @@ La scheda **Multiverso** modifica la pagina della lore del sito (`app/multiverso
 
 ## Pubblicare
 
-Lo Studio cambia solo i file sul tuo PC. Quando sei soddisfatto:
+Lo Studio salva solo sul tuo PC: il sito non cambia finché non pubblichi.
 
-1. Chiedimi "commit e push" (oppure fallo tu con Git).
-2. Dopo un paio di minuti le carte nuove sono sul sito: <https://gabribarto.github.io/ShatteredTCG/app/>
+1. Salva quello che hai modificato (carta, mazzo, pagina…).
+2. Clicca **🚀 Pubblica** in alto. Il numero sul pulsante dice quanti file sono cambiati.
+3. Controlla l'elenco, se vuoi cambia la descrizione e conferma.
 
-Se aggiorni regolamento PDF o file per Screentop, rigenerali con `python tools/build_rulebook.py` e `python tools/export_screentop.py`.
+Lo Studio fa commit e push solo dei suoi file (carte, espansioni, illustrazioni, mazzi, Multiverso e cronache). Le altre modifiche in corso nel progetto restano fuori e intatte. In alto compare lo stato del sito: **⏳ Sito in aggiornamento…** e poi **✔ Sito aggiornato** dopo un paio di minuti. Se vedi ancora la versione vecchia, ricarica con Ctrl + F5.
+
+Se qualcosa va storto (ad esempio GitHub ha modifiche in conflitto), lo Studio si ferma e lo spiega; il commit resta fatto e il pulsante diventa "commit da inviare". Chiedi a Claude prima di riprovare.
+
+Il pulsante pubblica solo dal branch `app/online`, quello del sito. Regolamento PDF e file per Screentop non sono gestiti dallo Studio: rigenerali con `python tools/build_rulebook.py` e `python tools/export_screentop.py`, poi chiedi a Claude di pubblicarli.
 
 ## File usati
 

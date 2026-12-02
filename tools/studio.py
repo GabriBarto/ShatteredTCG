@@ -17,8 +17,10 @@ import csv
 import io
 import json
 import re
+import subprocess
 import sys
 import threading
+import urllib.request
 import webbrowser
 from collections import Counter
 from functools import partial
@@ -533,7 +535,92 @@ def api_delete_pdf(body: dict) -> dict:
     return {"ok": True}
 
 
+# ---------- pubblicazione (commit e push) ----------
+PAGES_BRANCH = "app/online"          # il branch da cui GitHub Pages pubblica il sito
+SITE_URL = "https://gabribarto.github.io/ShatteredTCG/app/"
+# Solo i file che lo Studio gestisce: altre modifiche in corso nel progetto non vengono pubblicate.
+PUBLISH_PATHS = ["cards", "decks", "app/data.js", "app/lore.js", "output/cards", "output/decks", "docs/lore"]
+
+
+def git(*args: str, check: bool = True) -> str:
+    res = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if check and res.returncode != 0:
+        raise StudioError((res.stderr or res.stdout).strip().splitlines()[-1] if (res.stderr or res.stdout).strip() else "Errore di git.")
+    return res.stdout
+
+
+def changed_files(paths: list[str] | None = None) -> list[dict]:
+    out = git("status", "--porcelain", "-uall", "--", *(paths or []))
+    files = []
+    for line in out.splitlines():
+        code, name = line[:2], line[3:].strip().strip('"')
+        files.append({"file": name, "state": "nuovo" if "?" in code or "A" in code else "eliminato" if "D" in code else "modificato"})
+    return files
+
+
+def api_publish_status() -> dict:
+    try:
+        branch = git("rev-parse", "--abbrev-ref", "HEAD").strip()
+    except StudioError:
+        return {"available": False, "reason": "Il progetto non è un repository Git."}
+    studio = changed_files(PUBLISH_PATHS)
+    names = {f["file"] for f in studio}
+    others = [f for f in changed_files() if f["file"] not in names]
+    ahead = git("rev-list", "--count", "@{u}..HEAD", check=False).strip()
+    return {
+        "available": True, "branch": branch, "pagesBranch": PAGES_BRANCH, "files": studio,
+        "others": others, "ahead": int(ahead) if ahead.isdigit() else 0, "site": SITE_URL,
+    }
+
+
+def api_publish(body: dict) -> dict:
+    status = api_publish_status()
+    if not status["available"]:
+        raise StudioError(status["reason"])
+    if status["branch"] != PAGES_BRANCH:
+        raise StudioError(f"Sei sul branch \"{status['branch']}\": il sito si pubblica da \"{PAGES_BRANCH}\".")
+    if not status["files"] and not status["ahead"]:
+        raise StudioError("Non c'è niente di nuovo da pubblicare.")
+    message = re.sub(r"\s+", " ", to_text(body.get("message"))) or "Studio: aggiornamenti"
+    if status["files"]:
+        git("add", "-A", "--", *PUBLISH_PATHS)
+        git("commit", "-m", message, "--", *PUBLISH_PATHS)
+    # --autostash: le altre modifiche in corso nel progetto (non dello Studio) restano dove sono.
+    pull = subprocess.run(["git", "pull", "--rebase", "--autostash", "-q"], cwd=ROOT, capture_output=True,
+                          text=True, encoding="utf-8", errors="replace")
+    if pull.returncode != 0:
+        git("rebase", "--abort", check=False)
+        detail = (pull.stderr or pull.stdout).strip().splitlines()
+        raise StudioError("Il commit è fatto, ma non riesco ad allinearmi con GitHub"
+                          + (f" ({detail[-1]})" if detail else "") + ". Chiedi aiuto a Claude prima di riprovare.")
+    git("push")
+    return {"commit": git("rev-parse", "--short", "HEAD").strip(), "site": SITE_URL}
+
+
+def api_site_status() -> dict:
+    """Stato della pubblicazione su GitHub Pages per l'ultimo commit (dall'API pubblica di GitHub)."""
+    remote = git("remote", "get-url", "origin", check=False).strip()
+    m = re.search(r"github\.com[:/]([^/]+)/([^/.]+)", remote)
+    if not m:
+        return {"state": "unknown"}
+    head = git("rev-parse", "HEAD").strip()
+    url = f"https://api.github.com/repos/{m.group(1)}/{m.group(2)}/actions/runs?per_page=5"
+    try:
+        req = urllib.request.Request(url, headers={"Accept": "application/vnd.github+json", "User-Agent": "shattered-studio"})
+        with urllib.request.urlopen(req, timeout=10) as res:
+            runs = json.load(res).get("workflow_runs", [])
+    except Exception:  # noqa: BLE001
+        return {"state": "unknown"}
+    run = next((r for r in runs if r.get("head_sha") == head), None)
+    if not run:
+        return {"state": "waiting"}
+    if run.get("status") != "completed":
+        return {"state": "running"}
+    return {"state": "done" if run.get("conclusion") == "success" else "failed"}
+
+
 ROUTES = {
+    "/api/publish": api_publish,
     "/api/lore": api_save_lore,
     "/api/lore/pdf": api_upload_pdf,
     "/api/lore/pdf/delete": api_delete_pdf,
@@ -577,6 +664,14 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/lore":
             with LOCK:
                 return self.send_json(api_lore())
+        if path == "/api/publish":
+            with LOCK:
+                try:
+                    return self.send_json(api_publish_status())
+                except StudioError as e:
+                    return self.send_json({"available": False, "reason": str(e)})
+        if path == "/api/publish/site":
+            return self.send_json(api_site_status())
         return super().do_GET()
 
     def do_POST(self):

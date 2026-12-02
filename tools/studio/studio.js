@@ -33,6 +33,7 @@
   async function reload() {
     S.data = await api('/api/state');
     S.stamp = Date.now();
+    refreshPublish();      // dopo ogni salvataggio si aggiorna il contatore di "Pubblica"
   }
 
   let toastTimer = null;
@@ -754,6 +755,7 @@
     try {
       await api('/api/lore', { lore: S.lore.data });
       await loadLore();
+      refreshPublish();
       rerenderLore();
       toast('Pagina "Il Multiverso" salvata.');
     } catch (err) {
@@ -761,6 +763,109 @@
       $('#lore-form').scrollTop = 0;
     }
   }
+
+  // =====================================================================
+  // PUBBLICA (commit e push dei file dello Studio)
+  // =====================================================================
+  let pub = null;
+
+  async function refreshPublish() {
+    const b = $('#publish');
+    try { pub = await api('/api/publish'); } catch (_) { pub = null; }
+    if (!pub || !pub.available) {
+      b.disabled = true;
+      b.innerHTML = '🚀 Pubblica';
+      b.title = pub ? pub.reason : 'Pubblicazione non disponibile.';
+      return;
+    }
+    const n = pub.files.length;
+    b.disabled = !n && !pub.ahead;
+    b.innerHTML = `🚀 Pubblica${n ? `<span class="badge-count">${n}</span>` : ''}`;
+    b.title = n ? `${n} file cambiati dallo Studio, da pubblicare sul sito`
+      : pub.ahead ? 'Ci sono commit da inviare al sito' : 'Niente di nuovo da pubblicare';
+  }
+
+  function suggestMessage(files) {
+    const areas = [];
+    const add = (a) => { if (!areas.includes(a)) areas.push(a); };
+    for (const { file } of files) {
+      if (file === 'cards/espansioni.csv') add('espansioni');
+      else if (file.startsWith('decks/') || file.startsWith('output/decks/')) add('Structure Deck');
+      else if (file === 'cards/lore.json' || file === 'app/lore.js' || file.startsWith('docs/lore/')) add('Multiverso');
+      else if (file.startsWith('cards/') || file.startsWith('output/cards/')) add('carte');
+    }
+    return `Studio: aggiorna ${areas.join(', ') || 'contenuti'}`;
+  }
+
+  function closeOverlay() { $('#overlay').hidden = true; $('#overlay').innerHTML = ''; }
+
+  function publishDialog() {
+    if (!pub) return;
+    const unsaved = S.card.dirty || (S.deck && S.deck.dirty) || (S.lore && S.lore.dirty);
+    const files = pub.files.map((f) => `<div><span class="st">${esc(f.state)}</span>${esc(f.file)}</div>`).join('');
+    const ov = $('#overlay');
+    ov.innerHTML = `<div class="modal">
+      <h2>Pubblica sul sito</h2>
+      ${unsaved ? '<p class="error">⚠ Hai modifiche non salvate nella scheda aperta: salvale prima, altrimenti non vengono pubblicate.</p>' : ''}
+      ${pub.branch !== pub.pagesBranch ? `<p class="error">⚠ Sei sul branch "${esc(pub.branch)}", ma il sito si pubblica da "${esc(pub.pagesBranch)}": la pubblicazione non partirà.</p>` : ''}
+      ${pub.files.length
+        ? `<p>Questi file, cambiati dallo Studio, vanno in un commit e poi su GitHub:</p><div class="files">${files}</div>`
+        : `<p>Non ci sono file nuovi, ma ${pub.ahead} commit aspetta${pub.ahead > 1 ? 'no' : ''} di essere inviat${pub.ahead > 1 ? 'i' : 'o'}.</p>`}
+      ${pub.files.length ? `<label class="field wide">Descrizione del commit<input id="pub-msg" value="${esc(suggestMessage(pub.files))}" maxlength="120"></label>` : ''}
+      ${pub.others.length ? `<p class="note">Altre ${pub.others.length} modifiche nel progetto (fuori dallo Studio) restano escluse.</p>` : ''}
+      <p class="note">Dopo l'invio, il sito si aggiorna da solo in un paio di minuti: lo stato compare in alto.</p>
+      <div class="error" id="pub-error"></div>
+      <div class="actions" style="justify-content:flex-end">
+        <button id="pub-cancel">Annulla</button>
+        <button class="primary" id="pub-go">🚀 Pubblica</button>
+      </div></div>`;
+    ov.hidden = false;
+    $('#pub-cancel').onclick = closeOverlay;
+    $('#pub-go').onclick = doPublish;
+  }
+
+  async function doPublish() {
+    const go = $('#pub-go');
+    go.disabled = true;
+    go.textContent = 'Pubblico…';
+    $('#pub-cancel').disabled = true;
+    try {
+      const res = await api('/api/publish', { message: $('#pub-msg') ? $('#pub-msg').value : '' });
+      closeOverlay();
+      toast(`Pubblicato (commit ${res.commit}). Il sito si aggiorna in un paio di minuti.`);
+      refreshPublish();
+      watchSite();
+    } catch (err) {
+      $('#pub-error').textContent = `⚠ ${err.message}`;
+      go.disabled = false;
+      go.textContent = '🚀 Riprova';
+      $('#pub-cancel').disabled = false;
+      refreshPublish();
+    }
+  }
+
+  let siteTimer = null;
+  function watchSite() {
+    clearTimeout(siteTimer);
+    const el = $('#site-status');
+    const started = Date.now();
+    const check = async () => {
+      let st = { state: 'unknown' };
+      try { st = await api('/api/publish/site'); } catch (_) { /* riprova */ }
+      if (st.state === 'done') {
+        el.innerHTML = `<a href="${esc(pub ? pub.site : '#')}" target="_blank" style="color:#6fd18f">✔ Sito aggiornato</a> <span class="note">(Ctrl + F5 se vedi la versione vecchia)</span>`;
+        return;
+      }
+      if (st.state === 'failed') { el.innerHTML = '<span class="error">⚠ Pubblicazione del sito non riuscita: chiedi a Claude</span>'; return; }
+      if (Date.now() - started > 6 * 60 * 1000) { el.textContent = 'Sito: controlla tra poco'; return; }
+      el.textContent = '⏳ Sito in aggiornamento…';
+      siteTimer = setTimeout(check, 10000);
+    };
+    el.textContent = '⏳ Sito in aggiornamento…';
+    siteTimer = setTimeout(check, 5000);
+  }
+
+  $('#publish').addEventListener('click', async () => { await refreshPublish(); publishDialog(); });
 
   window.addEventListener('beforeunload', (e) => {
     if (S.card.dirty || (S.deck && S.deck.dirty) || (S.lore && S.lore.dirty)) { e.preventDefault(); e.returnValue = ''; }
