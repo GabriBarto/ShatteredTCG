@@ -7,6 +7,7 @@ Uso (dalla cartella del progetto):
 Il CSV usa ';' come separatore (si apre bene in Excel italiano).
 Nel campo 'testo', la sequenza \\n separa i paragrafi.
 Output: output/cards/<id>.png (750x1050 px = 63x88 mm a ~300 dpi).
+Se esiste cards/art/<id>.png (o .jpg), è usata come illustrazione al posto del segnaposto.
 Richiede Pillow:  pip install pillow
 """
 
@@ -22,6 +23,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parent.parent
 CSV_PATH = ROOT / "cards" / "cards.csv"
 OUT_DIR = ROOT / "output" / "cards"
+ART_DIR = ROOT / "cards" / "art"
+ART_EXTS = (".png", ".jpg", ".jpeg", ".webp")
 
 W, H = 750, 1050
 MARGIN = 28
@@ -148,7 +151,29 @@ def draw_text_box(draw, box, text, flavor):
             fy += int((size - 2) * 1.25)
 
 
-def render(card: dict) -> Image.Image:
+def art_path(card_id: str) -> Path | None:
+    """L'illustrazione caricata per la carta, se c'è."""
+    for ext in ART_EXTS:
+        path = ART_DIR / f"{card_id}{ext}"
+        if path.exists():
+            return path
+    return None
+
+
+def cover(img: Image.Image, size: tuple[int, int]) -> Image.Image:
+    """Ridimensiona e ritaglia al centro l'immagine per riempire tutto il riquadro."""
+    w, h = size
+    scale = max(w / img.width, h / img.height)
+    resized = img.convert("RGB").resize((max(w, round(img.width * scale)), max(h, round(img.height * scale))), Image.LANCZOS)
+    left, top = (resized.width - w) // 2, (resized.height - h) // 2
+    return resized.crop((left, top, left + w, top + h))
+
+
+def render(card: dict, art: Image.Image | None = None, saved_art: bool = True) -> Image.Image:
+    """Disegna la carta.
+
+    art: illustrazione da usare; se manca e saved_art è vero, si cerca in cards/art/.
+    """
     kind = card["tipo_carta"]
     is_monster = kind in ("Mostro", "Suprema", "Token")
     frame = FRAME_COLORS.get(kind, "#777777")
@@ -185,12 +210,21 @@ def render(card: dict) -> Image.Image:
         draw.text((W - MARGIN - 4, y + 18), f"Livello {card['livello']}", font=font("bold", 26),
                   fill="#111111", anchor="rm")
 
-    # Riquadro illustrazione segnaposto
-    art = (MARGIN + 12, 150, W - MARGIN - 12, 560)
-    draw.rectangle(art, fill="#2A2A2A", outline="#111111", width=3)
-    cx, cy = (art[0] + art[2]) // 2, (art[1] + art[3]) // 2
-    draw.text((cx, cy - 22), card.get("archetipo") or "Generica", font=font("bold", 40), fill="#DDDDDD", anchor="mm")
-    draw.text((cx, cy + 26), "[ illustrazione ]", font=font("italic", 26), fill="#999999", anchor="mm")
+    # Riquadro illustrazione (immagine caricata o segnaposto)
+    box = (MARGIN + 12, 150, W - MARGIN - 12, 560)
+    if art is None and saved_art and card.get("id"):
+        path = art_path(card["id"])
+        if path:
+            with Image.open(path) as loaded:
+                art = loaded.copy()
+    if art is not None:
+        img.paste(cover(art, (box[2] - box[0], box[3] - box[1])), (box[0], box[1]))
+        draw.rectangle(box, outline="#111111", width=3)
+    else:
+        draw.rectangle(box, fill="#2A2A2A", outline="#111111", width=3)
+        cx, cy = (box[0] + box[2]) // 2, (box[1] + box[3]) // 2
+        draw.text((cx, cy - 22), card.get("archetipo") or "Generica", font=font("bold", 40), fill="#DDDDDD", anchor="mm")
+        draw.text((cx, cy + 26), "[ illustrazione ]", font=font("italic", 26), fill="#999999", anchor="mm")
 
     # Riga del tipo
     parts = []
@@ -222,6 +256,8 @@ def render(card: dict) -> Image.Image:
     # Piè di pagina: id e rarità
     footer = f"{card['id']} · {card.get('rarita', '')}".strip(" ·")
     draw.text((MARGIN + 10, H - 30), footer, font=font("regular", 18), fill="#111111", anchor="lm")
+    if card.get("espansione"):
+        draw.text((W - MARGIN - 10, H - 30), card["espansione"], font=font("bold", 18), fill="#111111", anchor="rm")
     return img
 
 

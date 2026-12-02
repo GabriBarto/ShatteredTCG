@@ -49,6 +49,7 @@ def main() -> int:
             "id": r["id"],
             "name": r["nome"],
             "kind": r["tipo_carta"],
+            "set": r.get("espansione", "").strip(),
             "subtype": r.get("sottotipo", "").strip(),
             "archetype": r["archetipo"].strip(),
             "servant": r["servitore"].strip().lower() in ("si", "sì", "yes", "true", "1"),
@@ -67,8 +68,9 @@ def main() -> int:
         sections = bd.parse_deck(path)
         errors = bd.validate(sections, {r["id"]: r for r in rows})
         if errors:
-            print(f"ERRORE {path.name}: " + "; ".join(errors))
-            return 1
+            # Un mazzo in lavorazione (es. dallo Studio) non blocca l'app: resta fuori finché non è valido.
+            print(f"SALTATO {path.name} (non valido): " + "; ".join(errors))
+            continue
         title = path.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
         decks[path.stem] = {
             "name": title,

@@ -161,4 +161,5 @@ A fine partita compare "Com'è andata?" con: carta più forte, carta più inutil
 - `app/ui.js`, `app/style.css`, `app/index.html` — interfaccia
 - `app/config.js` — codici di GoatCounter e del Google Form · `app/stats.js` — contatore anonimo e invio del modulo
 - `app/multiverso.html` — pagina della lore
+- `tools/studio.py` + `tools/studio/` — lo Studio per creare carte, espansioni e Structure Deck (solo sul tuo PC, vedi `docs/guida_studio.md`)
 - `app/data.js` — generato da `tools/export_app.py`, non modificarlo a mano

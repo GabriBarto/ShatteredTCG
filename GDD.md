@@ -518,7 +518,8 @@ Tutti gli effetti valgono per entrambi i giocatori; la colonna "Premia" dice qua
 | App di test | **Tavolo di prova** in `app/` (browser, stesso PC, regole base automatiche, effetti manuali) e **costruttore di mazzi** (`app/deckbuilder.html`: catalogo con filtri, controllo delle regole di costruzione, mazzi salvati nel browser, import/export .txt). Guida: `docs/guida_app.md`. **Online** tra due PC con un codice di partita (WebRTC/PeerJS, il PC di chi crea fa da arbitro); pubblicabile su GitHub Pages |
 | Campo | `tools/generate_board.py` → `output/campo.png` |
 | Mazzi | `decks/*.txt` → `tools/build_deck.py` → `output/decks/<mazzo>/` |
-| Grafica | Segnaposto (testo e cornice) |
+| Studio | `python tools/studio.py`: pagina **solo locale** per creare e modificare carte (con flavor text e illustrazione), **espansioni** (`cards/espansioni.csv`, sigla stampata sulla carta) e **Structure Deck** (`decks/*.txt`). Guida: `docs/guida_studio.md` |
+| Grafica | Segnaposto (testo e cornice); illustrazioni caricabili dallo Studio in `cards/art/` |
 | Dati delle carte | `cards/cards.csv`, la fonte unica di verità |
 | Immagini | `tools/generate_cards.py` → `output/cards/*.png` |
 | Lingua | Italiano; il CSV ha una colonna `id` stabile per le future traduzioni |

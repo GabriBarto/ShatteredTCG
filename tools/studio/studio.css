@@ -1,0 +1,59 @@
+/* Studio di ShatteredTCG: si appoggia ai colori di app/style.css */
+body.studio { height: 100vh; overflow: hidden; }
+.studio #topbar .tabs { display: flex; gap: 6px; }
+.studio .tab.current { background: var(--gold); color: #111; border-color: var(--gold); font-weight: 600; }
+.studio #view { flex: 1; min-height: 0; display: grid; gap: 12px; padding: 12px; }
+.studio .pane { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; overflow: auto; min-height: 0; }
+.studio h2 { margin: 0 0 10px; color: var(--gold); font-size: 18px; }
+.studio h3 { margin: 16px 0 8px; font-size: 14px; color: var(--gold); text-transform: uppercase; letter-spacing: .06em; }
+.studio .note { color: var(--muted); font-size: 12px; }
+.studio .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.studio .grow { flex: 1; }
+.studio label.field { display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: var(--muted); }
+.studio label.field > input, .studio label.field > select, .studio label.field > textarea { color: var(--text); font-size: 14px; }
+.studio .fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px 12px; }
+.studio .fields .wide { grid-column: 1 / -1; }
+.studio textarea { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 8px; resize: vertical; width: 100%; }
+.studio textarea.flavor { font-style: italic; }
+.studio .check { flex-direction: row !important; align-items: center; gap: 6px !important; margin-top: 18px; color: var(--text) !important; font-size: 14px !important; }
+.studio .actions { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; }
+.studio .error { color: #ff8a78; font-size: 13px; }
+.studio .ok { color: #6fd18f; font-size: 13px; }
+
+/* Carte */
+.studio #view.cards { grid-template-columns: 300px minmax(380px, 1fr) 400px; }
+.studio .list { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; }
+.studio .item { display: flex; align-items: center; gap: 8px; padding: 4px 6px; border-radius: 8px; cursor: pointer; border: 1px solid transparent; }
+.studio .item:hover { border-color: var(--line); background: var(--panel-2); }
+.studio .item.current { border-color: var(--gold); background: var(--panel-2); }
+.studio .item img { width: 34px; height: 48px; object-fit: cover; border-radius: 4px; flex: none; background: #000; }
+.studio .item .name { font-size: 13px; line-height: 1.2; }
+.studio .item .id { font-size: 11px; color: var(--muted); }
+.studio .preview img { width: 100%; max-width: 375px; border-radius: 14px; box-shadow: 0 6px 20px rgba(0,0,0,.5); display: block; margin: 0 auto; }
+.studio .preview .flavor-show { font-style: italic; color: var(--muted); margin-top: 10px; text-align: center; }
+.studio .art-thumb { width: 160px; height: 100px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); background: #000; }
+.studio .section-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-top: 12px; background: #1b1e25; }
+.studio .section-box.flavor-box { border-color: #6b5a1d; }
+
+/* Espansioni */
+.studio #view.sets { grid-template-columns: 1fr 380px; }
+.studio table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.studio th, .studio td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.studio th { color: var(--muted); font-weight: 600; }
+
+/* Structure Deck */
+.studio #view.decks { grid-template-columns: 240px 1fr 1fr; }
+.studio .catalog { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-top: 8px; }
+.studio .catalog .c { position: relative; cursor: pointer; }
+.studio .catalog .c img { width: 100%; border-radius: 6px; display: block; }
+.studio .catalog .c .n { position: absolute; top: 4px; right: 4px; background: var(--gold); color: #111; font-weight: 800; border-radius: 999px; min-width: 20px; text-align: center; font-size: 12px; }
+.studio .deck-line { display: flex; align-items: center; gap: 6px; padding: 3px 0; font-size: 13px; }
+.studio .deck-line .count { width: 22px; text-align: right; font-weight: 700; }
+.studio .deck-line button { padding: 0 7px; }
+.studio .deck-line .kind { color: var(--muted); font-size: 11px; margin-left: auto; }
+.studio [hidden] { display: none !important; }
+.studio label.field { align-items: stretch; text-align: left; }
+@media (max-width: 1300px) {
+  .studio #view.cards { grid-template-columns: 240px minmax(320px, 1fr) 300px; }
+  .studio #view.decks { grid-template-columns: 200px 1fr 1fr; }
+}

@@ -1,0 +1,64 @@
+# Guida: lo Studio (solo per te)
+
+Lo Studio è la pagina da cui crei e modifichi **carte**, **espansioni** e **Structure Deck**. Funziona **solo sul tuo PC**: non è sul sito e nessun altro può usarlo. Salva direttamente nei file del progetto; per far arrivare le novità ai giocatori basta fare commit e push.
+
+## Aprirlo
+
+Dalla cartella del progetto:
+
+```powershell
+python tools/studio.py
+```
+
+Si apre da solo il browser su <http://127.0.0.1:8770>. Per chiuderlo: **Ctrl + C** nella finestra del terminale.
+
+## Carte
+
+- A sinistra c'è l'elenco, con ricerca (nome, id, testo, flavor) e filtri per espansione e tipo. **+ Nuova carta** ne crea una.
+- Al centro c'è la scheda della carta:
+  - **Dati base**: nome, espansione, tipo, sottotipo (per le Magie: Normale o Rapida), archetipo, rarità e fase (solo una nota interna).
+  - **Mostro**: elemento, tipo di mostro, livello, ATK, DEF e Servitore. Compare solo per Mostri, Supreme e Token.
+  - **Effetto**: una riga per paragrafo. "Evocazione:", "Resurrezione:" e "Costo:" a inizio riga diventano grassetto.
+  - **Flavor text**: la frase d'atmosfera in corsivo in fondo alla carta, massimo 200 caratteri.
+  - **Illustrazione**: carica un PNG, JPG o WEBP; viene ritagliata al centro per riempire il riquadro. **Togli illustrazione** torna al segnaposto.
+- A destra c'è l'**anteprima**, che si aggiorna mentre scrivi.
+- **Salva carta** scrive in `cards/cards.csv`, crea l'immagine in `output/cards/` e aggiorna l'app.
+- **Duplica** prepara una copia da modificare; **Elimina carta** la toglie, ma solo se non è usata in nessun mazzo.
+
+**L'id** (es. `EROE-023`) lo sceglie lo Studio al primo salvataggio, in base all'archetipo: per un archetipo nuovo usa le prime lettere del nome. L'id non cambia più, così i mazzi restano collegati anche se rinomini la carta.
+
+## Espansioni
+
+- Ogni carta appartiene a un'espansione, con una **sigla** (2–6 lettere o numeri) stampata in basso a destra sulla carta.
+- Le carte attuali sono nell'espansione **PRT · Prototipo**: rinominala o crea le tue.
+- Se cambi la sigla, si aggiorna anche su tutte le sue carte, immagini comprese.
+- Un'espansione si può eliminare solo quando è vuota.
+
+## Structure Deck
+
+Sono i mazzi pronti, come i 3 di prova: compaiono nel gioco tra i "Mazzi di prova".
+
+- **+ Nuovo Structure Deck**, poi scegli un nome.
+- Nel catalogo: **clic** aggiunge una copia, **clic destro** la toglie. Territori e Token vanno da soli nella loro sezione.
+- A destra vedi le carte e il **controllo delle regole** (45–70 carte, massimo 3 copie, 1 Suprema, 2 Contro, 3 Territori diversi).
+- Puoi salvare anche un mazzo **non ancora valido**: resta in `decks/` ma non compare nel gioco finché non è a posto.
+
+## Pubblicare
+
+Lo Studio cambia solo i file sul tuo PC. Quando sei soddisfatto:
+
+1. Chiedimi "commit e push" (oppure fallo tu con Git).
+2. Dopo un paio di minuti le carte nuove sono sul sito: <https://gabribarto.github.io/ShatteredTCG/app/>
+
+Se aggiorni regolamento PDF o file per Screentop, rigenerali con `python tools/build_rulebook.py` e `python tools/export_screentop.py`.
+
+## File usati
+
+| File | Contenuto |
+|---|---|
+| `cards/cards.csv` | tutte le carte (colonna `espansione` = sigla) |
+| `cards/espansioni.csv` | le espansioni |
+| `cards/art/<id>.jpg` | le illustrazioni caricate |
+| `decks/<nome>.txt` | gli Structure Deck |
+| `output/cards/<id>.png` | le immagini delle carte (generate) |
+| `app/data.js` | i dati per il gioco (generati) |
