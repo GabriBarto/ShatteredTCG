@@ -436,7 +436,107 @@ def api_delete_deck(body: dict) -> dict:
     return {"ok": True}
 
 
+# ---------- pagina "Il Multiverso" ----------
+LORE_JSON = ROOT / "cards" / "lore.json"
+LORE_PDF_DIR = ROOT / "docs" / "lore"
+MAX_PDF_BYTES = 25 * 1024 * 1024
+
+
+def lore_text(value, limit: int, multiline: bool = False) -> str:
+    text = to_text(value).replace("\r\n", "\n").replace("\r", "\n")
+    if multiline:
+        text = re.sub(r"\n{3,}", "\n\n", "\n".join(line.rstrip() for line in text.split("\n")))
+    else:
+        text = re.sub(r"\s+", " ", text)
+    if len(text) > limit:
+        raise StudioError(f"Un testo è troppo lungo (massimo {limit} caratteri).")
+    return text.strip()
+
+
+def pdf_files() -> list[str]:
+    return sorted(p.name for p in LORE_PDF_DIR.glob("*.pdf")) if LORE_PDF_DIR.exists() else []
+
+
+def api_lore() -> dict:
+    lore = json.loads(LORE_JSON.read_text(encoding="utf-8")) if LORE_JSON.exists() else {}
+    return {"lore": lore, "pdfs": pdf_files()}
+
+
+def api_save_lore(body: dict) -> dict:
+    src = body.get("lore") or {}
+    _, rows = load_cards()
+    ids = {r["id"] for r in rows}
+    pdfs = set(pdf_files())
+    lore = {
+        "title": lore_text(src.get("title"), 120),
+        "tagline": lore_text(src.get("tagline"), 300),
+        "intro": lore_text(src.get("intro"), 8000, True),
+        "worldsTitle": lore_text(src.get("worldsTitle"), 80),
+        "entries": [],
+        "chroniclesTitle": lore_text(src.get("chroniclesTitle"), 80),
+        "chroniclesIntro": lore_text(src.get("chroniclesIntro"), 2000, True),
+        "chroniclesEmpty": lore_text(src.get("chroniclesEmpty"), 200),
+        "chronicles": [],
+    }
+    if not lore["title"]:
+        raise StudioError("La pagina deve avere un titolo.")
+    for e in src.get("entries") or []:
+        entry = {
+            "world": lore_text(e.get("world"), 80), "title": lore_text(e.get("title"), 120),
+            "text": lore_text(e.get("text"), 8000, True), "quote": lore_text(e.get("quote"), 400),
+            "places": lore_text(e.get("places"), 400), "card": lore_text(e.get("card"), 20),
+        }
+        if not entry["title"]:
+            raise StudioError("Ogni racconto deve avere un titolo.")
+        if entry["card"] and entry["card"] not in ids:
+            raise StudioError(f"La carta {entry['card']} (in \"{entry['title']}\") non esiste.")
+        lore["entries"].append(entry)
+    for c in src.get("chronicles") or []:
+        chron = {"title": lore_text(c.get("title"), 120), "description": lore_text(c.get("description"), 400),
+                 "file": lore_text(c.get("file"), 120)}
+        if not chron["title"]:
+            raise StudioError("Ogni cronaca deve avere un titolo.")
+        if chron["file"] not in pdfs:
+            raise StudioError(f"Carica il PDF della cronaca \"{chron['title']}\".")
+        lore["chronicles"].append(chron)
+    LORE_JSON.write_text(json.dumps(lore, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    regenerate_app()
+    return {"ok": True}
+
+
+def api_upload_pdf(body: dict) -> dict:
+    match = re.match(r"^data:application/pdf;base64,(.+)$", to_text(body.get("data")), re.S)
+    if not match:
+        raise StudioError("Il file deve essere un PDF.")
+    raw = base64.b64decode(match.group(1))
+    if len(raw) > MAX_PDF_BYTES:
+        raise StudioError("Il PDF è troppo grande (massimo 25 MB).")
+    if not raw.startswith(b"%PDF"):
+        raise StudioError("Il file non sembra un PDF valido.")
+    LORE_PDF_DIR.mkdir(parents=True, exist_ok=True)
+    stem = slug(Path(to_text(body.get("name")) or "cronaca").stem)
+    name, n = f"{stem}.pdf", 2
+    while (LORE_PDF_DIR / name).exists():
+        name, n = f"{stem}_{n}.pdf", n + 1
+    (LORE_PDF_DIR / name).write_bytes(raw)
+    return {"file": name}
+
+
+def api_delete_pdf(body: dict) -> dict:
+    name = to_text(body.get("file"))
+    if not re.fullmatch(r"[a-z0-9_]+\.pdf", name):
+        raise StudioError("File non valido.")
+    used = [c.get("title") for c in api_lore()["lore"].get("chronicles", []) if c.get("file") == name]
+    if used:
+        raise StudioError(f"Il PDF è ancora usato dalla cronaca \"{used[0]}\": toglila e salva prima.")
+    (LORE_PDF_DIR / name).unlink(missing_ok=True)
+    return {"ok": True}
+
+
 ROUTES = {
+    "/api/lore": api_save_lore,
+    "/api/lore/pdf": api_upload_pdf,
+    "/api/lore/pdf/delete": api_delete_pdf,
     "/api/preview": api_preview,
     "/api/card": api_save_card,
     "/api/card/delete": api_delete_card,
@@ -474,6 +574,9 @@ class Handler(SimpleHTTPRequestHandler):
         if path == "/api/state":
             with LOCK:
                 return self.send_json(api_state())
+        if path == "/api/lore":
+            with LOCK:
+                return self.send_json(api_lore())
         return super().do_GET()
 
     def do_POST(self):
@@ -504,8 +607,20 @@ class Handler(SimpleHTTPRequestHandler):
             self.send_json(result)
 
 
+class StudioServer(ThreadingHTTPServer):
+    # Su Windows il riuso dell'indirizzo farebbe partire due Studi sulla stessa porta.
+    allow_reuse_address = False
+
+
 def main() -> int:
-    server = ThreadingHTTPServer((HOST, PORT), partial(Handler, directory=str(ROOT)))
+    global PORT
+    if "--port" in sys.argv:
+        PORT = int(sys.argv[sys.argv.index("--port") + 1])
+    try:
+        server = StudioServer((HOST, PORT), partial(Handler, directory=str(ROOT)))
+    except OSError:
+        print(f"Lo Studio è già aperto (porta {PORT} occupata): usa quello, oppure chiudilo con Ctrl + C e riavvialo.")
+        return 1
     url = f"http://{HOST}:{PORT}/"
     print(f"Studio aperto su {url}  (chiudi con Ctrl + C)")
     if "--no-browser" not in sys.argv:

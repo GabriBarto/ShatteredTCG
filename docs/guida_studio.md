@@ -1,6 +1,6 @@
 # Guida: lo Studio (solo per te)
 
-Lo Studio è la pagina da cui crei e modifichi **carte**, **espansioni** e **Structure Deck**. Funziona **solo sul tuo PC**: non è sul sito e nessun altro può usarlo. Salva direttamente nei file del progetto; per far arrivare le novità ai giocatori basta fare commit e push.
+Lo Studio è la pagina da cui crei e modifichi **carte**, **espansioni**, **Structure Deck** e la pagina **Il Multiverso**. Funziona **solo sul tuo PC**: non è sul sito e nessun altro può usarlo. Salva direttamente nei file del progetto; per far arrivare le novità ai giocatori basta fare commit e push.
 
 ## Aprirlo
 
@@ -11,6 +11,8 @@ python tools/studio.py
 ```
 
 Si apre da solo il browser su <http://127.0.0.1:8770>. Per chiuderlo: **Ctrl + C** nella finestra del terminale.
+
+Se lo Studio è già aperto, un secondo avvio si ferma con un messaggio: usa quello aperto. **Dopo un aggiornamento dello Studio** chiudilo (Ctrl + C) e riaprilo, altrimenti continua a usare la versione vecchia.
 
 ## Carte
 
@@ -43,6 +45,16 @@ Sono i mazzi pronti, come i 3 di prova: compaiono nel gioco tra i "Mazzi di prov
 - A destra vedi le carte e il **controllo delle regole** (45–70 carte, massimo 3 copie, 1 Suprema, 2 Contro, 3 Territori diversi).
 - Puoi salvare anche un mazzo **non ancora valido**: resta in `decks/` ma non compare nel gioco finché non è a posto.
 
+## Il Multiverso
+
+La scheda **Multiverso** modifica la pagina della lore del sito (`app/multiverso.html`). A destra c'è l'**anteprima della pagina vera**, che si aggiorna mentre scrivi.
+
+- **Inizio pagina**: titolo, sottotitolo e introduzione.
+- **Racconti**: uno per archetipo o per mondo. Ognuno ha il mondo (titoletto, mostrato solo quando cambia), titolo, racconto, citazione, riga finale (es. i Territori) e una **carta da mostrare** accanto (scrivi l'id, es. `EROE-001`, oppure sceglilo dall'elenco). Con ↑ ↓ cambi l'ordine.
+- **Cronache (PDF)**: i tuoi racconti scritti a mano. **+ Aggiungi cronaca** → **Carica PDF** (massimo 25 MB): il file va in `docs/lore/`. Titolo e descrizione compaiono nell'elenco della pagina.
+- Nel testo: un paragrafo per riga, `**grassetto**` e `*corsivo*`.
+- **Salva pagina** scrive `cards/lore.json` e rigenera `app/lore.js`. Le modifiche non salvate si perdono se cambi scheda.
+
 ## Pubblicare
 
 Lo Studio cambia solo i file sul tuo PC. Quando sei soddisfatto:
@@ -60,5 +72,7 @@ Se aggiorni regolamento PDF o file per Screentop, rigenerali con `python tools/b
 | `cards/espansioni.csv` | le espansioni |
 | `cards/art/<id>.jpg` | le illustrazioni caricate |
 | `decks/<nome>.txt` | gli Structure Deck |
+| `cards/lore.json` | i testi della pagina Il Multiverso |
+| `docs/lore/*.pdf` | le cronache in PDF |
 | `output/cards/<id>.png` | le immagini delle carte (generate) |
-| `app/data.js` | i dati per il gioco (generati) |
+| `app/data.js`, `app/lore.js` | i dati per il gioco e per la pagina della lore (generati) |

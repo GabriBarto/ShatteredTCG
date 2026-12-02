@@ -57,3 +57,4 @@ body.studio { height: 100vh; overflow: hidden; }
   .studio #view.cards { grid-template-columns: 240px minmax(320px, 1fr) 300px; }
   .studio #view.decks { grid-template-columns: 200px 1fr 1fr; }
 }
+.studio #view.lore { grid-template-columns: minmax(420px, 1fr) minmax(380px, 1fr); }

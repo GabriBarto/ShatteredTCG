@@ -32,6 +32,26 @@ def image_url(card_id: str) -> str:
     return f"../output/cards/{card_id}.png?v={version}"
 
 OUT = gc.ROOT / "app" / "data.js"
+LORE_SRC = gc.ROOT / "cards" / "lore.json"
+LORE_OUT = gc.ROOT / "app" / "lore.js"
+
+
+def write_lore(cards: dict) -> None:
+    """Scrive app/lore.js (pagina "Il Multiverso") da cards/lore.json, con i percorsi delle immagini."""
+    if not LORE_SRC.exists():
+        return
+    lore = json.loads(LORE_SRC.read_text(encoding="utf-8"))
+    for entry in lore.get("entries", []):
+        card = cards.get(entry.get("card") or "")
+        entry["image"] = card["image"] if card else ""
+        entry["cardName"] = card["name"] if card else ""
+    for chron in lore.get("chronicles", []):
+        chron["url"] = f"../docs/lore/{chron.get('file', '')}"
+    LORE_OUT.write_text(
+        "// Generato da tools/export_app.py da cards/lore.json: modificalo dallo Studio.\n"
+        "window.SHATTERED_LORE = " + json.dumps(lore, ensure_ascii=False, indent=1) + ";\n",
+        encoding="utf-8",
+    )
 
 
 def to_int(value: str) -> int | None:
@@ -88,6 +108,7 @@ def main() -> int:
         encoding="utf-8",
     )
     print(f"Scritto {OUT.relative_to(gc.ROOT)}: {len(cards)} carte, {len(decks)} mazzi")
+    write_lore(cards)
     return 0
 
 

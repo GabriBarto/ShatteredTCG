@@ -109,12 +109,7 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 
 Il pulsante **Il Multiverso** apre `app/multiverso.html`: la storia del gioco, i mondi e gli archetipi.
 
-Per aggiungere un tuo racconto in PDF:
-
-1. Metti il file in `docs/lore/` (es. `il_primo_frammento.pdf`).
-2. In `app/multiverso.html` aggiungi una riga all'elenco `CRONACHE`:
-   `{ titolo: 'Il primo frammento', file: '../docs/lore/il_primo_frammento.pdf', descrizione: 'Come è iniziato tutto.' },`
-3. Commit e push: compare sul sito.
+Testi, racconti e cronache in PDF si modificano dallo **Studio**, scheda **Multiverso** (vedi `docs/guida_studio.md`). I testi stanno in `cards/lore.json`, i PDF in `docs/lore/`.
 
 ## Statistiche e commenti
 

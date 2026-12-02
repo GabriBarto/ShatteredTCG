@@ -17,6 +17,7 @@
     setEdit: null,                           // espansione in modifica ({} = nuova)
     deck: null,                              // { key, name, sections, dirty, errors }
     deckFilters: { q: '', set: '', kind: '' },
+    lore: null,                              // { data, pdfs, dirty }: pagina "Il Multiverso"
   };
 
   // ---------- comunicazione con lo Studio ----------
@@ -45,7 +46,7 @@
   }
 
   function status() {
-    const dirty = (S.tab === 'cards' && S.card.dirty) || (S.tab === 'decks' && S.deck && S.deck.dirty);
+    const dirty = (S.tab === 'cards' && S.card.dirty) || (S.tab === 'decks' && S.deck && S.deck.dirty) || (S.tab === 'lore' && S.lore && S.lore.dirty);
     $('#status').textContent = dirty ? '● modifiche non salvate' : '';
   }
 
@@ -67,7 +68,7 @@
   }
 
   function leaveGuard() {
-    const dirty = (S.card.dirty) || (S.deck && S.deck.dirty);
+    const dirty = (S.card.dirty) || (S.deck && S.deck.dirty) || (S.lore && S.lore.dirty);
     return !dirty || confirm('Ci sono modifiche non salvate. Vuoi perderle?');
   }
 
@@ -78,6 +79,7 @@
     view.className = S.tab;
     if (S.tab === 'cards') renderCards();
     else if (S.tab === 'sets') renderSets();
+    else if (S.tab === 'lore') renderLoreTab();
     else renderDecks();
     status();
   }
@@ -87,6 +89,7 @@
     if (!leaveGuard()) return;
     S.card.dirty = false;
     if (S.deck) S.deck.dirty = false;
+    if (S.lore && S.lore.dirty) S.lore = null;   // modifiche scartate: si ricarica dal file
     S.tab = b.dataset.tab;
     localStorage.setItem('studio-tab', S.tab);
     render();
@@ -562,8 +565,205 @@
     } catch (err) { toast(err.message, false); }
   }
 
+  // =====================================================================
+  // MULTIVERSO (pagina della lore)
+  // =====================================================================
+  async function loadLore() {
+    const res = await api('/api/lore');
+    S.lore = { data: res.lore, pdfs: res.pdfs, dirty: false };
+  }
+
+  function getPath(obj, path) { return path.split('.').reduce((o, k) => (o == null ? o : o[k]), obj); }
+  function setPath(obj, path, value) {
+    const keys = path.split('.');
+    const last = keys.pop();
+    const target = keys.reduce((o, k) => o[k], obj);
+    target[last] = value;
+  }
+
+  function loreField(label, path, opts = {}) {
+    const v = getPath(S.lore.data, path) ?? '';
+    const input = opts.rows
+      ? `<textarea data-l="${path}" rows="${opts.rows}" placeholder="${esc(opts.ph || '')}">${esc(v)}</textarea>`
+      : `<input data-l="${path}" value="${esc(v)}" placeholder="${esc(opts.ph || '')}" ${opts.list ? `list="${opts.list}"` : ''}>`;
+    return `<label class="field ${opts.cls || 'wide'}">${label}${input}</label>`;
+  }
+
+  async function renderLoreTab() {
+    if (!S.lore) {
+      $('#view').innerHTML = '<section class="pane"><p class="note">Carico la pagina…</p></section>';
+      try { await loadLore(); } catch (err) { toast(err.message, false); return; }
+    }
+    const L = S.lore.data;
+    L.entries = L.entries || [];
+    L.chronicles = L.chronicles || [];
+    const cardList = S.data.cards.filter((c) => ['Suprema', 'Mostro', 'Territorio'].includes(c.tipo_carta))
+      .map((c) => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('');
+    const used = new Set(L.chronicles.map((c) => c.file));
+    const unused = S.lore.pdfs.filter((f) => !used.has(f));
+    const entries = L.entries.map((e, i) => {
+      const card = e.card ? cardById(e.card) : null;
+      return `<div class="section-box">
+        <div class="row"><h3 class="grow" style="margin:0">${esc(e.title || 'Racconto senza titolo')}</h3>
+          <button class="small" data-move="${i}" data-dir="-1" ${i ? '' : 'disabled'} title="Sposta su">↑</button>
+          <button class="small" data-move="${i}" data-dir="1" ${i < L.entries.length - 1 ? '' : 'disabled'} title="Sposta giù">↓</button>
+          <button class="small danger" data-remove-entry="${i}">Elimina</button></div>
+        <div class="fields" style="margin-top:8px">
+          ${loreField('Mondo (titoletto sopra; se è uguale al precedente non si ripete)', `entries.${i}.world`, { cls: '' })}
+          ${loreField('Titolo', `entries.${i}.title`, { cls: '' })}
+          ${loreField('Racconto', `entries.${i}.text`, { rows: 7, ph: 'Un paragrafo per riga. **grassetto**, *corsivo*' })}
+          ${loreField('Citazione (in corsivo, con la barra dorata)', `entries.${i}.quote`)}
+          ${loreField('Riga finale (es. i Territori)', `entries.${i}.places`)}
+          ${loreField(`Carta da mostrare (id)${card ? `: <b>${esc(card.nome)}</b>` : ''}`, `entries.${i}.card`, { cls: '', list: 'dl-lore-cards', ph: 'es. EROE-001 (vuoto = nessuna)' })}
+        </div></div>`;
+    }).join('');
+    const chronicles = L.chronicles.map((c, i) => `<div class="section-box">
+        <div class="row"><h3 class="grow" style="margin:0">📜 ${esc(c.title || 'Cronaca senza titolo')}</h3>
+          <button class="small danger" data-remove-chron="${i}">Togli</button></div>
+        <div class="fields" style="margin-top:8px">
+          ${loreField('Titolo', `chronicles.${i}.title`, { cls: '' })}
+          ${loreField('Descrizione', `chronicles.${i}.description`, { cls: '' })}
+        </div>
+        <div class="row" style="margin-top:8px">
+          ${c.file ? `<a href="/docs/lore/${encodeURIComponent(c.file)}" target="_blank" style="color:var(--gold)">${esc(c.file)}</a>` : '<span class="error">Nessun PDF caricato</span>'}
+          <label class="button" style="cursor:pointer">${c.file ? 'Sostituisci PDF' : 'Carica PDF'}<input type="file" accept="application/pdf" data-pdf="${i}" hidden></label>
+        </div></div>`).join('');
+
+    const formHtml = `
+        <div class="row"><h2 class="grow" style="margin:0">Il Multiverso</h2>
+          <a class="button" href="/app/multiverso.html" target="_blank">Apri la pagina</a>
+          <button class="primary" id="save-lore">💾 Salva pagina</button></div>
+        <p class="note">Testo: un paragrafo per riga; <b>**grassetto**</b> e <i>*corsivo*</i>. L'anteprima a destra si aggiorna mentre scrivi.</p>
+        <div class="error" id="lore-error"></div>
+
+        <div class="section-box">
+          <h3 style="margin-top:0">Inizio pagina</h3>
+          <div class="fields">
+            ${loreField('Titolo', 'title')}
+            ${loreField('Sottotitolo', 'tagline')}
+            ${loreField('Introduzione', 'intro', { rows: 8 })}
+          </div>
+        </div>
+
+        <h3>Racconti</h3>
+        <div class="fields">${loreField('Titolo della sezione', 'worldsTitle')}</div>
+        ${entries || '<p class="note">Nessun racconto.</p>'}
+        <button id="add-entry" style="margin-top:10px">+ Aggiungi racconto</button>
+
+        <h3>Cronache (PDF)</h3>
+        <div class="fields">
+          ${loreField('Titolo della sezione', 'chroniclesTitle')}
+          ${loreField('Testo della sezione', 'chroniclesIntro', { rows: 2 })}
+          ${loreField('Testo quando non ci sono cronache', 'chroniclesEmpty')}
+        </div>
+        ${chronicles}
+        <button id="add-chron" style="margin-top:10px">+ Aggiungi cronaca</button>
+        ${unused.length ? `<p class="note" style="margin-top:12px">PDF caricati ma non usati: ${unused.map((f) => `${esc(f)} <button class="small danger" data-del-pdf="${esc(f)}">Elimina</button>`).join(' · ')}</p>` : ''}
+        <datalist id="dl-lore-cards">${cardList}</datalist>`;
+
+    // L'anteprima resta la stessa: si ridisegna solo il modulo (niente lampeggi).
+    if (!$('#lore-form') || !$('#lore-preview')) {
+      $('#view').innerHTML = `<section class="pane" id="lore-form"></section>
+        <section class="pane" style="padding:0;overflow:hidden">
+          <iframe id="lore-preview" src="/app/multiverso.html" style="width:100%;height:100%;border:0;border-radius:12px;background:var(--bg)"></iframe>
+        </section>`;
+      $('#lore-preview').addEventListener('load', refreshLorePreview);
+      bindLoreForm();
+    }
+    $('#lore-form').innerHTML = formHtml;
+    const form = $('#lore-form');
+    $('#save-lore').onclick = saveLore;
+    $('#add-entry').onclick = () => { L.entries.push({ world: '', title: 'Nuovo racconto', text: '', quote: '', places: '', card: '' }); loreChanged(); };
+    $('#add-chron').onclick = () => { L.chronicles.push({ title: 'Nuova cronaca', description: '', file: '' }); loreChanged(); };
+    form.querySelectorAll('[data-move]').forEach((b) => b.onclick = () => {
+      const i = +b.dataset.move; const j = i + (+b.dataset.dir);
+      [L.entries[i], L.entries[j]] = [L.entries[j], L.entries[i]];
+      loreChanged();
+    });
+    form.querySelectorAll('[data-remove-entry]').forEach((b) => b.onclick = () => {
+      const e = L.entries[+b.dataset.removeEntry];
+      if (!confirm(`Togliere il racconto "${e.title}"? (Diventa definitivo quando salvi.)`)) return;
+      L.entries.splice(+b.dataset.removeEntry, 1);
+      loreChanged();
+    });
+    form.querySelectorAll('[data-remove-chron]').forEach((b) => b.onclick = () => { L.chronicles.splice(+b.dataset.removeChron, 1); loreChanged(); });
+    form.querySelectorAll('[data-pdf]').forEach((inp) => inp.onchange = () => uploadPdf(+inp.dataset.pdf, inp.files[0]));
+    form.querySelectorAll('[data-del-pdf]').forEach((b) => b.onclick = async () => {
+      if (!confirm(`Eliminare il file ${b.dataset.delPdf}?`)) return;
+      try { await api('/api/lore/pdf/delete', { file: b.dataset.delPdf }); S.lore.pdfs = S.lore.pdfs.filter((f) => f !== b.dataset.delPdf); rerenderLore(); toast('PDF eliminato.'); } catch (err) { toast(err.message, false); }
+    });
+    status();
+  }
+
+  // Ascoltatori del modulo: si collegano una volta sola (il contenuto del modulo cambia, il riquadro no).
+  function bindLoreForm() {
+    const form = $('#lore-form');
+    form.addEventListener('input', (e) => {
+      const path = e.target.dataset.l;
+      if (!path) return;
+      setPath(S.lore.data, path, e.target.value);
+      S.lore.dirty = true;
+      refreshLorePreview();
+      status();
+    });
+    // I titoli dei riquadri e il nome della carta si aggiornano quando esci dal campo.
+    form.addEventListener('change', (e) => { if (/\.(title|card)$/.test(e.target.dataset.l || '')) rerenderLore(); });
+  }
+
+  function rerenderLore() {
+    const scroll = $('#lore-form') ? $('#lore-form').scrollTop : 0;
+    renderLoreTab().then(() => { if ($('#lore-form')) $('#lore-form').scrollTop = scroll; });
+  }
+  function loreChanged() { S.lore.dirty = true; rerenderLore(); }
+
+  // L'anteprima è la pagina vera, ridisegnata con i dati non ancora salvati.
+  function refreshLorePreview() {
+    const frame = $('#lore-preview');
+    const win = frame && frame.contentWindow;
+    if (!win || !win.renderLore) return;
+    const data = JSON.parse(JSON.stringify(S.lore.data));
+    for (const e of data.entries) {
+      const c = e.card ? cardById(e.card) : null;
+      e.image = c ? imgUrl(c.id) : '';
+      e.cardName = c ? c.nome : '';
+    }
+    for (const c of data.chronicles) c.url = `/docs/lore/${encodeURIComponent(c.file || '')}`;
+    const root = win.document.getElementById('lore');
+    if (root) win.renderLore(data, root);
+  }
+
+  function uploadPdf(i, file) {
+    if (!file) return;
+    if (file.size > 25 * 1024 * 1024) { toast('PDF troppo grande (massimo 25 MB).', false); return; }
+    const reader = new FileReader();
+    reader.onload = async () => {
+      try {
+        const res = await api('/api/lore/pdf', { name: file.name, data: reader.result });
+        S.lore.pdfs = [...new Set([...S.lore.pdfs, res.file])].sort();
+        S.lore.data.chronicles[i].file = res.file;
+        if (S.lore.data.chronicles[i].title === 'Nuova cronaca') S.lore.data.chronicles[i].title = file.name.replace(/\.pdf$/i, '');
+        loreChanged();
+        toast(`PDF caricato: ${res.file}. Ricordati di salvare la pagina.`);
+      } catch (err) { toast(err.message, false); }
+    };
+    reader.readAsDataURL(file);
+  }
+
+  async function saveLore() {
+    $('#lore-error').textContent = '';
+    try {
+      await api('/api/lore', { lore: S.lore.data });
+      await loadLore();
+      rerenderLore();
+      toast('Pagina "Il Multiverso" salvata.');
+    } catch (err) {
+      $('#lore-error').textContent = `⚠ ${err.message}`;
+      $('#lore-form').scrollTop = 0;
+    }
+  }
+
   window.addEventListener('beforeunload', (e) => {
-    if (S.card.dirty || (S.deck && S.deck.dirty)) { e.preventDefault(); e.returnValue = ''; }
+    if (S.card.dirty || (S.deck && S.deck.dirty) || (S.lore && S.lore.dirty)) { e.preventDefault(); e.returnValue = ''; }
   });
 
   // ---------- avvio ----------
