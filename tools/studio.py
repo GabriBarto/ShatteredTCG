@@ -40,11 +40,11 @@ SETS_CSV = ROOT / "cards" / "espansioni.csv"
 DECKS_DIR = ROOT / "decks"
 HOST, PORT = "127.0.0.1", 8770
 
-KINDS = ["Mostro", "Suprema", "Magia", "Trappola", "Contro", "Territorio", "Token"]
-MONSTER_KINDS = ("Mostro", "Suprema", "Token")
+KINDS = ["Entità", "Suprema", "Sigillo", "Fenditura", "Collasso", "Territorio", "Token"]
+MONSTER_KINDS = ("Entità", "Suprema", "Token")
 ATTRIBUTES = ["Fuoco", "Acqua", "Terra", "Aria", "Luce", "Oscurità", "Tutti", "A scelta"]
 RARITIES = ["Comune", "Rara", "Super", "Ultra"]
-SUBTYPES = {"Magia": ["Normale", "Rapida"]}
+SUBTYPES = {"Sigillo": ["Normale", "Rapido"]}
 SET_HEADER = ["sigla", "nome", "descrizione", "uscita"]
 MAX_ART_BYTES = 12 * 1024 * 1024
 

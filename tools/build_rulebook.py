@@ -150,20 +150,20 @@ story += [Spacer(1, 40 * mm), Paragraph("SHATTERED", S["title"]), Spacer(1, 4),
           Paragraph("gioco di carte collezionabili", S["subtitle"]), Spacer(1, 3),
           Paragraph("<b>Regolamento</b>", S["subtitle"]), Spacer(1, 14 * mm)]
 cards_row(["EROE-001", "CATT-001", "ELEM-001"], 48)
-story += [Spacer(1, 12 * mm), Paragraph("Il Multiverso si sta frantumando. Scegli il tuo frammento, evoca la tua Creatura Suprema e difendi i suoi Servitori.", S["subtitle"]),
+story += [Spacer(1, 12 * mm), Paragraph("Il Multiverso si sta frantumando. Scegli il tuo frammento, richiama la tua Entità Suprema e difendi i suoi Servitori.", S["subtitle"]),
           Spacer(1, 30 * mm), Paragraph(VERSION, S["caption"]), PageBreak()]
 
 # =====================================================================
 h1("1. Il gioco in breve")
 p("<b>ShatteredTCG</b> è un gioco di carte per <b>2 giocatori</b>. Ognuno ha un mazzo costruito prima della partita, "
-  "gioca su un <b>Territorio</b> estratto a caso e può contare su una <b>Creatura Suprema</b>, la carta più potente del suo mazzo.")
+  "gioca su un <b>Territorio</b> estratto a caso e può contare su un'<b>Entità Suprema</b>, la carta più potente del suo mazzo.")
 bullets([
     "<b>Obiettivo:</b> portare a <b>0</b> i Punti Vita (LP) dell'avversario, che partono da <b>6000</b>.",
     "<b>Durata:</b> 12–30 minuti a partita.",
-    "<b>Due novità rispetto ad altri giochi di carte:</b> il <b>Territorio</b>, diverso a ogni partita, e la <b>Creatura Suprema</b>, che in battaglia può essere distrutta solo da un'altra Suprema.",
+    "<b>Due novità rispetto ad altri giochi di carte:</b> il <b>Territorio</b>, diverso a ogni partita, e l'<b>Entità Suprema</b>, che in battaglia può essere distrutta solo da un'altra Suprema.",
 ])
 box("La storia", "I mondi del Multiverso si stanno spezzando e i loro frammenti — i <b>Territori</b> — collidono tra loro. "
-    "Ogni giocatore è un <b>Esploratore</b>, inviato dalla Creatura Suprema del suo mondo per proteggere i suoi <b>Servitori</b>. "
+    "Ogni giocatore è un <b>Esploratore</b>, inviato dall'Entità Suprema del suo mondo per proteggere i suoi <b>Servitori</b>. "
     "Chi gioca senza Suprema è un <b>esploratore libero</b>: nessuno lo ha mandato, nessuno lo ferma.")
 
 h1("2. Cosa serve")
@@ -179,8 +179,8 @@ table([
 h1("3. Costruire il mazzo")
 bullets([
     "Massimo <b>3 copie</b> di ogni carta (conta il nome).",
-    "<b>Creatura Suprema</b>: facoltativa. Se la metti, <b>un solo nome</b> e al massimo <b>2 copie</b>.",
-    "<b>Carte Contro</b>: al massimo <b>2 nomi diversi</b> (3 copie ciascuno).",
+    "<b>Entità Suprema</b>: facoltativa. Se la metti, <b>un solo nome</b> e al massimo <b>2 copie</b>.",
+    "<b>Collassi</b>: al massimo <b>2 nomi diversi</b> (3 copie ciascuno).",
     "<b>Territori</b>: esattamente <b>3, diversi</b>, nel pool. Territori e Token non vanno nel mazzo principale.",
     "Puoi mescolare archetipi diversi e carte generiche, ma le sinergie migliori sono dentro lo stesso archetipo.",
 ])
@@ -190,29 +190,29 @@ story.append(PageBreak())
 h1("4. Le carte")
 table([
     ["Tipo", "Cos'è"],
-    ["Mostro", "Combatte. Ha Livello, ATK (attacco), DEF (difesa), Elemento e Tipo. Alcuni hanno la parola chiave <b>Servitore</b>."],
-    ["Creatura Suprema", "Il mostro più forte del mazzo. Ha una zona tutta sua e regole speciali (capitolo 10)."],
-    ["Magia", "<b>Normale</b>: si gioca solo nel tuo turno. <b>Rapida</b>: in qualsiasi momento, anche in risposta."],
-    ["Trappola", "Va prima <b>coperta</b>; si attiva dal turno successivo, anche nel turno avversario."],
-    ["Contro", "Un tipo a sé: <b>nega</b> qualcosa. Si attiva in risposta; dopo una Contro può rispondere solo un'altra Contro."],
+    ["Entità", "Combatte. Ha Livello, ATK (attacco), DEF (difesa), Elemento e Tipo. Alcune hanno la parola chiave <b>Servitore</b>."],
+    ["Entità Suprema", "L'Entità più forte del mazzo. Ha una zona tutta sua e regole speciali (capitolo 10)."],
+    ["Sigillo", "<b>Normale</b>: si gioca solo nel tuo turno. <b>Rapido</b>: in qualsiasi momento, anche in risposta."],
+    ["Fenditura", "Va prima <b>coperta</b>; si attiva dal turno successivo, anche nel turno avversario."],
+    ["Collasso", "Un tipo a sé: <b>nega</b> qualcosa. Si attiva in risposta; dopo un Collasso può rispondere solo un altro Collasso."],
     ["Territorio", "Il frammento su cui si gioca: <b>uno solo</b> per partita, condiviso. I suoi effetti valgono per <b>entrambi</b> i giocatori."],
-    ["Token", "Mostro creato da un effetto. Se lascia il campo, scompare."],
+    ["Token", "Entità creata da un effetto. Se lascia il campo, scompare."],
 ], [38 * mm, 132 * mm])
 h2("Gli elementi")
-p("Ogni mostro ha uno dei <b>6 elementi</b>, indicato nel cerchio in alto a destra: "
+p("Ogni Entità ha uno dei <b>6 elementi</b>, indicato nel cerchio in alto a destra: "
   "<b>Fu</b> Fuoco · <b>Ac</b> Acqua · <b>Te</b> Terra · <b>Ar</b> Aria · <b>Lu</b> Luce · <b>Os</b> Oscurità.")
 h2("Esempi")
 cards_row(["EROE-002", "CATT-015", "EROE-T01"], 50)
-story.append(Paragraph("Un Servitore (Scudiero dell'Alba), una Trappola (Rete d'Ombra) e un Territorio (Metropoli Sospesa).", S["caption"]))
+story.append(Paragraph("Un Servitore (Scudiero dell'Alba), una Fenditura (Rete d'Ombra) e un Territorio (Metropoli Sospesa).", S["caption"]))
 
 # =====================================================================
 story.append(PageBreak())
 h1("5. Il campo")
 p("Ogni giocatore ha davanti a sé:")
 bullets([
-    "<b>5 zone Mostro</b> e <b>5 zone Magia/Trappola</b> (ci vanno anche le Contro);",
+    "<b>5 zone Entità</b> e <b>5 zone Sigillo/Fenditura</b> (ci vanno anche i Collassi);",
     "<b>1 Zona Suprema</b>;",
-    "il <b>Mazzo</b>, il <b>Cimitero</b> (carte usate o distrutte, scoperte) e l'<b>Esilio</b> (carte rimosse dal gioco).",
+    "il <b>Mazzo</b>, le <b>Rovine</b> (carte usate o distrutte, scoperte) e il <b>Vuoto</b> (carte rimosse dal gioco).",
 ])
 p("Al <b>centro del tavolo</b>, tra i due lati, c'è la <b>zona Territorio condivisa</b>: il Territorio è uno solo e vale per entrambi.")
 image(ROOT / "output" / "campo.png", 150, "Il campo: in basso il tuo lato, in alto quello dell'avversario, al centro il Territorio condiviso.")
@@ -231,41 +231,41 @@ table([
     ["Fase", "Cosa succede"],
     ["1. Pescata", "Peschi 1 carta. <b>Chi inizia non pesca al primo turno.</b>"],
     ["2. Preparazione", "Si risolvono gli effetti \"all'inizio del turno\"; i Territori creano i loro Token."],
-    ["3. Principale 1", "Evochi mostri, giochi e copri Magie, Trappole e Contro, cambi le posizioni."],
-    ["4. Battaglia", "I tuoi mostri attaccano (capitolo 9). <b>Chi inizia non attacca al primo turno.</b>"],
+    ["3. Principale 1", "Schieri Entità, giochi e copri Sigilli, Fenditure e Collassi, cambi le posizioni."],
+    ["4. Battaglia", "Le tue Entità attaccano (capitolo 9). <b>Chi inizia non attacca al primo turno.</b>"],
     ["5. Principale 2", "Come la Principale 1."],
     ["6. Fine", "Se hai più carte del <b>limite di mano (7)</b>, scarti fino al limite. Poi tocca all'avversario."],
 ], [38 * mm, 132 * mm])
 p("Il limite di mano si controlla <b>solo a fine turno</b>: durante il turno puoi avere più carte. Alcuni effetti lo cambiano (es. <i>Biblioteca Infinita</i>: 5).")
 
 # =====================================================================
-h1("8. Evocare i mostri")
-h2("Evocazione Normale")
-p("Una volta per turno, nella tua Fase Principale, puoi Evocare un mostro dalla mano: <b>scoperto in Attacco</b> oppure <b>coperto in Difesa</b>.")
+h1("8. Schierare e Richiamare le Entità")
+h2("Schieramento")
+p("Una volta per turno, nella tua Fase Principale, puoi Schierare un'Entità dalla mano: <b>scoperta in Attacco</b> oppure <b>coperta in Difesa</b>.")
 table([
-    ["Livello del mostro", "Cosa serve"],
-    ["1 – 4", "Nessun tributo."],
-    ["5 – 6", "<b>1 tributo</b>: mandi al Cimitero 1 tuo mostro in campo."],
-    ["7 o più", "<b>Almeno 2 tributi</b>, con la <b>somma dei loro livelli</b> pari o superiore al livello del mostro."],
+    ["Livello dell'Entità", "Cosa serve"],
+    ["1 – 4", "Nessuna Offerta."],
+    ["5 – 6", "<b>1 Offerta</b>: mandi nelle Rovine 1 tua Entità in campo."],
+    ["7 o più", "<b>Almeno 2 Offerte</b>, con la <b>somma dei loro livelli</b> pari o superiore al livello dell'Entità."],
 ], [45 * mm, 125 * mm])
-box("Importante", "L'Evocazione con tributo <b>è</b> l'Evocazione Normale del turno. Non puoi evocare un mostro e tributarlo nello stesso turno per "
-    "evocarne uno più forte: i tributi devono essere già in campo (da un turno precedente, da un'Evocazione Speciale o come Token).")
-h2("Evocazione Speciale")
-p("Avviene <b>solo tramite effetti</b> delle carte e non ha limiti per turno. L'effetto dice da dove arriva il mostro (mano, Cimitero, Mazzo, Esilio).")
+box("Importante", "Lo Schieramento con Offerta <b>è</b> lo Schieramento del turno. Non puoi Schierare un'Entità e offrirla nello stesso turno per "
+    "Schierarne una più forte: le Entità da offrire devono essere già in campo (da un turno precedente, da un Richiamo o come Token).")
+h2("Richiamo")
+p("Avviene <b>solo tramite effetti</b> delle carte e non ha limiti per turno. L'effetto dice da dove arriva l'Entità (mano, Rovine, Mazzo, Vuoto).")
 h2("Posizioni")
 bullets([
     "<b>Attacco</b> (carta dritta): può attaccare. <b>Difesa</b> (carta girata di lato): usa la DEF quando blocca.",
-    "Una volta per turno puoi <b>cambiare posizione</b> a un mostro, ma non nel turno in cui è entrato in campo.",
-    "Un mostro <b>coperto</b> in Difesa si gira scoperto in Attacco con una <b>Evocazione per Scoperta</b> (conta come il suo cambio di posizione del turno), oppure si scopre quando blocca.",
+    "Una volta per turno puoi <b>cambiare posizione</b> a un'Entità, ma non nel turno in cui è entrata in campo.",
+    "Un'Entità <b>coperta</b> in Difesa si gira scoperta in Attacco con lo <b>Scoprimento</b> (conta come il suo cambio di posizione del turno), oppure si scopre quando blocca.",
 ])
 
 h1("9. La Battaglia")
-p("Nella Fase di Battaglia ogni tuo mostro <b>scoperto in Attacco</b> può attaccare <b>una volta</b>.")
+p("Nella Fase di Battaglia ogni tua Entità <b>scoperta in Attacco</b> può attaccare <b>una volta</b>.")
 numbered([
-    "<b>Attacchi il giocatore</b>, non un mostro.",
-    "<b>Chi difende sceglie se bloccare</b> e con quale suo mostro. I mostri in <b>Difesa devono bloccare per primi</b>, finché ce ne sono disponibili; "
-    "il blocco con i mostri in Attacco è facoltativo. Ogni mostro blocca <b>una volta per turno</b>.",
-    "Prima di decidere, chi difende può attivare Trappole, Magie Rapide e Contro.",
+    "<b>Attacchi il giocatore</b>, non un'Entità.",
+    "<b>Chi difende sceglie se bloccare</b> e con quale sua Entità. Le Entità in <b>Difesa devono bloccare per prime</b>, finché ce ne sono disponibili; "
+    "il blocco con le Entità in Attacco è facoltativo. Ogni Entità blocca <b>una volta per turno</b>.",
+    "Prima di decidere, chi difende può attivare Fenditure, Sigilli Rapidi e Collassi.",
     "Si calcolano i danni.",
 ])
 table([
@@ -277,59 +277,59 @@ table([
 
 # =====================================================================
 story.append(PageBreak())
-h1("10. La Creatura Suprema")
+h1("10. L'Entità Suprema")
 cards_row(["EROE-001", "GEN-024"], 50)
-h2("Evocarla")
+h2("Richiamarla")
 bullets([
-    "Non si Evoca Normalmente: <b>la carta stessa dice come si evoca</b>, di solito tributando i suoi <b>Servitori</b>.",
-    "Va nella <b>Zona Suprema</b>, non in una zona Mostro. Non puoi averne due in campo.",
-    "Non può essere tributata né coperta.",
+    "Non si Schiera: <b>la carta stessa dice come si Richiama</b>, di solito offrendo i suoi <b>Servitori</b>.",
+    "Va nella <b>Zona Suprema</b>, non in una zona Entità. Non puoi averne due in campo.",
+    "Non può essere offerta né coperta.",
 ])
 h2("In battaglia")
 bullets([
-    "<b>Sceglie il bersaglio</b>: attacca direttamente un mostro avversario e <b>non può essere bloccata</b>.",
+    "<b>Sceglie il bersaglio</b>: attacca direttamente un'Entità avversaria e <b>non può essere bloccata</b>.",
     "<b>Non può attaccare direttamente</b> il giocatore. Può bloccare.",
-    "<b>In battaglia la distrugge solo un'altra Creatura Suprema.</b> Se perde contro un mostro normale non è distrutta, "
+    "<b>In battaglia la distrugge solo un'altra Entità Suprema.</b> Se perde contro un'Entità normale non è distrutta, "
     "ma il suo controllore <b>subisce comunque il danno</b>. Tra due Supreme alla pari, sono distrutte entrambe.",
-    "Gli <b>effetti</b> delle carte (distruggi, rimanda in mano, esilia…) funzionano normalmente su di lei.",
+    "Gli <b>effetti</b> delle carte (distruggi, rimanda in mano, manda nel Vuoto…) funzionano normalmente su di lei.",
 ])
 h2("Resurrezione")
 bullets([
     "Ogni Suprema ha la sua condizione di <b>Resurrezione</b>, scritta sulla carta: si resuscita <b>solo tramite i Servitori</b>.",
-    "Può entrare in campo al massimo <b>3 volte per partita</b> (la prima evocazione + 2 resurrezioni), qualunque copia tu usi.",
-    "Se è stata <b>esiliata</b>, torna solo con i Servitori che lo dicono espressamente (es. Robo-Sentinella M-7).",
+    "Può entrare in campo al massimo <b>3 volte per partita</b> (il primo Richiamo + 2 resurrezioni), qualunque copia tu usi.",
+    "Se è stata <b>mandata nel Vuoto</b>, torna solo con i Servitori che lo dicono espressamente (es. Robo-Sentinella M-7).",
 ])
 
 h1("11. Servitori, Territori, Token")
 h2("Servitori")
-p("È una <b>parola chiave</b> di alcuni mostri. I Servitori cercano, evocano e resuscitano la Suprema. I Token non sono mai Servitori.")
+p("È una <b>parola chiave</b> di alcune Entità. I Servitori cercano, Richiamano e resuscitano la Suprema. I Token non sono mai Servitori.")
 h2("Territori")
 bullets([
     "In campo c'è <b>un solo Territorio</b>, e i suoi effetti valgono per <b>entrambi</b> i giocatori.",
-    "Gli effetti premiano uno <b>stile di gioco</b> (difesa, Trappole, Risonanza…): chi ha portato il Territorio di solito ne approfitta di più, ma anche l'avversario può usarlo.",
+    "Gli effetti premiano uno <b>stile di gioco</b> (difesa, Fenditure, Risonanza…): chi ha portato il Territorio di solito ne approfitta di più, ma anche l'avversario può usarlo.",
     "Un effetto [1/turno] del Territorio lo può usare <b>ogni giocatore</b>, una volta nel proprio turno.",
     "Il Territorio resta in campo per tutta la partita: solo poche carte rare lo cambiano con uno dei 5 a lato del campo (es. <i>Sovrano Senza Mondo</i>).",
 ])
 h2("Token")
-p("Sono mostri creati dagli effetti (es. Token Cittadino, Token Larva, Token Scintilla). Si possono tributare. Se lasciano il campo, scompaiono.")
+p("Sono Entità create dagli effetti (es. Token Cittadino, Token Larva, Token Scintilla). Si possono offrire. Se lasciano il campo, scompaiono.")
 h2("Risonanza (Elementali)")
-p("La <b>Risonanza</b> è il numero di <b>elementi diversi</b> tra i mostri che controlli (da 0 a 6). Le carte Elementali la usano come soglia "
+p("La <b>Risonanza</b> è il numero di <b>elementi diversi</b> tra le Entità che controlli (da 0 a 6). Le carte Elementali la usano come soglia "
   "(\"<i>Risonanza 3:</i> …\") o come moltiplicatore.")
 
 # =====================================================================
-h1("12. Magie, Trappole, Contro e la catena")
+h1("12. Sigilli, Fenditure, Collassi e la catena")
 p("Quando una carta o un effetto si attiva, l'avversario può <b>rispondere</b>. Le risposte formano una <b>catena</b>, "
   "che si risolve <b>dall'ultima carta alla prima</b>. Non c'è un limite alla lunghezza della catena.")
 table([
     ["Velocità", "Carte", "Quando"],
-    ["1 · Normale", "Magie Normali, effetti dei mostri", "Solo nel tuo turno, mai in risposta."],
-    ["2 · Rapida", "Trappole, Magie Rapide, effetti con [Rapido]", "In qualsiasi momento, anche in risposta."],
-    ["3 · Contro", "Carte Contro", "In risposta; dopo una Contro risponde solo un'altra Contro."],
+    ["1 · Normale", "Sigilli Normali, effetti delle Entità", "Solo nel tuo turno, mai in risposta."],
+    ["2 · Rapida", "Fenditure, Sigilli Rapidi, effetti con [Rapido]", "In qualsiasi momento, anche in risposta."],
+    ["3 · Collasso", "Collassi", "In risposta; a un Collasso risponde solo un altro Collasso."],
 ], [32 * mm, 62 * mm, 76 * mm])
 bullets([
-    "Le Trappole e le Magie Rapide <b>coperte</b> si attivano solo <b>dal turno successivo</b>.",
-    "Le Trappole non si attivano dalla mano.",
-    "Le Contro si possono attivare anche <b>dalla mano</b>, pagando il costo aggiuntivo scritto sulla carta.",
+    "Le Fenditure e i Sigilli Rapidi <b>coperti</b> si attivano solo <b>dal turno successivo</b>.",
+    "Le Fenditure non si attivano dalla mano.",
+    "I Collassi si possono attivare anche <b>dalla mano</b>, pagando il costo aggiuntivo scritto sulla carta.",
 ])
 
 h1("13. Vincere e perdere")
@@ -350,15 +350,15 @@ table([
     ["[1/turno]", "L'effetto si usa al massimo una volta per turno."],
     ["[1/partita]", "L'effetto si usa al massimo una volta per partita."],
     ["Rapido", "L'effetto ha velocità 2: si può usare anche nel turno avversario, in risposta."],
-    ["Costo:", "Quello che paghi per attivare la carta (LP, scarti, tributi, esili). Si paga anche se poi l'effetto viene negato."],
-    ["Evocazione:", "Come si mette in campo questa carta (Creature Supreme)."],
-    ["Resurrezione:", "Come si riporta in campo la Suprema dal Cimitero."],
+    ["Costo:", "Quello che paghi per attivare la carta (LP, scarti, Offerte, carte mandate nel Vuoto). Si paga anche se poi l'effetto viene negato."],
+    ["Richiamo:", "Come si mette in campo questa carta (Entità Supreme)."],
+    ["Resurrezione:", "Come si riporta in campo la Suprema dalle Rovine."],
     ["un avversario", "Uno qualsiasi dei tuoi avversari (pensato anche per il 2 contro 2)."],
 ], [38 * mm, 132 * mm])
 
 h1("Appendice · 2 contro 2 (sperimentale)")
 p("Punti Vita separati; la squadra perde quando cadono entrambi i giocatori. Turni alternati (A1 → B1 → A2 → B2), ognuno con il proprio campo. "
-  "Si può attaccare qualsiasi avversario e le Trappole possono proteggere l'alleato. Il Territorio è uno solo, estratto dai 12 dei quattro giocatori; sceglie chi inizia la squadra che non l'ha portato.")
+  "Si può attaccare qualsiasi avversario e le Fenditure possono proteggere l'alleato. Il Territorio è uno solo, estratto dai 12 dei quattro giocatori; sceglie chi inizia la squadra che non l'ha portato.")
 
 p("<i>" + VERSION + " · Le regole possono cambiare dopo i test.</i>")
 

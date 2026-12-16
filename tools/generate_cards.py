@@ -29,15 +29,31 @@ ART_EXTS = (".png", ".jpg", ".jpeg", ".webp")
 W, H = 750, 1050
 MARGIN = 28
 
-FRAME_COLORS = {
-    "Mostro": "#C9853A",
-    "Suprema": "#C9A227",
-    "Magia": "#1E9C8C",
-    "Trappola": "#A0306E",
-    "Contro": "#5B2A86",
-    "Territorio": "#3C7A3C",
-    "Token": "#8A8A8A",
+# Tipi di carta. Il CSV usa i nomi nuovi; quelli vecchi (Mostro, Magia…) sono ancora accettati.
+OLD_KINDS = {"Mostro": "Entità", "Magia": "Sigillo", "Trappola": "Fenditura", "Contro": "Collasso"}
+MONSTER_KINDS = ("Entità", "Suprema", "Token")
+TYPE_LABEL = {"Suprema": "Entità Suprema"}
+SUBTYPE_LABEL = {"Rapida": "Rapido"}          # "Sigillo Rapido"
+
+# Cornici: le Entità hanno il colore del loro elemento; le altre carte un colore proprio.
+ELEMENT_FRAMES = {
+    "Fuoco": "#B5432E",
+    "Acqua": "#2C5FA8",
+    "Terra": "#7E5A34",
+    "Aria": "#3F9563",
+    "Luce": "#EDD86A",
+    "Oscurità": "#56397E",
 }
+NO_ELEMENT_FRAME = "#8A8478"
+FRAME_COLORS = {
+    "Sigillo": "#CFC9BC",      # neutro chiaro
+    "Fenditura": "#43464E",    # neutro scuro
+    "Collasso": "#141417",     # nero inchiostro (con finiture argento)
+    "Territorio": "#8B7351",   # pietra antica / mappa
+}
+GOLD = "#C9A227"
+GOLD_LIGHT = "#FFF3B0"
+SILVER = "#C8CDD6"
 ATTRIBUTE_COLORS = {
     "Fuoco": "#D8432E",
     "Acqua": "#2E6FD8",
@@ -50,8 +66,7 @@ ATTRIBUTE_ABBR = {
     "Fuoco": "Fu", "Acqua": "Ac", "Terra": "Te", "Aria": "Ar", "Luce": "Lu", "Oscurità": "Os",
     "Tutti": "Tu", "A scelta": "?",
 }
-LABELS = ("Evocazione", "Resurrezione", "Costo")
-TYPE_LABEL = {"Suprema": "Creatura Suprema"}
+LABELS = ("Richiamo", "Resurrezione", "Costo")
 
 FONT_DIR = Path("C:/Windows/Fonts")
 
@@ -169,35 +184,156 @@ def cover(img: Image.Image, size: tuple[int, int]) -> Image.Image:
     return resized.crop((left, top, left + w, top + h))
 
 
+def kind_of(card: dict) -> str:
+    kind = card.get("tipo_carta", "")
+    return OLD_KINDS.get(kind, kind)
+
+
+def hex_rgb(color: str) -> tuple[int, int, int]:
+    color = color.lstrip("#")
+    return tuple(int(color[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def mix(a: str, b: str, t: float) -> str:
+    ra, rb = hex_rgb(a), hex_rgb(b)
+    return "#%02X%02X%02X" % tuple(round(x + (y - x) * t) for x, y in zip(ra, rb))
+
+
+def frame_color(kind: str, attr: str) -> str:
+    if kind in MONSTER_KINDS:
+        base = ELEMENT_FRAMES.get(attr)
+        if kind == "Suprema" and not base and attr != "Tutti":
+            return GOLD                                  # Suprema senza elemento: tutta d'oro
+        base = base or NO_ELEMENT_FRAME
+        return mix(base, "#B8B8B8", 0.55) if kind == "Token" else base   # Token: colore sbiadito
+    return FRAME_COLORS.get(kind, "#777777")
+
+
+def ink_for(color: str) -> str:
+    """Colore del testo scritto direttamente sulla cornice: scuro sulle cornici chiare, chiaro sulle scure."""
+    r, g, b = hex_rgb(color)
+    return "#111111" if (0.299 * r + 0.587 * g + 0.114 * b) > 150 else "#F6F2E8"
+
+
+def stroke_for(ink: str) -> dict:
+    return {"stroke_width": 2, "stroke_fill": "#111111"} if ink != "#111111" else {}
+
+
+def badge_fill(kind: str, frame: str) -> str:
+    return {"Sigillo": "#8C8574", "Fenditura": "#2A2C31", "Collasso": "#000000", "Territorio": "#5E4C33"}.get(kind, mix(frame, "#000000", 0.35))
+
+
+def paint_frame(img: Image.Image, kind: str, attr: str, frame: str) -> None:
+    draw = ImageDraw.Draw(img)
+    outer = (8, 8, W - 8, H - 8)
+    if kind in MONSTER_KINDS and attr == "Tutti":
+        # Entità di tutti gli elementi: cornice sfumata con i 6 colori
+        colors = list(ELEMENT_FRAMES.values())
+        if kind == "Token":
+            colors = [mix(c, "#B8B8B8", 0.55) for c in colors]
+        grad = Image.new("RGB", (W, H))
+        gd = ImageDraw.Draw(grad)
+        seg = (H - 1) / (len(colors) - 1)
+        for y in range(H):
+            i = min(int(y / seg), len(colors) - 2)
+            gd.line((0, y, W, y), fill=mix(colors[i], colors[i + 1], (y - i * seg) / seg))
+        mask = Image.new("L", (W, H), 0)
+        ImageDraw.Draw(mask).rounded_rectangle(outer, radius=26, fill=255)
+        img.paste(grad, (0, 0), mask)
+    else:
+        draw.rounded_rectangle(outer, radius=26, fill=frame)
+    if kind == "Territorio":
+        # Pietra antica / mappa: un reticolo leggero e un doppio filo chiaro
+        line = mix(frame, "#000000", 0.18)
+        for x in range(8, W - 8, 46):
+            draw.line((x, 14, x, H - 14), fill=line, width=1)
+        for y in range(8, H - 8, 46):
+            draw.line((14, y, W - 14, y), fill=line, width=1)
+        draw.rounded_rectangle((14, 14, W - 14, H - 14), radius=22, outline="#E6D8B8", width=3)
+        draw.rounded_rectangle((20, 20, W - 20, H - 20), radius=18, outline="#E6D8B8", width=1)
+    elif kind == "Collasso":
+        draw.rounded_rectangle((14, 14, W - 14, H - 14), radius=22, outline=SILVER, width=4)
+        draw.rounded_rectangle((21, 21, W - 21, H - 21), radius=18, outline="#6E737C", width=1)
+    elif kind == "Suprema":
+        draw.rounded_rectangle((14, 14, W - 14, H - 14), radius=22, outline=GOLD, width=6)
+        draw.rounded_rectangle((22, 22, W - 22, H - 22), radius=18, outline=GOLD_LIGHT, width=2)
+    elif kind == "Token":
+        for x in range(30, W - 30, 28):                 # bordo tratteggiato
+            draw.line((x, 15, x + 14, 15), fill="#EEEEEE", width=3)
+            draw.line((x, H - 15, x + 14, H - 15), fill="#EEEEEE", width=3)
+
+
+def draw_icon(draw: ImageDraw.ImageDraw, kind: str, cx: int, cy: int, size: int, color: str) -> None:
+    """Icona del tipo di carta, disegnata in un quadrato di lato size centrato in (cx, cy)."""
+    s = size / 2
+    w = max(2, round(size / 11))
+    if kind in ("Entità", "Token"):
+        pts = [(cx, cy - s), (cx + s * 0.75, cy), (cx, cy + s), (cx - s * 0.75, cy)]
+        draw.polygon(pts, outline=color, width=w)
+        if kind == "Entità":
+            r = s * 0.22
+            draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=color)
+    elif kind == "Suprema":
+        pts = [(cx - s, cy + s * 0.6), (cx - s, cy - s * 0.4), (cx - s * 0.5, cy + s * 0.05), (cx, cy - s * 0.75),
+               (cx + s * 0.5, cy + s * 0.05), (cx + s, cy - s * 0.4), (cx + s, cy + s * 0.6)]
+        draw.polygon(pts, fill=color)
+    elif kind == "Sigillo":
+        draw.ellipse((cx - s, cy - s, cx + s, cy + s), outline=color, width=w)
+        r = s * 0.45
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), outline=color, width=w)
+        for dx, dy in ((0, -1), (0.87, 0.5), (-0.87, 0.5)):
+            draw.line((cx + dx * r, cy + dy * r, cx + dx * s, cy + dy * s), fill=color, width=w)
+    elif kind == "Fenditura":
+        pts = [(cx - s * 0.2, cy - s), (cx + s * 0.25, cy - s * 0.35), (cx - s * 0.25, cy + s * 0.05),
+               (cx + s * 0.3, cy + s * 0.55), (cx - s * 0.05, cy + s)]
+        draw.line(pts, fill=color, width=w + 1, joint="curve")
+    elif kind == "Collasso":
+        draw.ellipse((cx - s, cy - s, cx + s, cy + s), outline=color, width=w)
+        for dx, dy in ((1, 1), (1, -1), (-1, 1), (-1, -1)):
+            draw.line((cx + dx * s * 0.62, cy + dy * s * 0.62, cx + dx * s * 0.15, cy + dy * s * 0.15), fill=color, width=w)
+        r = s * 0.12
+        draw.ellipse((cx - r, cy - r, cx + r, cy + r), fill=color)
+    elif kind == "Territorio":
+        draw.polygon([(cx - s, cy + s * 0.7), (cx - s * 0.25, cy - s * 0.6), (cx + s * 0.25, cy + s * 0.7)], outline=color, width=w)
+        draw.polygon([(cx - s * 0.1, cy + s * 0.7), (cx + s * 0.5, cy - s * 0.2), (cx + s, cy + s * 0.7)], outline=color, width=w)
+
+
 def render(card: dict, art: Image.Image | None = None, saved_art: bool = True) -> Image.Image:
     """Disegna la carta.
 
     art: illustrazione da usare; se manca e saved_art è vero, si cerca in cards/art/.
     """
-    kind = card["tipo_carta"]
-    is_monster = kind in ("Mostro", "Suprema", "Token")
-    frame = FRAME_COLORS.get(kind, "#777777")
+    kind = kind_of(card)
+    is_monster = kind in MONSTER_KINDS
+    attr = card.get("attributo", "").strip()
+    frame = frame_color(kind, attr)
+    ink = ink_for(frame)
 
     img = Image.new("RGB", (W, H), "#111111")
+    paint_frame(img, kind, attr, frame)
     draw = ImageDraw.Draw(img)
-    draw.rounded_rectangle((8, 8, W - 8, H - 8), radius=26, fill=frame)
-    if kind == "Suprema":
-        draw.rounded_rectangle((16, 16, W - 16, H - 16), radius=22, outline="#FFF3B0", width=4)
 
-    # Barra del nome + attributo
+    # Barra del nome: a destra l'elemento (Entità) o l'icona del tipo (le altre carte)
     name_box = (MARGIN, 30, W - MARGIN, 100)
     draw.rounded_rectangle(name_box, radius=10, fill="#F4EEDC", outline="#222222", width=2)
-    attr = card.get("attributo", "").strip()
     badge_r = 26
-    name_right = name_box[2] - 14
-    if attr:
-        cx, cy = name_box[2] - 14 - badge_r, (name_box[1] + name_box[3]) // 2
-        draw.ellipse((cx - badge_r, cy - badge_r, cx + badge_r, cy + badge_r),
-                     fill=ATTRIBUTE_COLORS.get(attr, "#999999"), outline="#222222", width=2)
+    cx, cy = name_box[2] - 14 - badge_r, (name_box[1] + name_box[3]) // 2
+    if is_monster and attr:
+        if attr == "Tutti":
+            for i, color in enumerate(ELEMENT_FRAMES.values()):
+                draw.pieslice((cx - badge_r, cy - badge_r, cx + badge_r, cy + badge_r), i * 60 - 90, i * 60 - 30, fill=color)
+            draw.ellipse((cx - badge_r, cy - badge_r, cx + badge_r, cy + badge_r), outline="#222222", width=2)
+        else:
+            draw.ellipse((cx - badge_r, cy - badge_r, cx + badge_r, cy + badge_r),
+                         fill=ATTRIBUTE_COLORS.get(attr, "#999999"), outline="#222222", width=2)
         initial = ATTRIBUTE_ABBR.get(attr, attr[:2])
-        f = font("bold", 22)
-        draw.text((cx, cy), initial, font=f, fill="#111111" if attr == "Luce" else "#FFFFFF", anchor="mm")
-        name_right = cx - badge_r - 10
+        draw.text((cx, cy), initial, font=font("bold", 22), fill="#111111" if attr == "Luce" else "#FFFFFF",
+                  anchor="mm", stroke_width=2 if attr == "Tutti" else 0, stroke_fill="#111111")
+    else:
+        draw.ellipse((cx - badge_r, cy - badge_r, cx + badge_r, cy + badge_r), fill=badge_fill(kind, frame),
+                     outline="#222222", width=2)
+        draw_icon(draw, kind, cx, cy, 30, "#FFFFFF")
+    name_right = cx - badge_r - 10
     name_font = fit_font(draw, card["nome"], "bold", 38, 18, name_right - name_box[0] - 18)
     draw.text((name_box[0] + 16, (name_box[1] + name_box[3]) // 2), card["nome"],
               font=name_font, fill="#111111", anchor="lm")
@@ -205,10 +341,11 @@ def render(card: dict, art: Image.Image | None = None, saved_art: bool = True) -
     # Riga livello / etichetta
     y = 108
     if kind == "Suprema":
-        draw.text((MARGIN + 4, y + 18), "CREATURA SUPREMA", font=font("bold", 24), fill="#FFF3B0", anchor="lm")
+        draw.text((MARGIN + 4, y + 18), "ENTITÀ SUPREMA", font=font("bold", 24), fill=GOLD_LIGHT, anchor="lm",
+                  stroke_width=2, stroke_fill="#3A2C05")
     if is_monster and card.get("livello"):
         draw.text((W - MARGIN - 4, y + 18), f"Livello {card['livello']}", font=font("bold", 26),
-                  fill="#111111", anchor="rm")
+                  fill=ink, anchor="rm", **stroke_for(ink))
 
     # Riquadro illustrazione (immagine caricata o segnaposto)
     box = (MARGIN + 12, 150, W - MARGIN - 12, 560)
@@ -226,7 +363,7 @@ def render(card: dict, art: Image.Image | None = None, saved_art: bool = True) -
         draw.text((cx, cy - 22), card.get("archetipo") or "Generica", font=font("bold", 40), fill="#DDDDDD", anchor="mm")
         draw.text((cx, cy + 26), "[ illustrazione ]", font=font("italic", 26), fill="#999999", anchor="mm")
 
-    # Riga del tipo
+    # Riga del tipo, con l'icona del tipo davanti
     parts = []
     if is_monster:
         parts.append(card.get("tipo_mostro") or "")
@@ -234,13 +371,14 @@ def render(card: dict, art: Image.Image | None = None, saved_art: bool = True) -
             parts.append("Servitore")
         parts.append(TYPE_LABEL.get(kind, kind))
     else:
-        subtype = (card.get("sottotipo") or "").strip()
+        subtype = SUBTYPE_LABEL.get((card.get("sottotipo") or "").strip(), (card.get("sottotipo") or "").strip())
         parts.append(f"{TYPE_LABEL.get(kind, kind)} {subtype}".strip())
     if card.get("archetipo"):
         parts.append(card["archetipo"])
     type_line = "[" + " / ".join(p for p in parts if p) + "]"
-    draw.text((MARGIN + 14, 590), type_line, font=fit_font(draw, type_line, "bold", 26, 16, W - 2 * MARGIN - 28),
-              fill="#111111", anchor="lm")
+    draw_icon(draw, kind, MARGIN + 26, 590, 26, ink)
+    draw.text((MARGIN + 48, 590), type_line, font=fit_font(draw, type_line, "bold", 26, 16, W - 2 * MARGIN - 62),
+              fill=ink, anchor="lm", **stroke_for(ink))
 
     # Riquadro del testo
     text_box = (MARGIN + 6, 615, W - MARGIN - 6, 955 if is_monster else 1000)
@@ -251,13 +389,13 @@ def render(card: dict, art: Image.Image | None = None, saved_art: bool = True) -
     # Statistiche
     if is_monster:
         stats = f"ATK {card.get('atk') or '?'} / DEF {card.get('def') or '?'}"
-        draw.text((W - MARGIN - 10, 985), stats, font=font("bold", 30), fill="#111111", anchor="rm")
+        draw.text((W - MARGIN - 10, 985), stats, font=font("bold", 30), fill=ink, anchor="rm", **stroke_for(ink))
 
-    # Piè di pagina: id e rarità
+    # Piè di pagina: id, rarità ed espansione
     footer = f"{card['id']} · {card.get('rarita', '')}".strip(" ·")
-    draw.text((MARGIN + 10, H - 30), footer, font=font("regular", 18), fill="#111111", anchor="lm")
+    draw.text((MARGIN + 10, H - 30), footer, font=font("regular", 18), fill=ink, anchor="lm")
     if card.get("espansione"):
-        draw.text((W - MARGIN - 10, H - 30), card["espansione"], font=font("bold", 18), fill="#111111", anchor="rm")
+        draw.text((W - MARGIN - 10, H - 30), card["espansione"], font=font("bold", 18), fill=ink, anchor="rm")
     return img
 
 

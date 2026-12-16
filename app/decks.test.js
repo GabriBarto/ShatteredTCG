@@ -41,9 +41,9 @@ test('errori di costruzione', () => {
   const errs = (patch) => D.validate({ ...base, ...patch }, cards).errors.join(' | ');
   assert.match(errs({ main: base.main.slice(0, 40) }), /almeno 45/);
   assert.match(errs({ main: [...base.main, 'EROE-002'] }), /Scudiero dell'Alba: 4 copie/);
-  assert.match(errs({ main: [...base.main, 'CATT-001'] }), /una sola Creatura Suprema/);
+  assert.match(errs({ main: [...base.main, 'CATT-001'] }), /una sola Entità Suprema/);
   assert.match(errs({ main: [...base.main, 'EROE-001'] }), /3 copie \(massimo 2 per la Suprema\)/);
-  assert.match(errs({ main: [...base.main, 'CATT-022', 'ELEM-022'] }), /3 carte Contro diverse/);
+  assert.match(errs({ main: [...base.main, 'CATT-022', 'ELEM-022'] }), /3 Collassi diversi/);
   assert.match(errs({ territories: base.territories.slice(0, 2) }), /3 Territori/);
   assert.match(errs({ territories: [base.territories[0], base.territories[0], base.territories[1]] }), /diversi/);
   assert.match(errs({ main: [...base.main, 'EROE-T01'] }), /non va nel mazzo principale/);

@@ -310,8 +310,8 @@
 
   function halfHtml(player, bottom) {
     const p = state.players[player];
-    const mons = p.monsters.map((u, i) => slotHtml('monster', u, `Mostro ${i + 1}`)).join('');
-    const sts = p.st.map((u, i) => slotHtml('st', u, `Magia / Trappola ${i + 1}`)).join('');
+    const mons = p.monsters.map((u, i) => slotHtml('monster', u, `Entità ${i + 1}`)).join('');
+    const sts = p.st.map((u, i) => slotHtml('st', u, `Sigillo / Fenditura ${i + 1}`)).join('');
     const rows = bottom
       ? `<div class="row-zones">${mons}</div><div class="row-zones">${sts}</div>`
       : `<div class="row-zones">${sts}</div><div class="row-zones">${mons}</div>`;
@@ -330,7 +330,7 @@
         </span>
         <span class="meta hand-limit">Mano ${p.hand.length} · max ${E.handLimitOf(p)}
           <button class="small" data-hl="-1" data-player="${player}" title="Abbassa il limite di mano (si controlla a fine turno)">−</button><button class="small" data-hl="1" data-player="${player}" title="Alza il limite di mano">+</button></span>
-        <span class="meta">Suprema ${p.supremaEntries}/${E.RULES.maxSupremaEntries} · Ev. Normale ${p.normalSummonUsed ? 'usata' : 'disponibile'}</span>
+        <span class="meta">Suprema ${p.supremaEntries}/${E.RULES.maxSupremaEntries} · Schieramento ${p.normalSummonUsed ? 'usato' : 'disponibile'}</span>
         <span class="meta">${tokens}</span>
         <button class="small" data-act="draw" data-player="${player}">Pesca</button>
         <button class="small" data-act="shuffle" data-player="${player}">Mescola mazzo</button>
@@ -339,7 +339,7 @@
       <div class="field">
         <div class="side">${slotHtml('suprema', p.suprema, 'Zona Suprema')}</div>
         <div class="rows">${rows}</div>
-        <div class="side">${pileHtml(player, 'deck', 'Mazzo')}${pileHtml(player, 'gy', 'Cimitero')}${pileHtml(player, 'exile', 'Esilio')}</div>
+        <div class="side">${pileHtml(player, 'deck', 'Mazzo')}${pileHtml(player, 'gy', 'Rovine')}${pileHtml(player, 'exile', 'Vuoto')}</div>
       </div>`;
     const hand = handHtml(player, bottom);
     const active = state.active === player ? ' active' : '';
@@ -451,14 +451,14 @@
     } else if (c) {
       prev.innerHTML = '<div class="hint">Carta coperta.</div>';
     } else {
-      prev.innerHTML = `<div class="hint">Clicca una carta per vederla e scegliere cosa farne.<br>Clicca Mazzo, Cimitero o Esilio per aprirli.</div>`;
+      prev.innerHTML = `<div class="hint">Clicca una carta per vederla e scegliere cosa farne.<br>Clicca Mazzo, Rovine o Vuoto per aprirli.</div>`;
     }
 
     // Modalità speciali
     if (state.battle) return renderBlockPanel(acts);
     if (ui.mode && ui.mode.kind === 'tributes') return renderTributePanel(acts);
     if (ui.mode && ui.mode.kind === 'attackTarget') {
-      acts.innerHTML = `<div class="note">La Suprema sceglie il bersaglio: clicca un mostro avversario evidenziato.</div>
+      acts.innerHTML = `<div class="note">La Suprema sceglie il bersaglio: clicca un'Entità avversaria evidenziata.</div>
         <div class="row">${btn('Annulla', null, { run: () => { ui.mode = null; render(); } })}</div>`;
       return;
     }
@@ -470,8 +470,8 @@
     const tips = {
       draw: 'Fase di Pescata: la pescata è automatica. Passa alla fase successiva.',
       prep: 'Fase di Preparazione: risolvi gli effetti "all\'inizio del turno" e i Token del Territorio (pulsanti "+ Token").',
-      main1: 'Fase Principale: Evoca, copri e attiva carte. Clicca una carta della mano.',
-      battle: 'Battaglia: clicca un tuo mostro in Attacco e scegli "Attacca".',
+      main1: 'Fase Principale: Schiera, copri e attiva carte. Clicca una carta della mano.',
+      battle: 'Battaglia: clicca una tua Entità in Attacco e scegli "Attacca".',
       main2: 'Seconda Fase Principale.',
       end: `Fase Finale: se hai più di ${E.handLimitOf(state.players[state.active])} carte, scartane fino a ${E.handLimitOf(state.players[state.active])} (clicca una carta della mano → Scarta).`,
       over: 'La partita è finita. Puoi iniziarne una nuova dalla barra in alto.',
@@ -486,10 +486,10 @@
     const action = { type: 'normalSummon', player: ui.viewer, uid: m.uid, set: m.set, tributes: m.chosen };
     const why = can(action);
     acts.innerHTML = `
-      <div class="note">Evocazione di <b>${esc(d.name)}</b> (Livello ${d.level}): clicca i mostri da tributare.<br>
-      ${d.level <= 6 ? 'Serve 1 tributo.' : `Servono almeno 2 tributi con somma dei livelli ≥ ${d.level}.`}<br>
+      <div class="note">Schieramento di <b>${esc(d.name)}</b> (Livello ${d.level}): clicca le Entità da offrire.<br>
+      ${d.level <= 6 ? 'Serve 1 Offerta.' : `Servono almeno 2 Offerte con somma dei livelli ≥ ${d.level}.`}<br>
       Scelti: ${m.chosen.length} · somma livelli: ${sum}</div>
-      <div class="row">${btn(m.set ? 'Conferma (coperto)' : 'Conferma Evocazione', action, { cls: 'primary' })}
+      <div class="row">${btn(m.set ? 'Conferma (coperta)' : 'Conferma Schieramento', action, { cls: 'primary' })}
       ${btn('Annulla', null, { run: () => { ui.mode = null; render(); } })}</div>
       ${why ? `<div class="why">⚠ ${esc(why)}</div>` : ''}`;
   }
@@ -505,8 +505,8 @@
     acts.innerHTML = `
       <h4>Blocco</h4>
       <div class="note"><b>${esc(def(atk).name)}</b> (ATK ${E.atkOf(atk)}) ti attacca.<br>
-      ${opts.mandatory.length ? 'Hai mostri in <b>Difesa</b>: devi bloccare con uno di loro (evidenziati).' : 'Puoi bloccare con un mostro evidenziato oppure subire il danno.'}<br>
-      Prima di decidere puoi attivare Trappole o Contro (clicca la carta).</div>
+      ${opts.mandatory.length ? 'Hai Entità in <b>Difesa</b>: devi bloccare con una di loro (evidenziate).' : 'Puoi bloccare con un\'Entità evidenziata oppure subire il danno.'}<br>
+      Prima di decidere puoi attivare Fenditure o Collassi (clicca la carta).</div>
       <div class="row">
         ${ui.selected && blockChoices().includes(ui.selected)
           ? btn(`Blocca con ${esc(def(state.cards[ui.selected]).name)}`, { type: 'block', player: defender, blocker: ui.selected }, { cls: 'primary' })
@@ -530,29 +530,29 @@
 
     if (c.zone === 'hand' && mine) {
       const main = [];
-      if (d.kind === 'Mostro') {
+      if (d.kind === 'Entità') {
         const needs = (d.level || 0) >= 5;
-        // Motivo per cui l'Evocazione Normale non è possibile, a prescindere dai tributi.
+        // Motivo per cui lo Schieramento non è possibile, a prescindere dalle Offerte.
         const blocked = normalSummonBlocker(c);
         const opt = (extra) => Object.assign(blocked ? { disabledWhy: blocked } : {}, extra);
         main.push(needs
-          ? btn('Evoca (tributi…)', null, opt({ run: () => startTributes(c, false), cls: 'primary' }))
-          : btn('Evoca in Attacco', { type: 'normalSummon', player: me, uid: c.uid }, { cls: 'primary' }));
+          ? btn('Schiera (Offerte…)', null, opt({ run: () => startTributes(c, false), cls: 'primary' }))
+          : btn('Schiera in Attacco', { type: 'normalSummon', player: me, uid: c.uid }, { cls: 'primary' }));
         main.push(needs
-          ? btn('Posiziona coperto (tributi…)', null, opt({ run: () => startTributes(c, true) }))
-          : btn('Posiziona coperto', { type: 'normalSummon', player: me, uid: c.uid, set: true }));
+          ? btn('Schiera coperta (Offerte…)', null, opt({ run: () => startTributes(c, true) }))
+          : btn('Schiera coperta', { type: 'normalSummon', player: me, uid: c.uid, set: true }));
         if (blocked) main.push(`<div class="why">⚠ ${esc(blocked)}</div>`);
       }
-      if (d.kind === 'Suprema') main.push(btn('Evoca nella Zona Suprema', { type: 'specialSummon', player: me, uid: c.uid }, { cls: 'primary' }));
-      if (d.kind === 'Magia') main.push(btn('Attiva', { type: 'activate', player: me, uid: c.uid }, { cls: 'primary' }));
-      if (d.kind === 'Contro') main.push(btn('Attiva dalla mano (costo extra)', { type: 'activate', player: me, uid: c.uid }));
-      if (['Magia', 'Trappola', 'Contro'].includes(d.kind)) main.push(btn('Copri', { type: 'setST', player: me, uid: c.uid }));
+      if (d.kind === 'Suprema') main.push(btn('Richiama nella Zona Suprema', { type: 'specialSummon', player: me, uid: c.uid }, { cls: 'primary' }));
+      if (d.kind === 'Sigillo') main.push(btn('Attiva', { type: 'activate', player: me, uid: c.uid }, { cls: 'primary' }));
+      if (d.kind === 'Collasso') main.push(btn('Attiva dalla mano (costo extra)', { type: 'activate', player: me, uid: c.uid }));
+      if (['Sigillo', 'Fenditura', 'Collasso'].includes(d.kind)) main.push(btn('Copri', { type: 'setST', player: me, uid: c.uid }));
       group('Gioca', main);
-      if (d.kind === 'Mostro') {
-        group('Evocazione Speciale (per effetto)', [
+      if (d.kind === 'Entità') {
+        group('Richiamo (per effetto)', [
           btn('In Attacco', { type: 'specialSummon', player: me, uid: c.uid, pos: 'atk' }),
           btn('In Difesa', { type: 'specialSummon', player: me, uid: c.uid, pos: 'def' }),
-          btn('Coperto in Difesa', { type: 'specialSummon', player: me, uid: c.uid, pos: 'def', faceDown: true }),
+          btn('Coperta in Difesa', { type: 'specialSummon', player: me, uid: c.uid, pos: 'def', faceDown: true }),
         ]);
       }
     }
@@ -575,8 +575,8 @@
     if (c.zone === 'st' && c.ctrl === me) {
       const st = [];
       if (!c.faceUp) st.push(btn('Attiva', { type: 'activate', player: me, uid: c.uid }, { cls: 'primary' }));
-      st.push(btn('Risolta → Cimitero', { type: 'move', player: me, uid: c.uid, to: 'gy' }));
-      group('Magia / Trappola', st);
+      st.push(btn('Risolta → Rovine', { type: 'move', player: me, uid: c.uid, to: 'gy' }));
+      group('Sigillo / Fenditura', st);
     }
     if (c.zone === 'territory') {
       group('Territorio', [btn('Annuncia effetto', { type: 'announce', player: me, uid: c.uid })]);
@@ -591,8 +591,8 @@
       group('Segnalini', [btn('+1', { type: 'counter', player: me, uid: c.uid, delta: 1 }, { cls: 'small' }), btn('−1', { type: 'counter', player: me, uid: c.uid, delta: -1 }, { cls: 'small' })]);
     }
 
-    if (['gy', 'exile', 'deck'].includes(c.zone) && d.kind !== 'Token' && ['Mostro', 'Suprema'].includes(d.kind)) {
-      group('Evocazione Speciale (per effetto)', d.kind === 'Suprema'
+    if (['gy', 'exile', 'deck'].includes(c.zone) && d.kind !== 'Token' && ['Entità', 'Suprema'].includes(d.kind)) {
+      group('Richiamo (per effetto)', d.kind === 'Suprema'
         ? [btn('Nella Zona Suprema', { type: 'specialSummon', player: c.owner, uid: c.uid })]
         : [btn('In Attacco', { type: 'specialSummon', player: c.owner, uid: c.uid, pos: 'atk' }), btn('In Difesa', { type: 'specialSummon', player: c.owner, uid: c.uid, pos: 'def' })]);
     }
@@ -602,15 +602,15 @@
 
   function moveButtons(c) {
     const me = ui.viewer;
-    const opts = [['hand', 'In mano'], ['gy', c.zone === 'hand' ? 'Scarta' : (['monster', 'suprema'].includes(c.zone) ? 'Distruggi → Cimitero' : 'Cimitero')], ['exile', 'Esilia'], ['deckTop', 'In cima al mazzo'], ['deckBottom', 'In fondo al mazzo']];
+    const opts = [['hand', 'In mano'], ['gy', c.zone === 'hand' ? 'Scarta' : (['monster', 'suprema'].includes(c.zone) ? 'Distruggi → Rovine' : 'Rovine')], ['exile', 'Manda nel Vuoto'], ['deckTop', 'In cima al mazzo'], ['deckBottom', 'In fondo al mazzo']];
     return opts.filter(([to]) => !(to === c.zone || (to.startsWith('deck') && c.zone === 'deck')))
       .map(([to, label]) => btn(label, { type: 'move', player: me, uid: c.uid, to }, { cls: 'small' }));
   }
 
-  // Errore dell'Evocazione Normale che NON dipende dai tributi scelti (fase, turno, già usata...).
+  // Errore dello Schieramento che NON dipende dalle Offerte scelte (fase, turno, già usata...).
   function normalSummonBlocker(c) {
     const err = can({ type: 'normalSummon', player: ui.viewer, uid: c.uid, tributes: [] });
-    if (!err || /tribut/i.test(err)) return null;
+    if (!err || /offert/i.test(err)) return null;
     return err;
   }
 
@@ -618,7 +618,7 @@
     const blocked = normalSummonBlocker(c);
     if (blocked) { toast(blocked); return; }
     const options = state.players[ui.viewer].monsters.filter(Boolean);
-    if (!options.length) { toast('Non hai mostri da tributare nelle zone Mostro.'); return; }
+    if (!options.length) { toast('Non hai Entità da offrire nelle zone Entità.'); return; }
     ui.mode = { kind: 'tributes', uid: c.uid, set, chosen: [], options };
     render();
   }
@@ -628,7 +628,7 @@
     const p = state.players[foe];
     const options = p.monsters.filter(Boolean).concat(p.suprema ? [p.suprema] : []);
     const err = can({ type: 'attack', player: ui.viewer, attacker: c.uid, target: options[0] });
-    if (!options.length) { toast('La Suprema non può attaccare direttamente e l\'avversario non ha mostri.'); return; }
+    if (!options.length) { toast('La Suprema non può attaccare direttamente e l\'avversario non ha Entità.'); return; }
     if (err) { toast(err); return; }
     ui.mode = { kind: 'attackTarget', attacker: c.uid, options };
     render();
@@ -763,18 +763,18 @@
     actionRegistry = actionRegistry || [];
     const { player, zone } = ui.modal;
     const p = state.players[player];
-    const names = { deck: 'Mazzo', gy: 'Cimitero', exile: 'Esilio' };
+    const names = { deck: 'Mazzo', gy: 'Rovine', exile: 'Vuoto' };
     let uids = p[zone].slice().reverse();
     if (zone === 'deck') uids.sort((a, b) => def(state.cards[a]).name.localeCompare(def(state.cards[b]).name));
     const items = uids.map((u) => {
       const c = state.cards[u];
       const d = def(c);
       const btns = [];
-      if (['Mostro', 'Suprema'].includes(d.kind)) {
-        btns.push(btn(d.kind === 'Suprema' ? 'Evoca (Suprema)' : 'Evoca Att.', { type: 'specialSummon', player: c.owner, uid: u, pos: 'atk' }, { cls: 'small', run: () => { if (dispatch({ type: 'specialSummon', player: c.owner, uid: u, pos: 'atk' })) closeModalIfEmpty(); } }));
-        if (d.kind === 'Mostro') btns.push(btn('Evoca Dif.', { type: 'specialSummon', player: c.owner, uid: u, pos: 'def' }, { cls: 'small', run: () => { dispatch({ type: 'specialSummon', player: c.owner, uid: u, pos: 'def' }); } }));
+      if (['Entità', 'Suprema'].includes(d.kind)) {
+        btns.push(btn(d.kind === 'Suprema' ? 'Richiama (Suprema)' : 'Richiama Att.', { type: 'specialSummon', player: c.owner, uid: u, pos: 'atk' }, { cls: 'small', run: () => { if (dispatch({ type: 'specialSummon', player: c.owner, uid: u, pos: 'atk' })) closeModalIfEmpty(); } }));
+        if (d.kind === 'Entità') btns.push(btn('Richiama Dif.', { type: 'specialSummon', player: c.owner, uid: u, pos: 'def' }, { cls: 'small', run: () => { dispatch({ type: 'specialSummon', player: c.owner, uid: u, pos: 'def' }); } }));
       }
-      for (const [to, label] of [['hand', 'In mano'], ['gy', 'Cimitero'], ['exile', 'Esilio'], ['deckTop', 'Cima mazzo'], ['deckBottom', 'Fondo mazzo']]) {
+      for (const [to, label] of [['hand', 'In mano'], ['gy', 'Rovine'], ['exile', 'Vuoto'], ['deckTop', 'Cima mazzo'], ['deckBottom', 'Fondo mazzo']]) {
         if (to === zone || (to.startsWith('deck') && zone === 'deck')) continue;
         btns.push(btn(label, { type: 'move', player: ui.viewer, uid: u, to }, { cls: 'small' }));
       }
@@ -811,7 +811,7 @@
         <label>Seme (facoltativo)</label><span><input id="seed" placeholder="casuale"> <span class="note">stesso seme = stesso mescolamento</span></span>
       </div>
       <p class="note">Vuoi un mazzo tuo? <a href="deckbuilder.html" style="color:var(--gold)">Apri il costruttore di mazzi</a>: i mazzi validi compaiono qui sotto "I miei mazzi".</p>
-      <p class="note">Automatico: preparazione, fasi, pescata, Evocazione Normale e tributi, Suprema, coperture, attacchi, blocchi, danni, vittoria.
+      <p class="note">Automatico: preparazione, fasi, pescata, Schieramento e Offerte, Suprema, coperture, attacchi, blocchi, danni, vittoria.
       Manuale: gli effetti delle carte (usa i pulsanti Sposta, Modifica ATK/DEF, Segnalini, Token, LP).</p>
       <div class="footer">${hasSave ? '<button data-act="closeModal">Torna alla partita</button>' : ''}
         <button data-act="online">🌐 Gioca online…</button>
@@ -822,10 +822,10 @@
     return `<div class="modal rules"><h2>Regole rapide</h2>
       <h3>Territorio</h3>Ognuno porta 3 Territori: si mescolano tutti e 6 e se ne estrae 1, che vale per entrambi. Chi non l'ha portato sceglie chi inizia. Gli altri 5 restano a lato del campo, per le carte che cambiano Territorio.
       <h3>Turno</h3>Pescata → Preparazione → Principale 1 → Battaglia → Principale 2 → Fine. Chi inizia non pesca e non attacca al primo turno. Mano massima 7, controllata a fine turno (modificabile con − / + accanto a "Mano", es. Biblioteca Infinita: 5).
-      <h3>Evocazione</h3>1 Evocazione Normale per turno: l'Evocazione con tributo conta come quella del turno, quindi i tributi devono essere già in campo. Lv 1–4: nessun tributo · Lv 5–6: 1 tributo · Lv 7+: almeno 2 tributi con somma dei livelli ≥ al livello. Le Evocazioni Speciali avvengono solo per effetto.
-      <h3>Battaglia</h3>Attacchi il giocatore: chi difende sceglie se bloccare. I mostri in Difesa devono bloccare per primi. Ogni mostro attacca e blocca 1 volta per turno. Danni come in Yu-Gi-Oh.
+      <h3>Schierare e Richiamare</h3>1 Schieramento per turno: lo Schieramento con Offerta conta come quello del turno, quindi le Entità da offrire devono essere già in campo. Lv 1–4: nessuna Offerta · Lv 5–6: 1 Offerta · Lv 7+: almeno 2 Offerte con somma dei livelli ≥ al livello. Si Richiama solo per effetto.
+      <h3>Battaglia</h3>Attacchi il giocatore: chi difende sceglie se bloccare. Le Entità in Difesa devono bloccare per prime. Ogni Entità attacca e blocca 1 volta per turno. Danni: ATK contro ATK, il più debole è distrutto e il suo controllore subisce la differenza; ATK contro DEF, nessun danno a chi difende.
       <h3>Suprema</h3>Zona dedicata, massimo 3 ingressi per partita. Sceglie il bersaglio, non può essere bloccata, non attacca direttamente. In battaglia la distrugge solo un'altra Suprema (il danno al giocatore resta).
-      <h3>Catena</h3>Normale (solo nel tuo turno) · Rapida (Trappole, Magie Rapide) · Contro (risponde solo un'altra Contro). Le carte coperte si attivano dal turno dopo.
+      <h3>Catena</h3>Normale (solo nel tuo turno) · Rapida (Fenditure, Sigilli Rapidi) · Collasso (a un Collasso risponde solo un altro Collasso). Le carte coperte si attivano dal turno dopo.
       <h3>Nell'app</h3>Gli effetti delle carte li applicate voi con i pulsanti. "Annulla" torna indietro di un'azione. La partita si salva da sola nel browser.
       <div class="footer"><button class="primary" data-act="closeModal">Chiudi</button></div></div>`;
   }

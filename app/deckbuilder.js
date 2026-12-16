@@ -11,7 +11,7 @@
   let decks = DK.loadCustom(localStorage);   // { id: deck }
   let currentId = null;
 
-  const KIND_ORDER = ['Suprema', 'Mostro', 'Magia', 'Trappola', 'Contro', 'Territorio', 'Token'];
+  const KIND_ORDER = ['Suprema', 'Entità', 'Sigillo', 'Fenditura', 'Collasso', 'Territorio', 'Token'];
   const ATTRS = ['Fuoco', 'Acqua', 'Terra', 'Aria', 'Luce', 'Oscurità'];
   const allCards = Object.values(CARDS).sort((a, b) =>
     (a.archetype || 'zz').localeCompare(b.archetype || 'zz') ||
@@ -119,14 +119,14 @@
       return;
     }
     if (document.activeElement !== $('#deck-name')) $('#deck-name').value = d.name;
-    const monsters = d.main.filter((id) => ['Mostro', 'Suprema'].includes(CARDS[id].kind));
+    const monsters = d.main.filter((id) => ['Entità', 'Suprema'].includes(CARDS[id].kind));
     const lv = (lo, hi) => monsters.filter((id) => (CARDS[id].level || 0) >= lo && (CARDS[id].level || 0) <= hi).length;
     $('#deck-summary').innerHTML = `
       <div class="sum"><b>${d.main.length}</b> carte <span class="note">(${DK.RULES.deckMin}–${DK.RULES.deckMax})</span> ·
       <b>${d.territories.length}</b>/${DK.RULES.territoryPool} Territori · <b>${d.tokens.length}</b> Token</div>
-      <div class="note">Mostri ${monsters.length} (Lv 1–4: ${lv(1, 4)} · 5–6: ${lv(5, 6)} · 7+: ${lv(7, 15)}) ·
-      Servitori ${d.main.filter((id) => CARDS[id].servant).length} · Magie ${d.main.filter((id) => CARDS[id].kind === 'Magia').length} ·
-      Trappole ${d.main.filter((id) => CARDS[id].kind === 'Trappola').length} · Contro ${d.main.filter((id) => CARDS[id].kind === 'Contro').length}</div>`;
+      <div class="note">Entità ${monsters.length} (Lv 1–4: ${lv(1, 4)} · 5–6: ${lv(5, 6)} · 7+: ${lv(7, 15)}) ·
+      Servitori ${d.main.filter((id) => CARDS[id].servant).length} · Sigilli ${d.main.filter((id) => CARDS[id].kind === 'Sigillo').length} ·
+      Fenditure ${d.main.filter((id) => CARDS[id].kind === 'Fenditura').length} · Collassi ${d.main.filter((id) => CARDS[id].kind === 'Collasso').length}</div>`;
     const { errors, warnings } = DK.validate(d, CARDS);
     $('#deck-check').innerHTML = (errors.length
       ? errors.map((e) => `<div class="why">✖ ${esc(e)}</div>`).join('')
@@ -134,12 +134,12 @@
       + warnings.map((w) => `<div class="warn">⚠ ${esc(w)}</div>`).join('');
 
     const groups = [
-      ['Creatura Suprema', (c) => c.kind === 'Suprema', 'main'],
-      ['Servitori', (c) => c.kind === 'Mostro' && c.servant, 'main'],
-      ['Altri mostri', (c) => c.kind === 'Mostro' && !c.servant, 'main'],
-      ['Magie', (c) => c.kind === 'Magia', 'main'],
-      ['Trappole', (c) => c.kind === 'Trappola', 'main'],
-      ['Contro', (c) => c.kind === 'Contro', 'main'],
+      ['Entità Suprema', (c) => c.kind === 'Suprema', 'main'],
+      ['Servitori', (c) => c.kind === 'Entità' && c.servant, 'main'],
+      ['Altre Entità', (c) => c.kind === 'Entità' && !c.servant, 'main'],
+      ['Sigilli', (c) => c.kind === 'Sigillo', 'main'],
+      ['Fenditure', (c) => c.kind === 'Fenditura', 'main'],
+      ['Collassi', (c) => c.kind === 'Collasso', 'main'],
       ['Territori (pool)', () => true, 'territories'],
       ['Token', () => true, 'tokens'],
     ];
@@ -253,7 +253,7 @@
   function boot() {
     const archs = [...new Set(allCards.map((c) => c.archetype).filter(Boolean))];
     $('#f-arch').innerHTML = '<option value="">Tutti gli archetipi</option>' + archs.map((a) => `<option>${esc(a)}</option>`).join('') + '<option value="_none">Generiche</option>';
-    $('#f-kind').innerHTML = '<option value="">Tutti i tipi</option>' + ['Suprema', 'Servitore', 'Mostro', 'Magia', 'Trappola', 'Contro', 'Territorio', 'Token'].map((k) => `<option>${k}</option>`).join('');
+    $('#f-kind').innerHTML = '<option value="">Tutti i tipi</option>' + ['Suprema', 'Servitore', 'Entità', 'Sigillo', 'Fenditura', 'Collasso', 'Territorio', 'Token'].map((k) => `<option>${k}</option>`).join('');
     $('#f-attr').innerHTML = '<option value="">Tutti gli elementi</option>' + ATTRS.map((a) => `<option>${a}</option>`).join('');
     $('#template').innerHTML += Object.entries(DATA.decks).map(([k, d]) => `<option value="${k}">${esc(d.name)}</option>`).join('');
     currentId = Object.keys(decks)[0] || null;

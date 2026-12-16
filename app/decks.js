@@ -53,11 +53,11 @@
     for (const id of deck.main) {
       const c = cards[id];
       if (c.kind === 'Suprema') supreme.set(c.name, (supreme.get(c.name) || 0) + 1);
-      if (c.kind === 'Contro') contro.add(c.name);
+      if (c.kind === 'Collasso') contro.add(c.name);
     }
-    if (supreme.size > RULES.maxSupremaNames) errors.push(`Puoi avere una sola Creatura Suprema (ora: ${[...supreme.keys()].join(', ')}).`);
+    if (supreme.size > RULES.maxSupremaNames) errors.push(`Puoi avere una sola Entità Suprema (ora: ${[...supreme.keys()].join(', ')}).`);
     for (const [name, k] of supreme) if (k > RULES.maxSupremaCopies) errors.push(`${name}: ${k} copie (massimo ${RULES.maxSupremaCopies} per la Suprema).`);
-    if (contro.size > RULES.maxControNames) errors.push(`${contro.size} carte Contro diverse (massimo ${RULES.maxControNames}).`);
+    if (contro.size > RULES.maxControNames) errors.push(`${contro.size} Collassi diversi (massimo ${RULES.maxControNames}).`);
 
     const terr = deck.territories;
     if (terr.length !== RULES.territoryPool) errors.push(`Il pool deve avere ${RULES.territoryPool} Territori (ora ${terr.length}).`);
@@ -67,9 +67,9 @@
     for (const id of deck.tokens) if (cards[id].kind !== 'Token') errors.push(`${cards[id].name} non è un Token.`);
     if (deck.tokens.length > RULES.maxTokens) errors.push(`Troppi Token (massimo ${RULES.maxTokens}).`);
 
-    if (!supreme.size) warnings.push('Nessuna Creatura Suprema: giochi da "esploratore libero".');
+    if (!supreme.size) warnings.push('Nessuna Entità Suprema: giochi da "esploratore libero".');
     const servants = deck.main.filter((id) => cards[id].servant).length;
-    if (supreme.size && servants < 8) warnings.push(`Solo ${servants} Servitori: la Suprema potrebbe essere difficile da evocare.`);
+    if (supreme.size && servants < 8) warnings.push(`Solo ${servants} Servitori: la Suprema potrebbe essere difficile da Richiamare.`);
     const archetypes = new Set([...deck.main, ...terr].map((id) => cards[id].archetype).filter(Boolean));
     const tokenArch = new Set(deck.tokens.map((id) => cards[id].archetype));
     for (const id of terr) {
@@ -104,12 +104,12 @@
   function toTxt(deck, cards) {
     const lines = [`# ${deck.name || 'Mazzo personale'}`, '# Formato: <copie> <id>  (il resto della riga è solo un promemoria)', ''];
     const groups = [
-      ['Creature Supreme', (c) => c.kind === 'Suprema'],
-      ['Servitori', (c) => c.kind === 'Mostro' && c.servant],
-      ['Altri mostri', (c) => c.kind === 'Mostro' && !c.servant],
-      ['Magie', (c) => c.kind === 'Magia'],
-      ['Trappole', (c) => c.kind === 'Trappola'],
-      ['Contro', (c) => c.kind === 'Contro'],
+      ['Entità Supreme', (c) => c.kind === 'Suprema'],
+      ['Servitori', (c) => c.kind === 'Entità' && c.servant],
+      ['Altre Entità', (c) => c.kind === 'Entità' && !c.servant],
+      ['Sigilli', (c) => c.kind === 'Sigillo'],
+      ['Fenditure', (c) => c.kind === 'Fenditura'],
+      ['Collassi', (c) => c.kind === 'Collasso'],
     ];
     const line = ([id, k]) => `${k} ${id.padEnd(9)} ${cards[id] ? cards[id].name : ''}`;
     const sorted = (list) => [...count(list)].sort((a, b) => a[0].localeCompare(b[0]));

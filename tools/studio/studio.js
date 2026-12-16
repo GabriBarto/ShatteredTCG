@@ -5,7 +5,7 @@
 
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = (t) => String(t ?? '').replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
-  const MONSTER = ['Mostro', 'Suprema', 'Token'];
+  const MONSTER = ['Entità', 'Suprema', 'Token'];
   const SECTION_NAMES = { mazzo: 'Mazzo', territori: 'Territori', token: 'Token' };
 
   const S = {
@@ -102,7 +102,7 @@
   function blankCard() {
     const last = localStorage.getItem('studio-last-set');
     const set = S.data.sets.some((s) => s.sigla === last) ? last : (S.data.sets[0] || {}).sigla || '';
-    return { espansione: set, fase: '', nome: '', tipo_carta: 'Mostro', sottotipo: '', archetipo: '', servitore: false,
+    return { espansione: set, fase: '', nome: '', tipo_carta: 'Entità', sottotipo: '', archetipo: '', servitore: false,
       attributo: '', tipo_mostro: '', livello: '4', atk: '1000', def: '1000', testo: '', flavor: '', rarita: 'Comune' };
   }
 
@@ -185,7 +185,7 @@
           ${field('Nome', 'nome', `<input data-f="nome" value="${esc(F.nome)}" maxlength="60">`, 'wide')}
           ${field('Espansione', 'espansione', `<select data-f="espansione">${setOptions(F.espansione)}</select>`)}
           ${field('Tipo di carta', 'tipo_carta', `<select data-f="tipo_carta">${kindOptions(F.tipo_carta)}</select>`)}
-          ${field('Sottotipo (Magia)', 'sottotipo', `<select data-f="sottotipo">${(o.subtypes.Magia).map((s) => `<option ${s === F.sottotipo ? 'selected' : ''}>${s}</option>`).join('')}</select>`, 'only-magia')}
+          ${field('Sottotipo (Sigillo)', 'sottotipo', `<select data-f="sottotipo">${(o.subtypes.Sigillo).map((s) => `<option ${s === F.sottotipo ? 'selected' : ''}>${s}</option>`).join('')}</select>`, 'only-magia')}
           ${field('Archetipo', 'archetipo', `<input data-f="archetipo" list="dl-arch" value="${esc(F.archetipo)}" placeholder="vuoto = generica">`)}
           ${field('Rarità', 'rarita', `<select data-f="rarita">${o.rarities.map((r) => `<option ${r === F.rarita ? 'selected' : ''}>${r}</option>`).join('')}</select>`)}
           ${field('Fase (nota interna)', 'fase', `<input data-f="fase" value="${esc(F.fase)}" placeholder="es. 1" inputmode="numeric">`)}
@@ -193,10 +193,10 @@
       </div>
 
       <div class="section-box only-monster">
-        <h3 style="margin-top:0">Mostro</h3>
+        <h3 style="margin-top:0">Entità</h3>
         <div class="fields">
           ${field('Elemento', 'attributo', `<select data-f="attributo"><option value="">— nessuno —</option>${o.attributes.map((a) => `<option ${a === F.attributo ? 'selected' : ''}>${a}</option>`).join('')}</select>`)}
-          ${field('Tipo di mostro', 'tipo_mostro', `<input data-f="tipo_mostro" list="dl-mtype" value="${esc(F.tipo_mostro)}">`)}
+          ${field('Tipo di Entità', 'tipo_mostro', `<input data-f="tipo_mostro" list="dl-mtype" value="${esc(F.tipo_mostro)}">`)}
           ${field('Livello', 'livello', `<input data-f="livello" type="number" min="1" max="15" value="${esc(F.livello)}">`)}
           ${field('ATK', 'atk', `<input data-f="atk" value="${esc(F.atk)}" placeholder="es. 1800 o ?">`)}
           ${field('DEF', 'def', `<input data-f="def" value="${esc(F.def)}" placeholder="es. 1200 o ?">`)}
@@ -206,8 +206,8 @@
 
       <div class="section-box">
         <h3 style="margin-top:0">Effetto</h3>
-        <textarea data-f="testo" rows="7" placeholder="Un paragrafo per riga. Es.&#10;(1) [1/turno] Quando questa carta viene Evocata Normalmente: peschi 1 carta.&#10;(2) …">${esc(F.testo)}</textarea>
-        <p class="note">Ogni riga diventa un paragrafo sulla carta. "Evocazione:", "Resurrezione:" e "Costo:" a inizio riga vengono scritti in grassetto.</p>
+        <textarea data-f="testo" rows="7" placeholder="Un paragrafo per riga. Es.&#10;(1) [1/turno] Quando questa carta viene Schierata: peschi 1 carta.&#10;(2) …">${esc(F.testo)}</textarea>
+        <p class="note">Ogni riga diventa un paragrafo sulla carta. "Richiamo:", "Resurrezione:" e "Costo:" a inizio riga vengono scritti in grassetto.</p>
       </div>
 
       <div class="section-box flavor-box">
@@ -273,8 +273,8 @@
   function toggleKind() {
     const kind = S.card.form.tipo_carta;
     document.querySelectorAll('#card-form .only-monster').forEach((el) => { el.hidden = !MONSTER.includes(kind); });
-    document.querySelectorAll('#card-form .only-magia').forEach((el) => { el.hidden = kind !== 'Magia'; });
-    if (kind === 'Magia' && !S.card.form.sottotipo) S.card.form.sottotipo = 'Normale';
+    document.querySelectorAll('#card-form .only-magia').forEach((el) => { el.hidden = kind !== 'Sigillo'; });
+    if (kind === 'Sigillo' && !S.card.form.sottotipo) S.card.form.sottotipo = 'Normale';
   }
 
   function updateFlavor() {
@@ -598,7 +598,7 @@
     const L = S.lore.data;
     L.entries = L.entries || [];
     L.chronicles = L.chronicles || [];
-    const cardList = S.data.cards.filter((c) => ['Suprema', 'Mostro', 'Territorio'].includes(c.tipo_carta))
+    const cardList = S.data.cards.filter((c) => ['Suprema', 'Entità', 'Territorio'].includes(c.tipo_carta))
       .map((c) => `<option value="${esc(c.id)}">${esc(c.nome)}</option>`).join('');
     const used = new Set(L.chronicles.map((c) => c.file));
     const unused = S.lore.pdfs.filter((f) => !used.has(f));

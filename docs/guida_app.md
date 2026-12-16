@@ -63,16 +63,16 @@ Clicca **Mazzi** in alto (oppure apri `app/deckbuilder.html`).
 - Il mazzo si salva da solo nel browser. Quelli **validi** compaiono nella finestra **Nuova partita**, sotto "I miei mazzi" (con la ★).
 - **Esporta .txt** / **Importa .txt** usano lo stesso formato dei file in `decks/`: puoi scambiarti i mazzi con gli amici o salvarli nel progetto.
 
-Regole di costruzione controllate: 45–70 carte, massimo 3 copie per nome, al massimo 1 Creatura Suprema (2 copie), al massimo 2 carte Contro diverse, esattamente 3 Territori diversi nel pool.
+Regole di costruzione controllate: 45–70 carte, massimo 3 copie per nome, al massimo 1 Entità Suprema (2 copie), al massimo 2 Collassi diversi, esattamente 3 Territori diversi nel pool.
 
 ## Cosa fa da sola l'app
 
 - Preparazione: mescola, estrae **1 Territorio dai 6** dei due giocatori (vale per entrambi e sta **al centro del tavolo**, tra i due lati), poi chi **non** l'ha portato sceglie chi inizia (finestra "Chi inizia?"); 5 carte a testa, 6000 LP.
 - Fasi del turno e pescata (chi inizia non pesca e non attacca al primo turno).
-- **Evocazione Normale**: 1 per turno, tributi controllati (Lv 5–6: 1 tributo; Lv 7+: almeno 2 con somma dei livelli sufficiente). L'Evocazione con tributo **è** l'Evocazione Normale del turno: i mostri da tributare devono essere già in campo (da un turno precedente, da un'Evocazione Speciale o come Token). Se un pulsante è grigio, sotto compare il motivo.
+- **Schieramento**: 1 per turno, Offerte controllate (Lv 5–6: 1 Offerta; Lv 7+: almeno 2 con somma dei livelli sufficiente). Lo Schieramento con Offerta **è** lo Schieramento del turno: le Entità da offrire devono essere già in campo (da un turno precedente, da un'Richiamo o come Token). Se un pulsante è grigio, sotto compare il motivo.
 - **Suprema**: zona dedicata, contatore degli ingressi (massimo 3).
-- **Magie, Trappole, Contro**: coperte; Trappole e Magie Rapide coperte si attivano dal turno dopo; le Trappole non si attivano dalla mano.
-- **Cambio di posizione**: 1 volta per turno, non nel turno in cui il mostro è entrato.
+- **Sigilli, Fenditure, Collassi**: si coprono; Fenditure e Sigilli Rapidi coperti si attivano dal turno dopo; le Fenditure non si attivano dalla mano.
+- **Cambio di posizione**: 1 volta per turno, non nel turno in cui l'Entità è entrato.
 - **Battaglia**: attacco al giocatore → il difensore sceglie il blocco (chi è in Difesa deve bloccare per primo) → calcolo dei danni → distruzione. La Suprema sceglie il bersaglio e non può essere distrutta in battaglia se non da un'altra Suprema.
 - Limite di mano (7) a fine turno, sconfitta a 0 LP o con mazzo vuoto.
 
@@ -82,17 +82,17 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 
 | Effetto | Come |
 |---|---|
-| Cerca nel mazzo / recupera dal Cimitero | clicca **Mazzo**, **Cimitero** o **Esilio**: si apre l'elenco con i pulsanti |
-| Evocazione Speciale | pulsanti "Evocazione Speciale" sulla carta (mano, Cimitero, Esilio, Mazzo) |
-| Distruggi, rimanda in mano, esilia | sezione "Sposta" della carta |
+| Cerca nel mazzo / recupera dalle Rovine | clicca **Mazzo**, **Rovine** o **Vuoto**: si apre l'elenco con i pulsanti |
+| Richiamo | pulsanti "Richiamo" sulla carta (mano, Rovine, Vuoto, Mazzo) |
+| Distruggi, rimanda in mano, manda nel Vuoto | sezione "Sposta" della carta |
 | +500 ATK, −600 DEF… | sezione "Modifica ATK / DEF" |
 | Segnalini | sezione "Segnalini" |
 | Token dei Territori | pulsante **"+ Token …"** accanto ai punti vita: compaiono anche i Token del Territorio in campo, perché valgono per tutti |
 | Limite di mano diverso (es. Biblioteca Infinita: 5) | pulsanti **− / +** accanto a "Mano … max": vale da subito e si controlla a fine turno |
 | Danni o cura da effetti | pulsanti −1000…+500 accanto ai punti vita, oppure scrivi un numero e premi Invio |
 | Sostituire il Territorio (es. Sovrano Senza Mondo) | clicca il Territorio al centro del tavolo → **Cambia Territorio** → scegli uno dei 5 a lato del campo (quello vecchio va a lato al suo posto) |
-| Effetto di un mostro o del Territorio | **"Annuncia effetto"** (lo scrive nel registro) |
-| Magia o Trappola risolta | **"Risolta → Cimitero"** |
+| Effetto di un'Entità o del Territorio | **"Annuncia effetto"** (lo scrive nel registro) |
+| Sigillo o Fenditura risolta | **"Risolta → Rovine"** |
 
 **Catena:** l'app non la gestisce. Annunciate a voce le risposte e risolvetele dall'ultima alla prima.
 
@@ -100,9 +100,9 @@ Clicca una carta: a destra compaiono l'immagine e le azioni possibili. Le azioni
 
 ## Durante una battaglia
 
-1. Nella Fase di Battaglia clicca un tuo mostro in Attacco → **Attacca**.
-   - Con la **Suprema**: **Attacca (scegli bersaglio)** e clicca un mostro avversario evidenziato.
-2. Il difensore vede l'attacco: può prima attivare Trappole o Contro, poi clicca un mostro evidenziato → **Blocca con …**, oppure **Non bloccare**.
+1. Nella Fase di Battaglia clicca un tuo Entità in Attacco → **Attacca**.
+   - Con la **Suprema**: **Attacca (scegli bersaglio)** e clicca un'Entità avversaria evidenziato.
+2. Il difensore vede l'attacco: può prima attivare Fenditure o Collassi, poi clicca un'Entità evidenziata → **Blocca con …**, oppure **Non bloccare**.
 3. L'app calcola danni e distruzioni e li scrive nel registro.
 
 ## Il Multiverso (lore)

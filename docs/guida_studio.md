@@ -18,9 +18,9 @@ Se lo Studio è già aperto, un secondo avvio si ferma con un messaggio: usa que
 
 - A sinistra c'è l'elenco, con ricerca (nome, id, testo, flavor) e filtri per espansione e tipo. **+ Nuova carta** ne crea una.
 - Al centro c'è la scheda della carta:
-  - **Dati base**: nome, espansione, tipo, sottotipo (per le Magie: Normale o Rapida), archetipo, rarità e fase (solo una nota interna).
-  - **Mostro**: elemento, tipo di mostro, livello, ATK, DEF e Servitore. Compare solo per Mostri, Supreme e Token.
-  - **Effetto**: una riga per paragrafo. "Evocazione:", "Resurrezione:" e "Costo:" a inizio riga diventano grassetto.
+  - **Dati base**: nome, espansione, tipo, sottotipo (per i Sigilli: Normale o Rapida), archetipo, rarità e fase (solo una nota interna).
+  - **Entità**: elemento, tipo di Entità, livello, ATK, DEF e Servitore. Compare solo per Entità, Supreme e Token.
+  - **Effetto**: una riga per paragrafo. "Richiamo:", "Resurrezione:" e "Costo:" a inizio riga diventano grassetto.
   - **Flavor text**: la frase d'atmosfera in corsivo in fondo alla carta, massimo 200 caratteri.
   - **Illustrazione**: carica un PNG, JPG o WEBP; viene ritagliata al centro per riempire il riquadro. **Togli illustrazione** torna al segnaposto.
 - A destra c'è l'**anteprima**, che si aggiorna mentre scrivi.
@@ -42,7 +42,7 @@ Sono i mazzi pronti, come i 3 di prova: compaiono nel gioco tra i "Mazzi di prov
 
 - **+ Nuovo Structure Deck**, poi scegli un nome.
 - Nel catalogo: **clic** aggiunge una copia, **clic destro** la toglie. Territori e Token vanno da soli nella loro sezione.
-- A destra vedi le carte e il **controllo delle regole** (45–70 carte, massimo 3 copie, 1 Suprema, 2 Contro, 3 Territori diversi).
+- A destra vedi le carte e il **controllo delle regole** (45–70 carte, massimo 3 copie, 1 Suprema, 2 Collassi, 3 Territori diversi).
 - Puoi salvare anche un mazzo **non ancora valido**: resta in `decks/` ma non compare nel gioco finché non è a posto.
 
 ## Il Multiverso

@@ -25,20 +25,20 @@ H = 2 * HALF + CENTER
 ZW, ZH = 180, 250  # zona = proporzioni di una carta
 
 COLORS = {
-    "Mostro": "#C9853A",
+    "Entità": "#B9A27A",
     "Suprema": "#C9A227",
-    "Magia/Trappola": "#A0306E",
+    "Sigillo/Fenditura": "#8C93A0",
     "Territorio": "#3C7A3C",
     "Mazzo": "#8A8A8A",
-    "Cimitero": "#8A8A8A",
-    "Esilio": "#8A8A8A",
+    "Rovine": "#8A8A8A",
+    "Vuoto": "#8A8A8A",
 }
 
 # (etichetta, colore, x, y) per la metà del giocatore (origine in alto a sinistra della metà)
 ZONES = [("Suprema", "Suprema", 190, 60)]
-ZONES += [(f"Mostro {i + 1}", "Mostro", 560 + i * 240, 60) for i in range(5)]
-ZONES += [(f"Magia / Trappola {i + 1}", "Magia/Trappola", 560 + i * 240, 360) for i in range(5)]
-ZONES += [("Cimitero", "Cimitero", 1880, 60), ("Esilio", "Esilio", 2100, 60), ("Mazzo", "Mazzo", 2100, 360)]
+ZONES += [(f"Entità {i + 1}", "Entità", 560 + i * 240, 60) for i in range(5)]
+ZONES += [(f"Sigillo / Fenditura {i + 1}", "Sigillo/Fenditura", 560 + i * 240, 360) for i in range(5)]
+ZONES += [("Rovine", "Rovine", 1880, 60), ("Vuoto", "Vuoto", 2100, 60), ("Mazzo", "Mazzo", 2100, 360)]
 
 
 def player_half() -> Image.Image:
@@ -54,7 +54,7 @@ def player_half() -> Image.Image:
         for i, word in enumerate(words):
             draw.text((x + ZW // 2, ty + i * 32), word, font=label_font, fill=color, anchor="mm")
     # Promemoria a sinistra della fila Magia/Trappola
-    notes = ["Punti Vita: 6000", "Mano: max 7", "Tributi Lv7+: somma"]
+    notes = ["Punti Vita: 6000", "Mano: max 7", "Offerte Lv7+: somma"]
     for i, note in enumerate(notes):
         draw.text((80, 400 + i * 44), note, font=gc.font("regular", 28), fill="#9AA0AA")
     return img

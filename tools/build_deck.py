@@ -89,14 +89,14 @@ def validate(sections: dict[str, Counter], cards: dict[str, dict]) -> list[str]:
 
     supreme = {cards[i]["nome"]: n for i, n in deck.items() if cards[i]["tipo_carta"] == "Suprema"}
     if len(supreme) > 1:
-        errors.append(f"più di una Creatura Suprema: {', '.join(supreme)}")
+        errors.append(f"più di un'Entità Suprema: {', '.join(supreme)}")
     for name, n in supreme.items():
         if n > MAX_SUPREMA_COPIES:
             errors.append(f"{name}: {n} copie (massimo {MAX_SUPREMA_COPIES} per la Suprema)")
 
-    contro = {cards[i]["nome"] for i in deck if cards[i]["tipo_carta"] == "Contro"}
+    contro = {cards[i]["nome"] for i in deck if cards[i]["tipo_carta"] == "Collasso"}
     if len(contro) > MAX_CONTRO_NAMES:
-        errors.append(f"{len(contro)} carte Contro diverse (massimo {MAX_CONTRO_NAMES})")
+        errors.append(f"{len(contro)} Collassi diversi (massimo {MAX_CONTRO_NAMES})")
 
     territories = sections["territori"]
     if sum(territories.values()) != TERRITORY_POOL or any(n != 1 for n in territories.values()):

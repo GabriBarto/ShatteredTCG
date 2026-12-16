@@ -8,8 +8,8 @@
  *   - il salvataggio (JSON.stringify),
  *   - l'online in futuro (le azioni viaggiano sulla rete, ogni client applica le stesse).
  *
- * Automatico: preparazione, fasi, pescata, Evocazione Normale (1 per turno, tributi
- * a somma), Suprema (zona dedicata, massimo 3 ingressi), Magie/Trappole/Contro
+ * Automatico: preparazione, fasi, pescata, Schieramento (1 per turno, Offerte
+ * a somma), Suprema (zona dedicata, massimo 3 ingressi), Sigilli/Fenditure/Collassi
  * (coperte e attivazione dal turno dopo), cambi di posizione, attacchi, blocchi
  * (Difesa blocca per prima), calcolo dei danni, immunità della Suprema, vittoria.
  * Manuale: gli effetti delle carte (strumenti generici: sposta, modifica ATK/DEF,
@@ -54,8 +54,8 @@
   function createEngine(data) {
     const db = data.cards;
     const def = (c) => db[c.id];
-    const isMonsterCard = (d) => d.kind === 'Mostro' || d.kind === 'Suprema' || d.kind === 'Token';
-    const isSTCard = (d) => d.kind === 'Magia' || d.kind === 'Trappola' || d.kind === 'Contro';
+    const isMonsterCard = (d) => d.kind === 'Entità' || d.kind === 'Suprema' || d.kind === 'Token';
+    const isSTCard = (d) => d.kind === 'Sigillo' || d.kind === 'Fenditura' || d.kind === 'Collasso';
 
     // ---------- helper sullo stato ----------
     const card = (s, uid) => s.cards[uid] || fail('Carta inesistente.');
@@ -354,26 +354,26 @@
         const c = card(s, a.uid);
         const d = def(c);
         if (c.zone !== 'hand' || c.owner !== a.player) fail('La carta deve essere nella tua mano.');
-        if (d.kind === 'Suprema') fail('La Creatura Suprema non può essere Evocata Normalmente: usa "Evoca nella Zona Suprema".');
-        if (d.kind !== 'Mostro') fail('Solo i mostri si possono Evocare.');
-        if (a.player !== s.active || !isMain(s)) fail('Puoi Evocare Normalmente solo nella tua Fase Principale.');
+        if (d.kind === 'Suprema') fail('L\'Entità Suprema non può essere Schierata: usa "Richiama nella Zona Suprema".');
+        if (d.kind !== 'Entità') fail('Solo le Entità si possono Schierare.');
+        if (a.player !== s.active || !isMain(s)) fail('Puoi Schierare solo nella tua Fase Principale.');
         if (s.battle) fail('C\'è un attacco in corso.');
-        if (p.normalSummonUsed) fail('Hai già fatto l\'Evocazione Normale in questo turno.');
+        if (p.normalSummonUsed) fail('Hai già fatto lo Schieramento in questo turno.');
         const tributes = [...new Set(a.tributes || [])].map((u) => card(s, u));
         for (const t of tributes) {
-          if (t.ctrl !== a.player || t.zone !== 'monster') fail('Puoi tributare solo mostri nelle tue zone Mostro (non la Suprema).');
+          if (t.ctrl !== a.player || t.zone !== 'monster') fail('Puoi offrire solo Entità nelle tue zone Entità (non la Suprema).');
         }
         const lvl = d.level || 0;
         const sum = tributes.reduce((n, t) => n + (def(t).level || 0), 0);
-        if (lvl <= 4 && tributes.length) fail('I mostri di Livello 1-4 non richiedono tributi.');
-        if (lvl >= 5 && lvl <= 6 && tributes.length !== 1) fail(`Livello ${lvl}: serve esattamente 1 tributo.`);
+        if (lvl <= 4 && tributes.length) fail('Le Entità di Livello 1-4 non richiedono Offerte.');
+        if (lvl >= 5 && lvl <= 6 && tributes.length !== 1) fail(`Livello ${lvl}: serve esattamente 1 Offerta.`);
         if (lvl >= 7 && (tributes.length < 2 || sum < lvl)) {
-          fail(`Livello ${lvl}: servono almeno 2 tributi con somma dei livelli ≥ ${lvl} (ora: ${tributes.length} tributi, somma ${sum}).`);
+          fail(`Livello ${lvl}: servono almeno 2 Offerte con somma dei livelli ≥ ${lvl} (ora: ${tributes.length} Offerte, somma ${sum}).`);
         }
         const freedSlots = tributes.map((t) => t.slot);
         for (const t of tributes) {
           const gone = sendTo(s, t, 'gy');
-          log(s, `${p.name} tributa ${def(t).name}${gone ? ' (il Token scompare)' : ''}.`);
+          log(s, `${p.name} offre ${def(t).name}${gone ? ' (il Token scompare)' : ''}.`);
         }
         const slot = a.slot ?? (freedSlots.length ? Math.min(...freedSlots) : undefined);
         const target = freeSlot(p.monsters, slot);
@@ -381,10 +381,10 @@
         p.normalSummonUsed = true;
         if (a.set) {
           c.faceUp = false; c.pos = 'def';
-          log(s, `${p.name} posiziona un mostro coperto in Difesa.`);
+          log(s, `${p.name} posiziona un'Entità coperta in Difesa.`);
         } else {
           c.faceUp = true; c.pos = 'atk';
-          log(s, `${p.name} Evoca Normalmente ${d.name} in Attacco.`);
+          log(s, `${p.name} Schiera ${d.name} in Attacco.`);
         }
       },
 
@@ -392,17 +392,17 @@
         const p = s.players[a.player];
         const c = card(s, a.uid);
         const d = def(c);
-        if (!isMonsterCard(d) || d.kind === 'Token') fail('Si possono Evocare Specialmente solo mostri.');
+        if (!isMonsterCard(d) || d.kind === 'Token') fail('Si possono Richiamare solo Entità.');
         if (FIELD.includes(c.zone)) fail('La carta è già sul campo.');
         if (s.phase === 'over') fail('La partita è finita.');
-        const from = { hand: 'dalla mano', gy: 'dal Cimitero', exile: 'dall\'Esilio', deck: 'dal Mazzo' }[c.zone] || '';
+        const from = { hand: 'dalla mano', gy: 'dalle Rovine', exile: 'dal Vuoto', deck: 'dal Mazzo' }[c.zone] || '';
         if (d.kind === 'Suprema') {
           if (p.suprema) fail('La tua Zona Suprema è occupata.');
           if (p.supremaEntries >= RULES.maxSupremaEntries) fail(`La Suprema è già entrata in campo ${RULES.maxSupremaEntries} volte in questa partita.`);
           placeOnField(s, c, a.player, 'suprema');
           p.supremaEntries += 1;
           c.faceUp = true; c.pos = a.pos === 'def' ? 'def' : 'atk';
-          const what = p.supremaEntries === 1 ? 'Evoca' : `Resuscita (ingresso ${p.supremaEntries}/${RULES.maxSupremaEntries})`;
+          const what = p.supremaEntries === 1 ? 'Richiama' : `Resuscita (ingresso ${p.supremaEntries}/${RULES.maxSupremaEntries})`;
           log(s, `${p.name} ${what} ${d.name} ${from} nella Zona Suprema.`);
           return;
         }
@@ -410,7 +410,7 @@
         placeOnField(s, c, a.player, 'monster', slot);
         c.pos = a.pos === 'def' ? 'def' : 'atk';
         c.faceUp = !(a.faceDown && c.pos === 'def');
-        log(s, `${p.name} Evoca Specialmente ${c.faceUp ? d.name : 'un mostro coperto'} ${from} in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
+        log(s, `${p.name} Richiama ${c.faceUp ? d.name : 'un\'Entità coperta'} ${from} in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
       },
 
       setST(s, a) {
@@ -419,7 +419,7 @@
         const d = def(c);
         if (a.player !== s.active || !isMain(s)) fail('Puoi coprire carte solo nella tua Fase Principale.');
         if (c.zone !== 'hand' || c.owner !== a.player) fail('La carta deve essere nella tua mano.');
-        if (!isSTCard(d)) fail('Si coprono solo Magie, Trappole e Contro.');
+        if (!isSTCard(d)) fail('Si coprono solo Sigilli, Fenditure e Collassi.');
         const slot = freeSlot(p.st, a.slot);
         placeOnField(s, c, a.player, 'st', slot);
         c.faceUp = false; c.setTurn = s.turn;
@@ -430,25 +430,25 @@
         const p = s.players[a.player];
         const c = card(s, a.uid);
         const d = def(c);
-        if (!isSTCard(d)) fail('Questa azione è per Magie, Trappole e Contro. Per gli effetti dei mostri usa "Annuncia effetto".');
+        if (!isSTCard(d)) fail('Questa azione è per Sigilli, Fenditure e Collassi. Per gli effetti delle Entità usa "Annuncia effetto".');
         if (s.phase === 'over') fail('La partita è finita.');
-        const quick = (d.kind === 'Magia' && d.subtype === 'Rapida') || d.kind === 'Trappola' || d.kind === 'Contro';
+        const quick = (d.kind === 'Sigillo' && d.subtype === 'Rapido') || d.kind === 'Fenditura' || d.kind === 'Collasso';
         const ownMain = a.player === s.active && isMain(s) && !s.battle;
         if (c.zone === 'hand') {
           if (c.owner !== a.player) fail('Non è la tua carta.');
-          if (d.kind === 'Trappola') fail('Le Trappole vanno prima coperte: si attivano dal turno successivo.');
-          if (!quick && !ownMain) fail('Le Magie Normali si attivano solo nella tua Fase Principale.');
+          if (d.kind === 'Fenditura') fail('Le Fenditure vanno prima coperte: si attivano dal turno successivo.');
+          if (!quick && !ownMain) fail('I Sigilli Normali si attivano solo nella tua Fase Principale.');
           const slot = freeSlot(p.st, a.slot);
           placeOnField(s, c, a.player, 'st', slot);
           c.faceUp = true;
-          const extra = d.kind === 'Contro' ? ' (dalla mano: paga il costo aggiuntivo!)' : '';
+          const extra = d.kind === 'Collasso' ? ' (dalla mano: paga il costo aggiuntivo!)' : '';
           log(s, `${p.name} attiva ${d.name} dalla mano${extra}.`);
           return;
         }
         if (c.zone !== 'st' || c.ctrl !== a.player) fail('La carta deve essere nella tua mano o coperta nel tuo campo.');
         if (c.faceUp) fail('La carta è già attiva.');
         if (quick && c.setTurn >= s.turn) fail('Le carte coperte si possono attivare solo dal turno successivo.');
-        if (!quick && !ownMain) fail('Le Magie Normali si attivano solo nella tua Fase Principale.');
+        if (!quick && !ownMain) fail('I Sigilli Normali si attivano solo nella tua Fase Principale.');
         c.faceUp = true;
         log(s, `${p.name} attiva ${d.name}.`);
       },
@@ -461,10 +461,10 @@
       changePos(s, a) {
         const c = card(s, a.uid);
         if (a.player !== s.active || !isMain(s)) fail('Puoi cambiare posizione solo nella tua Fase Principale.');
-        if (c.ctrl !== a.player || (c.zone !== 'monster' && c.zone !== 'suprema')) fail('Il mostro deve essere nel tuo campo.');
-        if (c.enteredTurn === s.turn) fail('Non puoi cambiare posizione a un mostro entrato in campo in questo turno.');
-        if (c.posChanged) fail('Questo mostro ha già cambiato posizione in questo turno.');
-        if (!c.faceUp) fail('Per un mostro coperto usa "Scopri (Evocazione per Scoperta)".');
+        if (c.ctrl !== a.player || (c.zone !== 'monster' && c.zone !== 'suprema')) fail('L\'Entità deve essere nel tuo campo.');
+        if (c.enteredTurn === s.turn) fail('Non puoi cambiare posizione a un\'Entità entrata in campo in questo turno.');
+        if (c.posChanged) fail('Questa Entità ha già cambiato posizione in questo turno.');
+        if (!c.faceUp) fail('Per un\'Entità coperta usa "Scopri".');
         c.pos = c.pos === 'atk' ? 'def' : 'atk';
         c.posChanged = true;
         log(s, `${def(c).name} passa in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
@@ -472,23 +472,23 @@
 
       flipSummon(s, a) {
         const c = card(s, a.uid);
-        if (a.player !== s.active || !isMain(s)) fail('Puoi scoprire un mostro solo nella tua Fase Principale.');
-        if (c.ctrl !== a.player || c.zone !== 'monster' || c.faceUp) fail('Serve un tuo mostro coperto.');
-        if (c.enteredTurn === s.turn) fail('Non puoi scoprire un mostro coperto in questo turno.');
-        if (c.posChanged) fail('Questo mostro ha già cambiato posizione in questo turno.');
+        if (a.player !== s.active || !isMain(s)) fail('Puoi scoprire un\'Entità solo nella tua Fase Principale.');
+        if (c.ctrl !== a.player || c.zone !== 'monster' || c.faceUp) fail('Serve una tua Entità coperta.');
+        if (c.enteredTurn === s.turn) fail('Non puoi scoprire un\'Entità coperta in questo turno.');
+        if (c.posChanged) fail('Questa Entità ha già cambiato posizione in questo turno.');
         c.faceUp = true; c.pos = 'atk'; c.posChanged = true;
         log(s, `${s.players[a.player].name} scopre ${def(c).name} in Attacco.`);
       },
 
       move(s, a) {
         const c = card(s, a.uid);
-        const names = { hand: 'in mano', gy: 'al Cimitero', exile: 'in Esilio', deckTop: 'in cima al Mazzo', deckBottom: 'in fondo al Mazzo' };
+        const names = { hand: 'in mano', gy: 'nelle Rovine', exile: 'nel Vuoto', deckTop: 'in cima al Mazzo', deckBottom: 'in fondo al Mazzo' };
         if (!names[a.to]) fail('Destinazione non valida.');
         const visible = c.faceUp || c.zone === 'gy' || c.zone === 'exile';
         const label = visible || a.to === 'gy' || a.to === 'exile' ? def(c).name : 'una carta';
         const from = c.zone;
         const gone = sendTo(s, c, a.to);
-        if (from === 'hand' && a.to === 'gy') log(s, `${s.players[a.player].name} manda ${label} dalla mano al Cimitero.`);
+        if (from === 'hand' && a.to === 'gy') log(s, `${s.players[a.player].name} manda ${label} dalla mano nelle Rovine.`);
         else log(s, `${label} va ${names[a.to]}${gone ? ' (il Token scompare)' : ''}.`);
       },
 
@@ -537,7 +537,7 @@
 
       stat(s, a) {
         const c = card(s, a.uid);
-        if (!FIELD.includes(c.zone) || !isMonsterCard(def(c))) fail('Puoi modificare solo mostri sul campo.');
+        if (!FIELD.includes(c.zone) || !isMonsterCard(def(c))) fail('Puoi modificare solo Entità sul campo.');
         c.atkMod += a.atk || 0; c.defMod += a.def || 0;
         log(s, `${def(c).name}: ATK ${atkOf(c)} / DEF ${defOf(c)}.`);
       },
@@ -558,7 +558,7 @@
         const c = s.cards[uid];
         placeOnField(s, c, a.player, 'monster', slot);
         c.faceUp = true; c.pos = a.pos === 'atk' ? 'atk' : 'def';
-        log(s, `${p.name} Evoca 1 ${d.name} in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
+        log(s, `${p.name} Richiama 1 ${d.name} in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
       },
 
       attack(s, a) {
@@ -566,19 +566,19 @@
         if (s.phase !== 'battle' || a.player !== s.active) fail('Puoi attaccare solo nella tua Fase di Battaglia.');
         if (s.turn === 1) fail('Chi inizia non può attaccare al primo turno.');
         if (s.battle) fail('C\'è già un attacco in corso.');
-        if (c.ctrl !== a.player || (c.zone !== 'monster' && c.zone !== 'suprema')) fail('Serve un tuo mostro sul campo.');
-        if (!c.faceUp || c.pos !== 'atk') fail('Attaccano solo i mostri scoperti in Posizione di Attacco.');
-        if (c.attacked) fail('Questo mostro ha già attaccato in questo turno.');
+        if (c.ctrl !== a.player || (c.zone !== 'monster' && c.zone !== 'suprema')) fail('Serve una tua Entità sul campo.');
+        if (!c.faceUp || c.pos !== 'atk') fail('Attaccano solo le Entità scoperte in Posizione di Attacco.');
+        if (c.attacked) fail('Questa Entità ha già attaccato in questo turno.');
         const foe = other(a.player);
         if (c.zone === 'suprema') {
-          if (!a.target) fail('La Suprema non può attaccare direttamente: scegli un mostro avversario come bersaglio.');
+          if (!a.target) fail('La Suprema non può attaccare direttamente: scegli un\'Entità avversaria come bersaglio.');
           const t = card(s, a.target);
-          if (t.ctrl !== foe || (t.zone !== 'monster' && t.zone !== 'suprema')) fail('Il bersaglio deve essere un mostro avversario.');
-          log(s, `${def(c).name} sceglie come bersaglio ${t.faceUp ? def(t).name : 'un mostro coperto'} (non può essere bloccata).`);
+          if (t.ctrl !== foe || (t.zone !== 'monster' && t.zone !== 'suprema')) fail('Il bersaglio deve essere un\'Entità avversaria.');
+          log(s, `${def(c).name} sceglie come bersaglio ${t.faceUp ? def(t).name : 'un\'Entità coperta'} (non può essere bloccata).`);
           resolveBattle(s, c, t, false);
           return;
         }
-        if (a.target) fail('Gli attacchi dei mostri normali vanno al giocatore: sarà l\'avversario a scegliere se bloccare.');
+        if (a.target) fail('Gli attacchi delle Entità normali vanno al giocatore: sarà l\'avversario a scegliere se bloccare.');
         log(s, `${def(c).name} attacca ${s.players[foe].name}.`);
         if (blockOptions(s, foe).all.length === 0) {
           resolveBattle(s, c, null, false);
@@ -593,13 +593,13 @@
         const attacker = s.cards[s.battle.attacker];
         const opts = blockOptions(s, a.player);
         if (!a.blocker) {
-          if (!opts.canPass) fail('Hai mostri in Difesa disponibili: devi bloccare con uno di loro.');
+          if (!opts.canPass) fail('Hai Entità in Difesa disponibili: devi bloccare con una di loro.');
           resolveBattle(s, attacker, null, false);
           return;
         }
         const b = card(s, a.blocker);
         if (!opts.all.some((c) => c.uid === b.uid)) {
-          fail(opts.mandatory.length ? 'Devi bloccare con un mostro in Posizione di Difesa.' : 'Questo mostro non può bloccare.');
+          fail(opts.mandatory.length ? 'Devi bloccare con un\'Entità in Posizione di Difesa.' : 'Questa Entità non può bloccare.');
         }
         resolveBattle(s, attacker, b, true);
       },

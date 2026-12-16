@@ -68,7 +68,7 @@ test('il secondo giocatore pesca al suo primo turno', () => {
   assert.strictEqual(s.players[second].hand.length, 6);
 });
 
-test('una sola Evocazione Normale per turno, livelli 1-4 senza tributi', () => {
+test('un solo Schieramento per turno, livelli 1-4 senza Offerte', () => {
   let s = game();
   const p = s.active;
   const deckId = p === 0 ? 'EROE-002' : 'CATT-003';
@@ -81,26 +81,26 @@ test('una sola Evocazione Normale per turno, livelli 1-4 senza tributi', () => {
   assert.match(E.check(s, { type: 'normalSummon', player: p, uid: b }), /già fatto/);
 });
 
-test('livello 5-6 vuole 1 tributo, 7+ almeno 2 con somma sufficiente', () => {
+test('livello 5-6 vuole 1 Offerta, 7+ almeno 2 con somma sufficiente', () => {
   let s = game(3);
   const p = s.active;
   const ids = p === 0 ? { low: 'EROE-008', mid: 'EROE-004', high: 'EROE-013' } : { low: 'CATT-008', mid: 'CATT-009', high: 'CATT-011' };
   let r = toHand(s, p, ids.mid); s = r.s; const mid = r.uid;
   s = goTo(s, 'main1');
-  assert.match(E.check(s, { type: 'normalSummon', player: p, uid: mid }), /esattamente 1 tributo/);
-  // Due mostri da tributare messi in campo via effetto.
+  assert.match(E.check(s, { type: 'normalSummon', player: p, uid: mid }), /esattamente 1 Offerta/);
+  // Due Entità da offrire messe in campo via effetto.
   r = toHand(s, p, ids.low); s = r.s;
   s = E.apply(s, { type: 'specialSummon', player: p, uid: r.uid, slot: 0 });
   const t1 = r.uid;
   s = E.apply(s, { type: 'normalSummon', player: p, uid: mid, tributes: [t1] });
   assert.strictEqual(s.cards[t1].zone, 'gy');
   assert.strictEqual(s.cards[mid].zone, 'monster');
-  // Livello 7 con un solo tributo: errore.
+  // Livello 7 con una sola Offerta: errore.
   s = nextTurn(nextTurn(s));
   r = toHand(s, p, ids.high); s = r.s;
   s = goTo(s, 'main1');
   const msg = E.check(s, { type: 'normalSummon', player: p, uid: r.uid, tributes: [mid] });
-  assert.match(msg, /almeno 2 tributi/);
+  assert.match(msg, /almeno 2 Offerte/);
 });
 
 test('Suprema: zona dedicata, massimo 3 ingressi', () => {
@@ -108,7 +108,7 @@ test('Suprema: zona dedicata, massimo 3 ingressi', () => {
   const p = s.active;
   const supId = p === 0 ? 'EROE-001' : 'CATT-001';
   const r = toHand(s, p, supId); s = r.s;
-  assert.match(E.check(s, { type: 'normalSummon', player: p, uid: r.uid }), /non può essere Evocata Normalmente/);
+  assert.match(E.check(s, { type: 'normalSummon', player: p, uid: r.uid }), /non può essere Schierata/);
   for (let i = 1; i <= 3; i++) {
     s = E.apply(s, { type: 'specialSummon', player: p, uid: r.uid });
     assert.strictEqual(s.players[p].supremaEntries, i);
@@ -117,7 +117,7 @@ test('Suprema: zona dedicata, massimo 3 ingressi', () => {
   assert.match(E.check(s, { type: 'specialSummon', player: p, uid: r.uid }), /3 volte/);
 });
 
-test('Trappole: niente attivazione dalla mano né nello stesso turno in cui sono coperte', () => {
+test('Fenditure: niente attivazione dalla mano né nello stesso turno in cui sono coperte', () => {
   let s = game();
   const p = s.active;
   const trapId = p === 0 ? 'EROE-019' : 'CATT-015';
@@ -151,7 +151,7 @@ test('attacco non bloccato: danno pieno', () => {
   assert.match(E.check(s, { type: 'attack', player: p, attacker: r.uid }), /già attaccato/);
 });
 
-test('i mostri in Difesa devono bloccare per primi', () => {
+test('le Entità in Difesa devono bloccare per prime', () => {
   let { s, p, foe } = battleSetup();
   const atkId = p === 0 ? 'EROE-011' : 'CATT-009';
   let r = toHand(s, p, atkId); s = r.s; const attacker = r.uid;
@@ -177,7 +177,7 @@ test('calcolo danni ATK contro ATK e immunità della Suprema', () => {
   const supId = p === 0 ? 'EROE-001' : 'CATT-001';
   let r = toHand(s, p, supId); s = r.s; const sup = r.uid;
   s = E.apply(s, { type: 'specialSummon', player: p, uid: sup });
-  // Un mostro avversario potentissimo grazie a una modifica manuale.
+  // Un'Entità avversaria potentissima grazie a una modifica manuale.
   const foeId = foe === 0 ? 'EROE-014' : 'CATT-012';
   r = toHand(s, foe, foeId); s = r.s; const big = r.uid;
   s = E.apply(s, { type: 'specialSummon', player: foe, uid: big, slot: 2 });
