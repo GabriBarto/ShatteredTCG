@@ -6,6 +6,8 @@
   const E = window.ShatteredEngine.createEngine(DATA);
   const SAVE_KEY = 'shattered-save-v1';
   const DK = window.ShatteredDecks;
+  const CPU = window.ShatteredCPU ? window.ShatteredCPU.createCpu(DATA) : null;
+  const CPU_LEVELS = { facile: 'Facile' };
   const ST = window.ShatteredStats || { event() {}, feedbackEnabled: () => false, sendFeedback: () => Promise.resolve(false) };
 
   // Aggiunge ai mazzi di prova quelli creati nel costruttore (solo i validi).
@@ -27,6 +29,8 @@
     pass: null,         // giocatore a cui passare il PC (schermata di passaggio)
     modal: null,        // { kind: 'pile' | 'start' | 'rules' | 'online', ... }
     online: null,       // { role: 'host' | 'guest', seat, net, status, code, name, deckKey, peerName, started, canUndo, error }
+    cpu: null,          // { seat, level, fast }: partita contro la CPU
+    cpuFocus: null,     // carta su cui la CPU sta per agire (evidenziata)
     wasOver: false,     // la partita era già finita all'ultimo aggiornamento
     feedbackAsked: false, // il modulo di commento è già stato proposto in questa partita
   };
@@ -62,6 +66,10 @@
     if (ui.online && ui.online.role === 'guest') { ui.online.net.send({ t: 'undo' }); return; }
     if (!history.length) return;
     state = history.pop();
+    if (ui.cpu) {
+      cancelCpu();
+      while (history.length && cpuToAct(state)) state = history.pop();   // salta anche le mosse della CPU
+    }
     ui.mode = null; ui.selected = null;
     afterChange();
     toast('Azione annullata.', true);
@@ -168,6 +176,8 @@
     const deckKey = $('#on-deck').value;
     try { localStorage.setItem('shattered-online-name', name); } catch (_) { /* ignora */ }
     const o = { role, seat: role === 'host' ? 0 : GUEST_SEAT, name, deckKey, status: 'starting', started: false, error: null };
+    cancelCpu();
+    ui.cpu = null;                        // l'online non si gioca contro la CPU
     ui.online = o;
     try {
       o.net = role === 'host'
@@ -219,6 +229,15 @@
       render();
       return;
     }
+    if (ui.cpu) {
+      ui.viewer = 1 - ui.cpu.seat;
+      ui.pass = null;
+      save();
+      checkGameOver();
+      render();
+      scheduleCpu();
+      return;
+    }
     const want = desiredViewer();
     if (want !== ui.viewer) {
       if (ui.hotseat && state.phase !== 'over') ui.pass = want;
@@ -230,7 +249,42 @@
   }
 
   function save() {
-    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, hotseat: ui.hotseat, viewer: ui.viewer })); } catch (_) { /* ignora */ }
+    try { localStorage.setItem(SAVE_KEY, JSON.stringify({ state, hotseat: ui.hotseat, viewer: ui.viewer, cpu: ui.cpu })); } catch (_) { /* ignora */ }
+  }
+
+  // ---------- CPU ----------
+  let cpuTimer = null;
+  let cpuSteps = 0;          // mosse della CPU in questo turno (sicurezza contro i cicli)
+  let cpuTurn = null;
+  const cpuOpts = (s) => ({ can: (a) => E.check(s, a), blockOptions: E.blockOptions });
+  const cpuToAct = (s) => !!(ui.cpu && CPU && CPU.decide(s, ui.cpu.seat, cpuOpts(s)));
+  function cancelCpu() { clearTimeout(cpuTimer); cpuTimer = null; ui.cpuFocus = null; }
+
+  // Se tocca alla CPU, fa una mossa dopo una breve pausa (così si vede cosa fa).
+  function scheduleCpu() {
+    cancelCpu();
+    if (!ui.cpu || !CPU || !state || state.phase === 'over' || ui.modal) return;
+    const action = CPU.decide(state, ui.cpu.seat, cpuOpts(state));
+    if (!action) return;
+    ui.cpuFocus = action.uid || action.attacker || action.blocker || null;
+    if (ui.cpuFocus) render();
+    cpuTimer = setTimeout(cpuStep, ui.cpu.fast ? 250 : 900);
+  }
+
+  function cpuStep() {
+    cpuTimer = null;
+    ui.cpuFocus = null;
+    if (!ui.cpu || !state || state.phase === 'over') return;
+    if (cpuTurn !== state.turn) { cpuTurn = state.turn; cpuSteps = 0; }
+    cpuSteps += 1;
+    const seat = ui.cpu.seat;
+    let action = CPU.decide(state, seat, cpuOpts(state));
+    if (!action) { render(); return; }
+    if (cpuSteps > 80 && state.active === seat) action = { type: 'endTurn', player: seat };   // non dovrebbe mai servire
+    if (!dispatch(action) && state.active === seat) {
+      // Mossa rifiutata (non dovrebbe succedere): la CPU passa alla fase successiva per non bloccarsi.
+      if (!dispatch({ type: 'nextPhase', player: seat })) dispatch({ type: 'endTurn', player: seat });
+    }
   }
 
   let toastTimer = null;
@@ -262,6 +316,7 @@
     if (!show) classes.push('back');
     else if (!c.faceUp && !['hand', 'gy', 'exile'].includes(c.zone)) classes.push('facedown-own');
     if (ui.selected === c.uid) classes.push('selected');
+    if (ui.cpuFocus === c.uid) classes.push('cpu-focus');
     if (ui.mode && ui.mode.kind === 'tributes') {
       if (ui.mode.chosen.includes(c.uid)) classes.push('chosen');
       else if (ui.mode.options.includes(c.uid)) classes.push('choosable');
@@ -369,7 +424,10 @@
     const statusText = { connected: 'connesso', waiting: 'in attesa', disconnected: 'disconnesso', connecting: 'collegamento…', error: 'errore', starting: 'avvio…' };
     const badge = o
       ? `<span class="online-badge ${o.status}">🌐 Online · ${esc(o.code || '')} · ${o.peerName ? esc(o.peerName) + ' · ' : ''}${statusText[o.status] || o.status}</span>`
-      : '';
+      : ui.cpu
+        ? `<span class="online-badge connected">🤖 Contro la CPU · ${CPU_LEVELS[ui.cpu.level] || ui.cpu.level}${state.active === ui.cpu.seat && !over ? ' · sta giocando…' : ''}</span>
+           <button data-act="cpuFast" class="${ui.cpu.fast ? 'primary' : ''}" title="Pause più brevi tra le mosse della CPU">⏩ Veloce</button>`
+        : '';
     $('#topbar').innerHTML = `
       <span class="title">SHATTERED · tavolo di prova</span>
       ${badge}
@@ -379,7 +437,7 @@
       <button data-act="endturn" ${canAdvance ? '' : 'disabled'}>Fine turno ⏭</button>
       <span class="spacer"></span>
       <button data-act="undo" ${canUndo ? '' : 'disabled'} title="Annulla l'ultima azione">↶ Annulla</button>
-      ${o ? '' : `<button data-act="view">${ui.hotseat ? 'Mani nascoste' : 'Vista libera'}</button>`}
+      ${o || ui.cpu ? '' : `<button data-act="view">${ui.hotseat ? 'Mani nascoste' : 'Vista libera'}</button>`}
       <button data-act="rules">Regole</button>
       <a class="button" href="multiverso.html" target="_blank">Il Multiverso</a>
       ${o ? '<button data-act="leaveOnline" class="danger">Esci dall\'online</button>' : `<a class="button" href="deckbuilder.html">Mazzi</a>
@@ -806,6 +864,7 @@
         <label>Giocatore 1</label><span><input id="n0" value="Giocatore 1"> <select id="d0">${opts(decks[0][0])}</select></span>
         <label>Giocatore 2</label><span><input id="n1" value="Giocatore 2"> <select id="d1">${opts(decks[1] ? decks[1][0] : decks[0][0])}</select></span>
         <label>Modalità</label><span><select id="mode">
+          <option value="cpu">Contro la CPU (Facile) · Giocatore 2 = CPU</option>
           <option value="hotseat">Stesso PC, mani nascoste (si passa il PC)</option>
           <option value="free">Vista libera (vedi tutto: per provare da solo)</option></select></span>
         <label>Seme (facoltativo)</label><span><input id="seed" placeholder="casuale"> <span class="note">stesso seme = stesso mescolamento</span></span>
@@ -833,12 +892,23 @@
   function startGame() {
     const seedText = $('#seed').value.trim();
     const seed = seedText ? Array.from(seedText).reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7) : (Math.random() * 2 ** 32) >>> 0;
-    state = E.newGame({ decks: [$('#d0').value, $('#d1').value], names: [$('#n0').value.trim() || 'Giocatore 1', $('#n1').value.trim() || 'Giocatore 2'], seed });
+    const mode = $('#mode').value;
+    const vsCpu = mode === 'cpu' && CPU;
+    const names = [$('#n0').value.trim() || 'Giocatore 1', vsCpu ? 'CPU' : ($('#n1').value.trim() || 'Giocatore 2')];
+    state = E.newGame({ decks: [$('#d0').value, $('#d1').value], names, seed });
     history = [];
     resetGameFlags();
-    ST.event('partita-locale');
-    ui.hotseat = $('#mode').value === 'hotseat';
+    cancelCpu();
+    ST.event(vsCpu ? 'partita-cpu' : 'partita-locale');
+    ui.cpu = vsCpu ? { seat: 1, level: 'facile', fast: false } : null;
+    ui.hotseat = mode !== 'free';          // contro la CPU la sua mano resta nascosta
     ui.modal = null; ui.mode = null; ui.selected = null;
+    if (ui.cpu) {
+      ui.viewer = 0; ui.pass = null;
+      $('#toast').hidden = true;
+      afterChange();
+      return;
+    }
     ui.viewer = state.active;
     ui.pass = ui.hotseat ? state.active : null;
     $('#toast').hidden = true;
@@ -906,6 +976,9 @@
       case 'next': return dispatch({ type: 'nextPhase', player: state.active });
       case 'endturn': return dispatch({ type: 'endTurn', player: ui.viewer });
       case 'online': ui.modal = { kind: 'online' }; return render();
+      case 'cpuFast':
+        if (ui.cpu) { ui.cpu.fast = !ui.cpu.fast; save(); }
+        return render();
       case 'onlineHost': return startOnline('host');
       case 'onlineJoin': return startOnline('guest');
       case 'leaveOnline':
@@ -917,8 +990,8 @@
         ui.pass = null; ui.viewer = desiredViewer();
         save(); return render();
       case 'rules': ui.modal = { kind: 'rules' }; return render();
-      case 'new': ui.modal = { kind: 'start' }; return render();
-      case 'closeModal': ui.modal = null; return render();
+      case 'new': cancelCpu(); ui.modal = { kind: 'start' }; return render();
+      case 'closeModal': ui.modal = null; render(); return scheduleCpu();
       case 'sendFeedback': return submitFeedback();
       case 'skipFeedback': ui.modal = null; return render();
       case 'start': return startGame();
@@ -938,6 +1011,14 @@
         state = saved.state;
         ui.hotseat = saved.hotseat;
         ui.wasOver = state.phase === 'over';
+        ui.cpu = saved.cpu && CPU ? saved.cpu : null;
+        if (ui.cpu) {
+          ui.viewer = 1 - ui.cpu.seat;
+          render();
+          scheduleCpu();
+          toast('Partita contro la CPU ripresa dal salvataggio. "Nuova partita" per ricominciare.', true);
+          return;
+        }
         ui.viewer = desiredViewer();
         if (ui.hotseat && state.phase !== 'over') ui.pass = ui.viewer;
         render();

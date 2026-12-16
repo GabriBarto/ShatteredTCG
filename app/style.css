@@ -170,3 +170,6 @@ a.button.primary { background: var(--gold); color: #111; border-color: var(--gol
 textarea { font: inherit; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; resize: vertical; }
 .votes { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .votes .vote { display: inline-flex; align-items: center; gap: 3px; cursor: pointer; }
+
+/* CPU: la carta su cui sta per agire */
+.card.cpu-focus { outline: 3px solid #ff9f43; outline-offset: 2px; box-shadow: 0 0 18px rgba(255, 159, 67, .7); }

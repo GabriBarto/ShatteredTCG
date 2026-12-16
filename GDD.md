@@ -552,6 +552,10 @@ Note per il futuro commerciale: le immagini generate con IA hanno uno status di 
 ## 17. Punti aperti
 
 - [ ] Nome del gioco
+- [x] CPU livello Facile senza effetti (`app/cpu.js`, 16/12/2026)
+- [ ] CPU: effetti automatici del mazzo Elementali e reazioni (Fenditure/Collassi che scattano da soli; "Vuoi rispondere?" sugli attacchi e le attivazioni della CPU)
+- [ ] CPU livello Normale (valuta le mosse in anticipo)
+- [ ] CPU: effetti automatici degli altri mazzi (Cattivi per ultimi); avviso nello Studio sulle carte con effetto automatico
 - [ ] Valutare la fusione di Sigilli e Fenditure in un solo tipo con parole chiave di velocità (idea del 16/12/2026)
 - [ ] Lista dei tipi di Entità
 - [ ] Sottofasi definitive del turno

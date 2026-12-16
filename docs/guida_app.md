@@ -27,12 +27,26 @@ python tools/export_app.py
 
 Scegli nomi e mazzi, poi la modalità:
 
+- **Contro la CPU:** giochi da solo contro il computer (vedi sotto). Il Giocatore 2 è la CPU: scegli tu il suo mazzo.
 - **Stesso PC, mani nascoste:** ognuno vede solo la sua mano. A fine turno (e quando vieni attaccato) compare la schermata **"Passa il PC a …"**: chi deve giocare clicca "Sono io" e vede la sua mano.
 - **Vista libera:** si vede tutto. Comoda per provare da soli entrambi i mazzi.
 
 Il **seme** è facoltativo: con lo stesso seme i mazzi vengono mescolati allo stesso modo (utile per rigiocare una partita).
 
 La partita **si salva da sola** nel browser: riaprendo la pagina riprende da dove eri.
+
+## Giocare contro la CPU
+
+In **Nuova partita** scegli la modalità **Contro la CPU**, il tuo mazzo (Giocatore 1) e quello della CPU (Giocatore 2).
+
+- La CPU gioca **una mossa per volta**, con una breve pausa, e la carta su cui sta per agire è **evidenziata in arancione**. Il pulsante **⏩ Veloce** accorcia le pause.
+- È **onesta**: decide solo con quello che vedrebbe un giocatore vero (la sua mano, le carte scoperte). Non conosce la tua mano, le tue carte coperte né l'ordine dei mazzi.
+- Quando la CPU ti attacca, il gioco si ferma e scegli tu se e con chi bloccare. Prima puoi attivare le tue Fenditure o i tuoi Collassi.
+- I **tuoi effetti** li applichi tu, come sempre: puoi spostare anche le carte della CPU (es. distruggere una sua Entità con un tuo Sigillo). Ogni mossa resta nel registro.
+- **↶ Annulla** torna a prima della tua ultima mossa e toglie anche le mosse della CPU che sono venute dopo.
+- La partita si salva da sola: riaprendo la pagina riprende, e se toccava alla CPU, lei continua.
+
+**Livello Facile (adesso):** la CPU Schiera l'Entità migliore (con le Offerte solo se ne vale la pena), attacca quando non rischia di perdere l'Entità, blocca se vince lo scontro o se il danno la sconfiggerebbe, e scarta le carte meno utili. **Per ora gioca senza effetti**: usa le Entità solo con ATK e DEF e non usa Sigilli, Fenditure, Collassi né la Suprema. Gli effetti automatici arriveranno prima per il mazzo Elementali; poi verrà il livello **Normale**.
 
 ## Giocare online con un amico lontano
 
@@ -158,3 +172,4 @@ A fine partita compare "Com'è andata?" con: carta più forte, carta più inutil
 - `app/multiverso.html` — pagina della lore
 - `tools/studio.py` + `tools/studio/` — lo Studio per creare carte, espansioni e Structure Deck (solo sul tuo PC, vedi `docs/guida_studio.md`)
 - `app/data.js` — generato da `tools/export_app.py`, non modificarlo a mano
+- `app/cpu.js` — la CPU (vista onesta del tavolo + scelte del livello Facile). Test: `node --test app/cpu.test.js`
