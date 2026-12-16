@@ -37,7 +37,8 @@
   const GUEST_SEAT = 1;
 
   // ---------- azioni ----------
-  function dispatch(action) {
+  function dispatch(action, fromCpu = false) {
+    if (!fromCpu && cpuBusy()) { toast('Aspetta un attimo: la CPU sta giocando.', true); return false; }
     // Online, l'ospite non applica le regole: manda l'azione a chi ha creato la partita.
     if (ui.online && ui.online.role === 'guest') {
       ui.online.net.send({ t: 'action', action: { ...action } });
@@ -68,7 +69,9 @@
     state = history.pop();
     if (ui.cpu) {
       cancelCpu();
+      ui.cpuWait = null;
       while (history.length && cpuToAct(state)) state = history.pop();   // salta anche le mosse della CPU
+      ui.cpu.seen = state.eventSeq || 0;                                  // non reagire di nuovo a cose annullate
     }
     ui.mode = null; ui.selected = null;
     afterChange();
@@ -253,38 +256,63 @@
   }
 
   // ---------- CPU ----------
+  // La CPU prepara un piano (una o più azioni) e lo esegue una mossa per volta.
+  // Dopo ogni sua attivazione (Sigillo, Fenditura, Collasso) si ferma: tu puoi rispondere, poi premi "Continua".
   let cpuTimer = null;
+  let cpuQueue = [];
   let cpuSteps = 0;          // mosse della CPU in questo turno (sicurezza contro i cicli)
   let cpuTurn = null;
-  const cpuOpts = (s) => ({ can: (a) => E.check(s, a), blockOptions: E.blockOptions });
-  const cpuToAct = (s) => !!(ui.cpu && CPU && CPU.decide(s, ui.cpu.seat, cpuOpts(s)));
-  function cancelCpu() { clearTimeout(cpuTimer); cpuTimer = null; ui.cpuFocus = null; }
+  const cpuOpts = (s, seen) => ({ can: (a) => E.check(s, a), blockOptions: E.blockOptions, seen });
+  // In questo stato tocca alla CPU (senza contare le reazioni agli eventi già visti)?
+  const cpuToAct = (s) => !!(ui.cpu && CPU && CPU.plan(s, ui.cpu.seat, cpuOpts(s, s.eventSeq || 0)).actions.length);
+  const cpuBusy = () => !!(ui.cpu && (cpuTimer || cpuQueue.length));
+  function cancelCpu() { clearTimeout(cpuTimer); cpuTimer = null; cpuQueue = []; ui.cpuFocus = null; }
 
-  // Se tocca alla CPU, fa una mossa dopo una breve pausa (così si vede cosa fa).
   function scheduleCpu() {
-    cancelCpu();
-    if (!ui.cpu || !CPU || !state || state.phase === 'over' || ui.modal) return;
-    const action = CPU.decide(state, ui.cpu.seat, cpuOpts(state));
-    if (!action) return;
-    ui.cpuFocus = action.uid || action.attacker || action.blocker || null;
-    if (ui.cpuFocus) render();
-    cpuTimer = setTimeout(cpuStep, ui.cpu.fast ? 250 : 900);
+    clearTimeout(cpuTimer); cpuTimer = null;
+    if (!ui.cpu || !CPU || !state || state.phase === 'over' || ui.modal || ui.cpuWait) { ui.cpuFocus = null; return; }
+    if (!cpuQueue.length) {
+      const p = CPU.plan(state, ui.cpu.seat, cpuOpts(state, ui.cpu.seen || 0));
+      ui.cpu.seen = p.seen;
+      cpuQueue = p.actions.slice();
+      if (!cpuQueue.length) { ui.cpuFocus = null; return; }
+    }
+    const next = cpuQueue[0];
+    ui.cpuFocus = next.uid || next.attacker || next.blocker || null;
+    render();
+    // Le azioni "di contorno" (effetti continui, annunci) vanno più veloci.
+    const quick = next.type === 'aura' || next.type === 'announce';
+    cpuTimer = setTimeout(cpuStep, quick ? 200 : (ui.cpu.fast ? 250 : 900));
   }
 
   function cpuStep() {
     cpuTimer = null;
     ui.cpuFocus = null;
-    if (!ui.cpu || !state || state.phase === 'over') return;
+    if (!ui.cpu || !state || state.phase === 'over') { cpuQueue = []; return; }
     if (cpuTurn !== state.turn) { cpuTurn = state.turn; cpuSteps = 0; }
     cpuSteps += 1;
     const seat = ui.cpu.seat;
-    let action = CPU.decide(state, seat, cpuOpts(state));
-    if (!action) { render(); return; }
-    if (cpuSteps > 80 && state.active === seat) action = { type: 'endTurn', player: seat };   // non dovrebbe mai servire
-    if (!dispatch(action) && state.active === seat) {
-      // Mossa rifiutata (non dovrebbe succedere): la CPU passa alla fase successiva per non bloccarsi.
-      if (!dispatch({ type: 'nextPhase', player: seat })) dispatch({ type: 'endTurn', player: seat });
+    let action = cpuQueue.shift();
+    if (!action) return scheduleCpu();
+    if (cpuSteps > 150 && state.active === seat) { cpuQueue = []; action = { type: 'endTurn', player: seat }; }   // non dovrebbe mai servire
+    if (E.check(state, action)) {          // il piano non vale più (es. hai cambiato il tavolo): se ne fa uno nuovo
+      cpuQueue = [];
+      if (state.active === seat && cpuSteps > 140) dispatch({ type: 'endTurn', player: seat }, true);
+      return scheduleCpu();
     }
+    if (action.type === 'activate') {
+      // Dopo un'attivazione la CPU aspetta: puoi rispondere con le tue carte, poi "Continua".
+      cpuQueue = [];
+      ui.cpuWait = { uid: action.uid, name: DATA.cards[state.cards[action.uid].id].name };
+      toast(`La CPU attiva ${ui.cpuWait.name}. Vuoi rispondere? Poi premi "Continua".`, true);
+    }
+    dispatch(action, true);
+  }
+
+  function cpuContinue() {
+    ui.cpuWait = null;
+    render();
+    scheduleCpu();
   }
 
   let toastTimer = null;
@@ -426,7 +454,8 @@
       ? `<span class="online-badge ${o.status}">🌐 Online · ${esc(o.code || '')} · ${o.peerName ? esc(o.peerName) + ' · ' : ''}${statusText[o.status] || o.status}</span>`
       : ui.cpu
         ? `<span class="online-badge connected">🤖 Contro la CPU · ${CPU_LEVELS[ui.cpu.level] || ui.cpu.level}${state.active === ui.cpu.seat && !over ? ' · sta giocando…' : ''}</span>
-           <button data-act="cpuFast" class="${ui.cpu.fast ? 'primary' : ''}" title="Pause più brevi tra le mosse della CPU">⏩ Veloce</button>`
+           <button data-act="cpuFast" class="${ui.cpu.fast ? 'primary' : ''}" title="Pause più brevi tra le mosse della CPU">⏩ Veloce</button>
+           ${ui.cpuWait ? `<button class="primary pulse" data-act="cpuContinue" title="Hai finito di rispondere: la CPU risolve la sua carta">▶ Continua (${esc(ui.cpuWait.name)})</button>` : ''}`
         : '';
     $('#topbar').innerHTML = `
       <span class="title">SHATTERED · tavolo di prova</span>
@@ -900,7 +929,8 @@
     resetGameFlags();
     cancelCpu();
     ST.event(vsCpu ? 'partita-cpu' : 'partita-locale');
-    ui.cpu = vsCpu ? { seat: 1, level: 'facile', fast: false } : null;
+    ui.cpu = vsCpu ? { seat: 1, level: 'facile', fast: false, seen: state.eventSeq || 0 } : null;
+    ui.cpuWait = null;
     ui.hotseat = mode !== 'free';          // contro la CPU la sua mano resta nascosta
     ui.modal = null; ui.mode = null; ui.selected = null;
     if (ui.cpu) {
@@ -976,6 +1006,7 @@
       case 'next': return dispatch({ type: 'nextPhase', player: state.active });
       case 'endturn': return dispatch({ type: 'endTurn', player: ui.viewer });
       case 'online': ui.modal = { kind: 'online' }; return render();
+      case 'cpuContinue': return cpuContinue();
       case 'cpuFast':
         if (ui.cpu) { ui.cpu.fast = !ui.cpu.fast; save(); }
         return render();
@@ -1012,6 +1043,7 @@
         ui.hotseat = saved.hotseat;
         ui.wasOver = state.phase === 'over';
         ui.cpu = saved.cpu && CPU ? saved.cpu : null;
+        if (ui.cpu && ui.cpu.seen === undefined) ui.cpu.seen = state.eventSeq || 0;
         if (ui.cpu) {
           ui.viewer = 1 - ui.cpu.seat;
           render();

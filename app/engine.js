@@ -65,8 +65,17 @@
     const isMain = (s) => s.phase === 'main1' || s.phase === 'main2';
     // Limite di mano del giocatore (modificabile da effetti, es. Biblioteca Infinita). Si controlla a fine turno.
     const handLimitOf = (p) => (Number.isInteger(p.handLimit) ? p.handLimit : RULES.handLimit);
-    const atkOf = (c) => Math.max(0, (def(c).atk || 0) + (c.atkMod || 0));
-    const defOf = (c) => Math.max(0, (def(c).def || 0) + (c.defMod || 0));
+    const atkOf = (c) => Math.max(0, (def(c).atk || 0) + (c.atkMod || 0) + (c.autoAtk || 0) + (c.turnAtk || 0));
+    const defOf = (c) => Math.max(0, (def(c).def || 0) + (c.defMod || 0) + (c.autoDef || 0) + (c.turnDef || 0));
+    // Attacchi per turno (es. Grifone delle Tempeste con Risonanza 3: 2).
+    const maxAttacks = (c) => 1 + (c.extraAttacks || 0);
+    // Registro degli eventi (numerati): serve a chi deve reagire, es. la CPU con le sue Fenditure.
+    // Resta solo la coda più recente, per non far crescere il salvataggio.
+    const event = (s, e) => {
+      s.eventSeq = (s.eventSeq || 0) + 1;
+      (s.events = s.events || []).push({ ...e, seq: s.eventSeq, turn: s.turn });
+      if (s.events.length > 80) s.events.splice(0, s.events.length - 80);
+    };
 
     function makeCard(s, id, owner, zone) {
       if (!db[id]) fail(`Carta sconosciuta: ${id}`);
@@ -97,7 +106,8 @@
     }
 
     function resetFieldState(c) {
-      Object.assign(c, { pos: 'atk', attacked: false, blocked: false, posChanged: false, atkMod: 0, defMod: 0, counters: 0 });
+      Object.assign(c, { pos: 'atk', attacked: false, blocked: false, posChanged: false, atkMod: 0, defMod: 0, counters: 0,
+        autoAtk: 0, autoDef: 0, turnAtk: 0, turnDef: 0, extraAttacks: 0, attackCount: 0, element: null });
       c.ctrl = c.owner;
     }
 
@@ -188,7 +198,10 @@
     }
 
     function startTurn(s) {
-      for (const c of Object.values(s.cards)) { c.attacked = false; c.blocked = false; c.posChanged = false; }
+      for (const c of Object.values(s.cards)) {
+        c.attacked = false; c.blocked = false; c.posChanged = false; c.attackCount = 0;
+        c.turnAtk = 0; c.turnDef = 0;       // le modifiche "fino alla fine del turno" finiscono qui
+      }
       s.players[s.active].normalSummonUsed = false;
       log(s, `— Turno ${s.turn}: ${s.players[s.active].name} —`);
       enterPhase(s, 'draw');
@@ -248,8 +261,9 @@
       return { mandatory, all: mandatory.length ? mandatory : free, canPass: mandatory.length === 0 };
     }
 
-    function destroy(s, c, why) {
+    function destroy(s, c, why, by) {
       const name = nameOf(s, c);
+      event(s, { type: 'destroyed', uid: c.uid, id: c.id, ctrl: c.ctrl, cause: 'battle', by: by || null });
       const gone = sendTo(s, c, 'gy');
       log(s, `${name} è distrutto ${why}${gone ? ' (il Token scompare)' : ''}.`);
     }
@@ -258,7 +272,8 @@
       const a = attacker;
       const att = s.players[a.ctrl];
       const dfn = s.players[other(a.ctrl)];
-      a.attacked = true;
+      a.attackCount = (a.attackCount || 0) + 1;
+      a.attacked = a.attackCount >= maxAttacks(a);
       s.battle = null;
       if (!target) {
         const dmg = atkOf(a);
@@ -280,23 +295,23 @@
         if (av > tv) {
           changeLp(s, t.ctrl, -(av - tv));
           log(s, `${s.players[t.ctrl].name} subisce ${av - tv} danni.`);
-          if (canDie(tSup, aSup)) destroy(s, t, 'in battaglia');
+          if (canDie(tSup, aSup)) destroy(s, t, 'in battaglia', a.uid);
           else log(s, `${nameOf(s, t)} è una Suprema: non può essere distrutta in battaglia.`);
         } else if (av < tv) {
           changeLp(s, a.ctrl, -(tv - av));
           log(s, `${att.name} subisce ${tv - av} danni.`);
-          if (canDie(aSup, tSup)) destroy(s, a, 'in battaglia');
+          if (canDie(aSup, tSup)) destroy(s, a, 'in battaglia', t.uid);
           else log(s, `${nameOf(s, a)} è una Suprema: non può essere distrutta in battaglia.`);
         } else {
           log(s, 'Parità.');
-          if (canDie(aSup, tSup)) destroy(s, a, 'in battaglia');
-          if (canDie(tSup, aSup)) destroy(s, t, 'in battaglia');
+          if (canDie(aSup, tSup)) destroy(s, a, 'in battaglia', t.uid);
+          if (canDie(tSup, aSup)) destroy(s, t, 'in battaglia', a.uid);
         }
       } else {
         const tv = defOf(t);
         log(s, `${nameOf(s, a)} (${av}) ${verb} ${nameOf(s, t)} (DEF ${tv}).`);
         if (av > tv) {
-          if (canDie(tSup, aSup)) destroy(s, t, 'in battaglia');
+          if (canDie(tSup, aSup)) destroy(s, t, 'in battaglia', a.uid);
           else log(s, `${nameOf(s, t)} è una Suprema: non può essere distrutta in battaglia.`);
         } else if (av < tv) {
           changeLp(s, a.ctrl, -(tv - av));
@@ -372,6 +387,7 @@
         }
         const freedSlots = tributes.map((t) => t.slot);
         for (const t of tributes) {
+          event(s, { type: 'offered', uid: t.uid, id: t.id, ctrl: t.ctrl, for: c.uid });
           const gone = sendTo(s, t, 'gy');
           log(s, `${p.name} offre ${def(t).name}${gone ? ' (il Token scompare)' : ''}.`);
         }
@@ -379,6 +395,7 @@
         const target = freeSlot(p.monsters, slot);
         placeOnField(s, c, a.player, 'monster', target);
         p.normalSummonUsed = true;
+        event(s, { type: 'enter', uid: c.uid, id: c.id, player: a.player, how: 'deploy' });
         if (a.set) {
           c.faceUp = false; c.pos = 'def';
           log(s, `${p.name} posiziona un'Entità coperta in Difesa.`);
@@ -404,6 +421,7 @@
           c.faceUp = true; c.pos = a.pos === 'def' ? 'def' : 'atk';
           const what = p.supremaEntries === 1 ? 'Richiama' : `Resuscita (ingresso ${p.supremaEntries}/${RULES.maxSupremaEntries})`;
           log(s, `${p.name} ${what} ${d.name} ${from} nella Zona Suprema.`);
+          event(s, { type: 'enter', uid: c.uid, id: c.id, player: a.player, how: 'call' });
           return;
         }
         const slot = freeSlot(p.monsters, a.slot);
@@ -411,6 +429,7 @@
         c.pos = a.pos === 'def' ? 'def' : 'atk';
         c.faceUp = !(a.faceDown && c.pos === 'def');
         log(s, `${p.name} Richiama ${c.faceUp ? d.name : 'un\'Entità coperta'} ${from} in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
+        event(s, { type: 'enter', uid: c.uid, id: c.id, player: a.player, how: 'call' });
       },
 
       setST(s, a) {
@@ -443,6 +462,7 @@
           c.faceUp = true;
           const extra = d.kind === 'Collasso' ? ' (dalla mano: paga il costo aggiuntivo!)' : '';
           log(s, `${p.name} attiva ${d.name} dalla mano${extra}.`);
+          event(s, { type: 'activate', uid: c.uid, id: c.id, player: a.player, kind: d.kind, fromHand: true });
           return;
         }
         if (c.zone !== 'st' || c.ctrl !== a.player) fail('La carta deve essere nella tua mano o coperta nel tuo campo.');
@@ -451,11 +471,29 @@
         if (!quick && !ownMain) fail('I Sigilli Normali si attivano solo nella tua Fase Principale.');
         c.faceUp = true;
         log(s, `${p.name} attiva ${d.name}.`);
+        event(s, { type: 'activate', uid: c.uid, id: c.id, player: a.player, kind: d.kind, fromHand: false });
       },
 
+      // Annuncia l'effetto di una carta. Con key registra l'uso (per "[1/turno]" e "[1/partita]").
       announce(s, a) {
         const c = card(s, a.uid);
-        log(s, `${s.players[a.player].name} attiva l'effetto di ${def(c).name}.`);
+        log(s, `${s.players[a.player].name} attiva l'effetto di ${def(c).name}${a.text ? `: ${a.text}` : ''}.`);
+        if (a.key) {
+          s.used = s.used || {};
+          s.used[a.scope === 'game' ? `p${a.player}|${c.id}|${a.key}` : `${c.uid}|${a.key}`] = s.turn;
+        }
+      },
+
+      // Effetto continuo su un'Entità (es. "Risonanza 2: le altre Entità guadagnano 300 DEF"): imposta, non somma.
+      aura(s, a) {
+        const c = card(s, a.uid);
+        if (!['monster', 'suprema'].includes(c.zone)) fail('Gli effetti continui valgono solo per le Entità sul campo.');
+        const before = [c.autoAtk || 0, c.autoDef || 0, c.extraAttacks || 0];
+        c.autoAtk = a.atk || 0; c.autoDef = a.def || 0; c.extraAttacks = a.extraAttacks || 0;
+        c.attacked = (c.attackCount || 0) >= maxAttacks(c);
+        if (before.join() !== [c.autoAtk, c.autoDef, c.extraAttacks].join() && c.faceUp) {
+          log(s, `${def(c).name}: ATK ${atkOf(c)} / DEF ${defOf(c)}${c.extraAttacks ? ` · ${maxAttacks(c)} attacchi per turno` : ''} (effetti continui).`);
+        }
       },
 
       changePos(s, a) {
@@ -487,6 +525,11 @@
         const visible = c.faceUp || c.zone === 'gy' || c.zone === 'exile';
         const label = visible || a.to === 'gy' || a.to === 'exile' ? def(c).name : 'una carta';
         const from = c.zone;
+        if (['monster', 'suprema'].includes(from) && isMonsterCard(def(c)) && a.to === 'gy') {
+          // Offerta (es. per Richiamare una Suprema) o distruzione per effetto.
+          if (a.cause === 'offered') event(s, { type: 'offered', uid: c.uid, id: c.id, ctrl: c.ctrl, for: a.for || null });
+          else event(s, { type: 'destroyed', uid: c.uid, id: c.id, ctrl: c.ctrl, cause: 'effect', by: null });
+        }
         const gone = sendTo(s, c, a.to);
         if (from === 'hand' && a.to === 'gy') log(s, `${s.players[a.player].name} manda ${label} dalla mano nelle Rovine.`);
         else log(s, `${label} va ${names[a.to]}${gone ? ' (il Token scompare)' : ''}.`);
@@ -538,7 +581,8 @@
       stat(s, a) {
         const c = card(s, a.uid);
         if (!FIELD.includes(c.zone) || !isMonsterCard(def(c))) fail('Puoi modificare solo Entità sul campo.');
-        c.atkMod += a.atk || 0; c.defMod += a.def || 0;
+        if (a.untilEndOfTurn) { c.turnAtk = (c.turnAtk || 0) + (a.atk || 0); c.turnDef = (c.turnDef || 0) + (a.def || 0); }
+        else { c.atkMod += a.atk || 0; c.defMod += a.def || 0; }
         log(s, `${def(c).name}: ATK ${atkOf(c)} / DEF ${defOf(c)}.`);
       },
 
@@ -558,7 +602,9 @@
         const c = s.cards[uid];
         placeOnField(s, c, a.player, 'monster', slot);
         c.faceUp = true; c.pos = a.pos === 'atk' ? 'atk' : 'def';
-        log(s, `${p.name} Richiama 1 ${d.name} in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
+        if (a.element) c.element = a.element;
+        log(s, `${p.name} Richiama 1 ${d.name}${a.element ? ` (${a.element})` : ''} in ${c.pos === 'atk' ? 'Attacco' : 'Difesa'}.`);
+        event(s, { type: 'enter', uid: c.uid, id: c.id, player: a.player, how: 'token' });
       },
 
       attack(s, a) {
@@ -568,7 +614,7 @@
         if (s.battle) fail('C\'è già un attacco in corso.');
         if (c.ctrl !== a.player || (c.zone !== 'monster' && c.zone !== 'suprema')) fail('Serve una tua Entità sul campo.');
         if (!c.faceUp || c.pos !== 'atk') fail('Attaccano solo le Entità scoperte in Posizione di Attacco.');
-        if (c.attacked) fail('Questa Entità ha già attaccato in questo turno.');
+        if ((c.attackCount || 0) >= maxAttacks(c)) fail('Questa Entità ha già attaccato in questo turno.');
         const foe = other(a.player);
         if (c.zone === 'suprema') {
           if (!a.target) fail('La Suprema non può attaccare direttamente: scegli un\'Entità avversaria come bersaglio.');
@@ -580,10 +626,8 @@
         }
         if (a.target) fail('Gli attacchi delle Entità normali vanno al giocatore: sarà l\'avversario a scegliere se bloccare.');
         log(s, `${def(c).name} attacca ${s.players[foe].name}.`);
-        if (blockOptions(s, foe).all.length === 0) {
-          resolveBattle(s, c, null, false);
-          return;
-        }
+        event(s, { type: 'attack', attacker: c.uid, id: c.id, player: a.player });
+        // Si ferma sempre: anche senza Entità per bloccare, chi difende può rispondere (Fenditure, Collassi…).
         s.battle = { attacker: c.uid, defender: foe };
       },
 

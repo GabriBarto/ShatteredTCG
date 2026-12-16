@@ -16,7 +16,8 @@ window.SHATTERED_DATA = {
    "def": 2500,
    "text": "Richiamo: Non può essere Schierata. Puoi Richiamarla dalla mano nella tua Zona Suprema offrendo almeno 2 Servitori \"Eroe\" con somma dei livelli 10 o più.\n(1) Le altre Entità \"Eroe\" che controlli guadagnano 500 ATK.\n(2) [1/turno, Rapido] Quando un'Entità \"Eroe\" che controlli viene scelta come bersaglio da un effetto di un avversario: puoi pagare 1000 LP; questa carta diventa il nuovo bersaglio.\nResurrezione: Se questa carta è nelle Rovine: puoi offrire 2 Servitori \"Eroe\" con somma dei livelli 8 o più; Richiamala nella tua Zona Suprema.",
    "flavor": "Finché un frammento di cielo resta acceso, lui resta in piedi.",
-   "image": "../output/cards/EROE-001.png?v=f4851f22"
+   "image": "../output/cards/EROE-001.png?v=f4851f22",
+   "auto": false
   },
   "EROE-002": {
    "id": "EROE-002",
@@ -33,7 +34,8 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "(1) [1/turno] Quando questa carta viene Schierata: puoi aggiungere alla tua mano dal Mazzo 1 Entità Suprema \"Eroe\".\n(2) [1/turno] Se questa carta viene offerta per il Richiamo o la Resurrezione di un'Entità Suprema \"Eroe\": peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/EROE-002.png?v=895f3402"
+   "image": "../output/cards/EROE-002.png?v=895f3402",
+   "auto": false
   },
   "EROE-003": {
    "id": "EROE-003",
@@ -50,7 +52,8 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "[1/turno] Quando questa carta entra in campo: puoi aggiungere alla tua mano dal Mazzo 1 Sigillo o Fenditura \"Eroe\".",
    "flavor": "",
-   "image": "../output/cards/EROE-003.png?v=4c49ea53"
+   "image": "../output/cards/EROE-003.png?v=4c49ea53",
+   "auto": false
   },
   "EROE-004": {
    "id": "EROE-004",
@@ -67,7 +70,8 @@ window.SHATTERED_DATA = {
    "def": 2300,
    "text": "(1) Puoi Richiamare questa carta dalla mano offrendo 1 \"Token Cittadino\".\n(2) Quando questa carta blocca: guadagna 500 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/EROE-004.png?v=25242005"
+   "image": "../output/cards/EROE-004.png?v=25242005",
+   "auto": false
   },
   "EROE-005": {
    "id": "EROE-005",
@@ -84,7 +88,8 @@ window.SHATTERED_DATA = {
    "def": 600,
    "text": "[1/turno, Rapido] Durante il turno di un avversario, se un'Entità \"Eroe\" che controlli viene distrutta: puoi Richiamare questa carta dalla mano in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/EROE-005.png?v=e0394fc7"
+   "image": "../output/cards/EROE-005.png?v=e0394fc7",
+   "auto": false
   },
   "EROE-006": {
    "id": "EROE-006",
@@ -101,7 +106,8 @@ window.SHATTERED_DATA = {
    "def": 1700,
    "text": "(1) [1/turno] Se controlli un'Entità Suprema \"Eroe\": puoi Richiamare questa carta dalla mano.\n(2) Quando questa carta distrugge un'Entità in battaglia: guadagni 500 LP.",
    "flavor": "",
-   "image": "../output/cards/EROE-006.png?v=71ba8141"
+   "image": "../output/cards/EROE-006.png?v=71ba8141",
+   "auto": false
   },
   "EROE-007": {
    "id": "EROE-007",
@@ -118,7 +124,8 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "[1/partita] Se la tua Entità Suprema \"Eroe\" viene mandata nel Vuoto: puoi mandare nel Vuoto questa carta e 2 Servitori \"Eroe\" dalle tue Rovine; Richiama quell'Entità Suprema nella tua Zona Suprema. Questo Richiamo conta come Resurrezione.",
    "flavor": "",
-   "image": "../output/cards/EROE-007.png?v=99ff982b"
+   "image": "../output/cards/EROE-007.png?v=99ff982b",
+   "auto": false
   },
   "EROE-008": {
    "id": "EROE-008",
@@ -135,7 +142,8 @@ window.SHATTERED_DATA = {
    "def": 2100,
    "text": "Quando questa carta blocca: l'Entità attaccante perde 500 ATK fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/EROE-008.png?v=9021098e"
+   "image": "../output/cards/EROE-008.png?v=9021098e",
+   "auto": false
   },
   "EROE-009": {
    "id": "EROE-009",
@@ -152,7 +160,8 @@ window.SHATTERED_DATA = {
    "def": 900,
    "text": "[1/turno] Se un avversario controlla più Entità di te: puoi Richiamare questa carta dalla mano.",
    "flavor": "Non chiede grazie. Non le serve.",
-   "image": "../output/cards/EROE-009.png?v=9f5e712f"
+   "image": "../output/cards/EROE-009.png?v=9f5e712f",
+   "auto": false
   },
   "EROE-010": {
    "id": "EROE-010",
@@ -169,7 +178,8 @@ window.SHATTERED_DATA = {
    "def": 1500,
    "text": "[1/turno] Quando questa carta viene Schierata: guarda le prime 3 carte del tuo Mazzo, aggiungine alla tua mano 1 \"Eroe\" e metti le altre in fondo al Mazzo in qualsiasi ordine.",
    "flavor": "",
-   "image": "../output/cards/EROE-010.png?v=2ddbae1f"
+   "image": "../output/cards/EROE-010.png?v=2ddbae1f",
+   "auto": false
   },
   "EROE-011": {
    "id": "EROE-011",
@@ -186,7 +196,8 @@ window.SHATTERED_DATA = {
    "def": 1600,
    "text": "Quando questa carta viene bloccata da un'Entità in Posizione di Difesa: se il suo ATK supera la DEF del bloccante, infligge la differenza come danno.",
    "flavor": "",
-   "image": "../output/cards/EROE-011.png?v=3a420cd5"
+   "image": "../output/cards/EROE-011.png?v=3a420cd5",
+   "auto": false
   },
   "EROE-012": {
    "id": "EROE-012",
@@ -203,7 +214,8 @@ window.SHATTERED_DATA = {
    "def": 300,
    "text": "[1/turno, Rapido] Puoi offrire questa carta; fino alla fine del turno, le Entità \"Eroe\" che controlli non possono essere distrutte da effetti.",
    "flavor": "",
-   "image": "../output/cards/EROE-012.png?v=86b6bb82"
+   "image": "../output/cards/EROE-012.png?v=86b6bb82",
+   "auto": false
   },
   "EROE-013": {
    "id": "EROE-013",
@@ -220,7 +232,8 @@ window.SHATTERED_DATA = {
    "def": 2400,
    "text": "(1) Quando questa carta viene Schierata con un'Offerta che include almeno 1 Token: peschi 1 carta.\n(2) [1/turno] Puoi far tornare in mano 1 Sigillo o Fenditura che un avversario controlla.",
    "flavor": "",
-   "image": "../output/cards/EROE-013.png?v=ea24ba8e"
+   "image": "../output/cards/EROE-013.png?v=ea24ba8e",
+   "auto": false
   },
   "EROE-014": {
    "id": "EROE-014",
@@ -237,7 +250,8 @@ window.SHATTERED_DATA = {
    "def": 2500,
    "text": "Se controlli un'Entità Suprema \"Eroe\", gli avversari non possono scegliere questa carta come bersaglio con effetti.",
    "flavor": "",
-   "image": "../output/cards/EROE-014.png?v=211bd9e3"
+   "image": "../output/cards/EROE-014.png?v=211bd9e3",
+   "auto": false
   },
   "EROE-015": {
    "id": "EROE-015",
@@ -254,7 +268,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano dal Mazzo 1 Servitore \"Eroe\" di Livello 4 o inferiore.",
    "flavor": "",
-   "image": "../output/cards/EROE-015.png?v=7cf0d4b2"
+   "image": "../output/cards/EROE-015.png?v=7cf0d4b2",
+   "auto": false
   },
   "EROE-016": {
    "id": "EROE-016",
@@ -271,7 +286,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fai tornare in mano 1 Entità \"Eroe\" che controlli; poi puoi Richiamare 1 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/EROE-016.png?v=348912c4"
+   "image": "../output/cards/EROE-016.png?v=348912c4",
+   "auto": false
   },
   "EROE-017": {
    "id": "EROE-017",
@@ -288,7 +304,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Mostra 1 Entità Suprema \"Eroe\" dalla tua mano; aggiungi alla tua mano dal Mazzo 1 Servitore \"Eroe\", poi rimescola il tuo Mazzo.",
    "flavor": "",
-   "image": "../output/cards/EROE-017.png?v=ff5fdffb"
+   "image": "../output/cards/EROE-017.png?v=ff5fdffb",
+   "auto": false
   },
   "EROE-018": {
    "id": "EROE-018",
@@ -305,7 +322,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano 1 Servitore \"Eroe\" dalle tue Rovine.",
    "flavor": "",
-   "image": "../output/cards/EROE-018.png?v=e9c1f65b"
+   "image": "../output/cards/EROE-018.png?v=e9c1f65b",
+   "auto": false
   },
   "EROE-019": {
    "id": "EROE-019",
@@ -322,7 +340,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: cambia 1 Entità \"Eroe\" che controlli in Posizione di Difesa; quell'Entità guadagna 1000 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/EROE-019.png?v=5622d271"
+   "image": "../output/cards/EROE-019.png?v=5622d271",
+   "auto": false
   },
   "EROE-020": {
    "id": "EROE-020",
@@ -339,7 +358,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un'Entità \"Eroe\" che controlli viene distrutta in battaglia: paga 1000 LP; fai tornare in mano l'Entità che l'ha distrutta.",
    "flavor": "",
-   "image": "../output/cards/EROE-020.png?v=5392da9c"
+   "image": "../output/cards/EROE-020.png?v=5392da9c",
+   "auto": false
   },
   "EROE-021": {
    "id": "EROE-021",
@@ -356,7 +376,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco e non controlli Entità: Richiama 2 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/EROE-021.png?v=d5632cf5"
+   "image": "../output/cards/EROE-021.png?v=d5632cf5",
+   "auto": false
   },
   "EROE-022": {
    "id": "EROE-022",
@@ -373,7 +394,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: paga 1000 LP (se attivata dalla mano: paga altri 1000 LP).\nQuando un avversario attiva una carta o un effetto che distruggerebbe una o più Entità \"Eroe\" che controlli: nega l'attivazione e distruggi quella carta.",
    "flavor": "",
-   "image": "../output/cards/EROE-022.png?v=14f67277"
+   "image": "../output/cards/EROE-022.png?v=14f67277",
+   "auto": false
   },
   "EROE-T01": {
    "id": "EROE-T01",
@@ -390,7 +412,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutte le Entità in Posizione di Difesa guadagnano 300 DEF.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se quel giocatore controlla meno Entità del suo avversario, Richiama 1 \"Token Cittadino\" (Luce, Livello 1, ATK 0 / DEF 1000) in Posizione di Difesa.",
    "flavor": "Una città strappata al suo mondo, che si rifiuta di cadere.",
-   "image": "../output/cards/EROE-T01.png?v=d2ee2883"
+   "image": "../output/cards/EROE-T01.png?v=d2ee2883",
+   "auto": false
   },
   "EROE-T02": {
    "id": "EROE-T02",
@@ -407,7 +430,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno per giocatore] Quando un'Entità blocca un attacco e non viene distrutta: il suo controllore guadagna 500 LP.",
    "flavor": "Da quassù si vede ogni colpo arrivare. Non tutti si possono fermare.",
-   "image": "../output/cards/EROE-T02.png?v=9a62ecd3"
+   "image": "../output/cards/EROE-T02.png?v=9a62ecd3",
+   "auto": false
   },
   "EROE-TK1": {
    "id": "EROE-TK1",
@@ -424,7 +448,8 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "Questa carta è generata da effetti come \"Metropoli Sospesa\".",
    "flavor": "",
-   "image": "../output/cards/EROE-TK1.png?v=2ecc2088"
+   "image": "../output/cards/EROE-TK1.png?v=2ecc2088",
+   "auto": false
   },
   "CATT-001": {
    "id": "CATT-001",
@@ -441,7 +466,8 @@ window.SHATTERED_DATA = {
    "def": 2200,
    "text": "Richiamo: Non può essere Schierata. Puoi Richiamarla dalla mano nella tua Zona Suprema offrendo almeno 2 Servitori \"Cattivo\" con somma dei livelli 10 o più.\n(1) [1/turno] Puoi attivare 1 Fenditura \"Cattivo\" nel turno in cui l'hai coperta.\n(2) Ogni volta che attivi una Fenditura \"Cattivo\": 1 Entità controllata da un avversario perde 500 ATK fino alla fine del turno.\nResurrezione: Se questa carta è nelle Rovine: puoi offrire 2 Servitori \"Cattivo\" con somma dei livelli 8 o più e mandare nelle Rovine 1 Fenditura coperta che controlli; Richiamala nella tua Zona Suprema.",
    "flavor": "Ogni filo della rete porta a lui.",
-   "image": "../output/cards/CATT-001.png?v=75ac1bd6"
+   "image": "../output/cards/CATT-001.png?v=75ac1bd6",
+   "auto": false
   },
   "CATT-002": {
    "id": "CATT-002",
@@ -458,7 +484,8 @@ window.SHATTERED_DATA = {
    "def": 500,
    "text": "[1/turno] Quando questa carta entra in campo: puoi aggiungere alla tua mano dal Mazzo 1 Entità Suprema \"Cattivo\".",
    "flavor": "",
-   "image": "../output/cards/CATT-002.png?v=2e2abe28"
+   "image": "../output/cards/CATT-002.png?v=2e2abe28",
+   "auto": false
   },
   "CATT-003": {
    "id": "CATT-003",
@@ -475,7 +502,8 @@ window.SHATTERED_DATA = {
    "def": 1200,
    "text": "[1/turno] Quando questa carta viene Schierata: puoi aggiungere alla tua mano 1 Fenditura \"Cattivo\" dalle tue Rovine.",
    "flavor": "",
-   "image": "../output/cards/CATT-003.png?v=681d9a4a"
+   "image": "../output/cards/CATT-003.png?v=681d9a4a",
+   "auto": false
   },
   "CATT-004": {
    "id": "CATT-004",
@@ -492,7 +520,8 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "[1/turno] Puoi pagare 500 LP; aggiungi alla tua mano dal Mazzo 1 Fenditura \"Cattivo\".",
    "flavor": "",
-   "image": "../output/cards/CATT-004.png?v=a5569ab1"
+   "image": "../output/cards/CATT-004.png?v=a5569ab1",
+   "auto": false
   },
   "CATT-005": {
    "id": "CATT-005",
@@ -509,7 +538,8 @@ window.SHATTERED_DATA = {
    "def": 200,
    "text": "[1/turno, Rapido] Quando attivi una Fenditura \"Cattivo\": puoi Richiamare questa carta dalla mano in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/CATT-005.png?v=b3e49e27"
+   "image": "../output/cards/CATT-005.png?v=b3e49e27",
+   "auto": false
   },
   "CATT-006": {
    "id": "CATT-006",
@@ -526,7 +556,8 @@ window.SHATTERED_DATA = {
    "def": 1500,
    "text": "[1/turno] Se nelle tue Rovine ci sono 3 o più Fenditure: puoi Richiamare questa carta dalla mano.",
    "flavor": "",
-   "image": "../output/cards/CATT-006.png?v=5fbe8a0e"
+   "image": "../output/cards/CATT-006.png?v=5fbe8a0e",
+   "auto": false
   },
   "CATT-007": {
    "id": "CATT-007",
@@ -543,7 +574,8 @@ window.SHATTERED_DATA = {
    "def": 1300,
    "text": "[1/partita] Se la tua Entità Suprema \"Cattivo\" viene mandata nel Vuoto: puoi mandare nel Vuoto questa carta e 2 Fenditure \"Cattivo\" dalle tue Rovine; Richiama quell'Entità Suprema nella tua Zona Suprema. Questo Richiamo conta come Resurrezione.",
    "flavor": "",
-   "image": "../output/cards/CATT-007.png?v=73ec6a71"
+   "image": "../output/cards/CATT-007.png?v=73ec6a71",
+   "auto": false
   },
   "CATT-008": {
    "id": "CATT-008",
@@ -560,7 +592,8 @@ window.SHATTERED_DATA = {
    "def": 600,
    "text": "Nessun effetto.",
    "flavor": "Non ha piani. Ha solo fame.",
-   "image": "../output/cards/CATT-008.png?v=4f29b9af"
+   "image": "../output/cards/CATT-008.png?v=4f29b9af",
+   "auto": false
   },
   "CATT-009": {
    "id": "CATT-009",
@@ -577,7 +610,8 @@ window.SHATTERED_DATA = {
    "def": 1200,
    "text": "Quando questa carta viene bloccata: l'Entità bloccante perde 600 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/CATT-009.png?v=c4067ded"
+   "image": "../output/cards/CATT-009.png?v=c4067ded",
+   "auto": false
   },
   "CATT-010": {
    "id": "CATT-010",
@@ -594,7 +628,8 @@ window.SHATTERED_DATA = {
    "def": 1600,
    "text": "(1) Questa carta è considerata anche un'Entità \"Eroe\".\n(2) [1/turno] Quando questa carta viene scoperta: puoi aggiungere alla tua mano 1 Fenditura \"Cattivo\" dalle tue Rovine.",
    "flavor": "Il sorriso più luminoso nasconde i denti più affilati.",
-   "image": "../output/cards/CATT-010.png?v=65898c43"
+   "image": "../output/cards/CATT-010.png?v=65898c43",
+   "auto": false
   },
   "CATT-011": {
    "id": "CATT-011",
@@ -611,7 +646,8 @@ window.SHATTERED_DATA = {
    "def": 2200,
    "text": "Quando questa carta entra in campo: puoi mandare nel Vuoto fino a 2 carte dalle Rovine di un avversario.",
    "flavor": "",
-   "image": "../output/cards/CATT-011.png?v=00d67504"
+   "image": "../output/cards/CATT-011.png?v=00d67504",
+   "auto": false
   },
   "CATT-012": {
    "id": "CATT-012",
@@ -628,7 +664,8 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "Ogni volta che una Fenditura \"Cattivo\" si risolve: questa carta guadagna 300 ATK (massimo +900).",
    "flavor": "",
-   "image": "../output/cards/CATT-012.png?v=3d05d58a"
+   "image": "../output/cards/CATT-012.png?v=3d05d58a",
+   "auto": false
   },
   "CATT-013": {
    "id": "CATT-013",
@@ -645,7 +682,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano dal Mazzo 1 Fenditura \"Cattivo\", poi scarta 1 carta.",
    "flavor": "",
-   "image": "../output/cards/CATT-013.png?v=48688363"
+   "image": "../output/cards/CATT-013.png?v=48688363",
+   "auto": false
   },
   "CATT-014": {
    "id": "CATT-014",
@@ -662,7 +700,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fino alla fine del turno, le carte coperte che controlli non possono essere distrutte né fatte tornare in mano da effetti.",
    "flavor": "",
-   "image": "../output/cards/CATT-014.png?v=9b94a301"
+   "image": "../output/cards/CATT-014.png?v=9b94a301",
+   "auto": false
   },
   "CATT-015": {
    "id": "CATT-015",
@@ -679,7 +718,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario porta in campo un'Entità: quell'Entità non può attaccare né bloccare fino alla fine del prossimo turno.",
    "flavor": "",
-   "image": "../output/cards/CATT-015.png?v=adb7a9ea"
+   "image": "../output/cards/CATT-015.png?v=adb7a9ea",
+   "auto": false
   },
   "CATT-016": {
    "id": "CATT-016",
@@ -696,7 +736,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Se un avversario controlla un Token: prendi il controllo di quel Token fino alla fine del turno. Puoi offrirlo.",
    "flavor": "",
-   "image": "../output/cards/CATT-016.png?v=257b9021"
+   "image": "../output/cards/CATT-016.png?v=257b9021",
+   "auto": false
   },
   "CATT-017": {
    "id": "CATT-017",
@@ -713,7 +754,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un'Entità di un avversario blocca: distruggi quell'Entità dopo il calcolo dei danni.",
    "flavor": "",
-   "image": "../output/cards/CATT-017.png?v=5e083447"
+   "image": "../output/cards/CATT-017.png?v=5e083447",
+   "auto": false
   },
   "CATT-018": {
    "id": "CATT-018",
@@ -730,7 +772,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario Richiama un'Entità con 2000 o più ATK (non un'Entità Suprema): paga 1000 LP; metti quell'Entità in fondo al Mazzo del suo proprietario.",
    "flavor": "",
-   "image": "../output/cards/CATT-018.png?v=4bd1cd14"
+   "image": "../output/cards/CATT-018.png?v=4bd1cd14",
+   "auto": false
   },
   "CATT-019": {
    "id": "CATT-019",
@@ -747,7 +790,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: infliggi a quell'avversario danno pari alla metà dell'ATK dell'Entità attaccante.",
    "flavor": "",
-   "image": "../output/cards/CATT-019.png?v=226be77e"
+   "image": "../output/cards/CATT-019.png?v=226be77e",
+   "auto": false
   },
   "CATT-020": {
    "id": "CATT-020",
@@ -764,7 +808,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario attiva un Sigillo: quell'avversario scarta 1 carta a caso.",
    "flavor": "",
-   "image": "../output/cards/CATT-020.png?v=fe2298b3"
+   "image": "../output/cards/CATT-020.png?v=fe2298b3",
+   "auto": false
   },
   "CATT-021": {
    "id": "CATT-021",
@@ -781,7 +826,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un'Entità \"Cattivo\" che controlli viene distrutta: Richiama dalle tue Rovine 1 Servitore \"Cattivo\" di Livello 4 o inferiore.",
    "flavor": "",
-   "image": "../output/cards/CATT-021.png?v=a5a33ce8"
+   "image": "../output/cards/CATT-021.png?v=a5a33ce8",
+   "auto": false
   },
   "CATT-022": {
    "id": "CATT-022",
@@ -798,7 +844,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: paga 1000 LP (se attivata dalla mano: paga altri 1000 LP).\nQuando un avversario attiva una Fenditura o un Collasso: nega l'attivazione; poi puoi coprire quella carta nel tuo campo.",
    "flavor": "",
-   "image": "../output/cards/CATT-022.png?v=75c097a8"
+   "image": "../output/cards/CATT-022.png?v=75c097a8",
+   "auto": false
   },
   "CATT-T01": {
    "id": "CATT-T01",
@@ -815,7 +862,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Ogni giocatore può attivare una Fenditura nello stesso turno in cui l'ha coperta, pagando 500 LP.",
    "flavor": "Nessuno evade. Al massimo, cambia cella.",
-   "image": "../output/cards/CATT-T01.png?v=55386e23"
+   "image": "../output/cards/CATT-T01.png?v=55386e23",
+   "auto": false
   },
   "CATT-T02": {
    "id": "CATT-T02",
@@ -832,7 +880,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) I Token non possono bloccare.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se nelle sue Rovine ci sono 2 o più Fenditure, Richiama 1 \"Token Larva\" (Oscurità, Livello 2, ATK 500 / DEF 0).",
    "flavor": "",
-   "image": "../output/cards/CATT-T02.png?v=3a90bb05"
+   "image": "../output/cards/CATT-T02.png?v=3a90bb05",
+   "auto": false
   },
   "CATT-TK1": {
    "id": "CATT-TK1",
@@ -849,7 +898,8 @@ window.SHATTERED_DATA = {
    "def": 0,
    "text": "Questa carta è generata da effetti come \"Pianeta Alveare\".",
    "flavor": "",
-   "image": "../output/cards/CATT-TK1.png?v=d48778fb"
+   "image": "../output/cards/CATT-TK1.png?v=d48778fb",
+   "auto": false
   },
   "GEN-T01": {
    "id": "GEN-T01",
@@ -866,7 +916,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) [1/turno] Nella Fase di Preparazione di ogni giocatore: quel giocatore può mettere in fondo al Mazzo 1 carta dalla mano; se lo fa, pesca 1 carta.\n(2) Ogni volta che un giocatore Richiama un'Entità dalle Rovine, paga 300 LP.",
    "flavor": "Tutte le strade si incrociano qui. Nessuna torna indietro gratis.",
-   "image": "../output/cards/GEN-T01.png?v=9c13cff5"
+   "image": "../output/cards/GEN-T01.png?v=9c13cff5",
+   "auto": false
   },
   "GEN-T02": {
    "id": "GEN-T02",
@@ -883,7 +934,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Le Entità di Livello 7 o superiore guadagnano 300 ATK.\n(2) [1/turno per giocatore] Ogni giocatore può Schierare 1 Entità di Livello 5 o 6 senza Offerte; il suo ATK è dimezzato fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/GEN-T02.png?v=23904004"
+   "image": "../output/cards/GEN-T02.png?v=23904004",
+   "auto": false
   },
   "GEN-T03": {
    "id": "GEN-T03",
@@ -900,7 +952,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutte le Entità di Luce e di Oscurità guadagnano 200 ATK.\n(2) Quando un'Entità Suprema viene distrutta: il suo controllore pesca 1 carta.",
    "flavor": "Dove la luce e l'ombra si toccano, il Multiverso trattiene il fiato.",
-   "image": "../output/cards/GEN-T03.png?v=daec70ba"
+   "image": "../output/cards/GEN-T03.png?v=daec70ba",
+   "auto": true
   },
   "ELEM-001": {
    "id": "ELEM-001",
@@ -917,7 +970,8 @@ window.SHATTERED_DATA = {
    "def": 2800,
    "text": "Richiamo: Non può essere Schierata. Puoi Richiamarla dalla mano nella tua Zona Suprema offrendo almeno 2 Servitori \"Elementale\" di almeno 3 elementi diversi, con somma dei livelli 10 o più.\n(1) Questa carta è di tutti gli elementi, ma per la Risonanza conta come 1 solo elemento.\n(2) Guadagna 200 ATK per ogni elemento diverso tra le Entità nelle tue Rovine.\nResurrezione: Se questa carta è nelle Rovine: puoi offrire 2 Servitori \"Elementale\" di elementi diversi con somma dei livelli 8 o più; Richiamala nella tua Zona Suprema.",
    "flavor": "Sei voci, un solo respiro.",
-   "image": "../output/cards/ELEM-001.png?v=19d6e1ea"
+   "image": "../output/cards/ELEM-001.png?v=19d6e1ea",
+   "auto": true
   },
   "ELEM-002": {
    "id": "ELEM-002",
@@ -934,7 +988,8 @@ window.SHATTERED_DATA = {
    "def": 800,
    "text": "[1/turno] Quando questa carta entra in campo: infliggi 300 danni a un avversario (600 se hai Risonanza 3 o più).",
    "flavor": "",
-   "image": "../output/cards/ELEM-002.png?v=cb336b8c"
+   "image": "../output/cards/ELEM-002.png?v=cb336b8c",
+   "auto": true
   },
   "ELEM-003": {
    "id": "ELEM-003",
@@ -951,7 +1006,8 @@ window.SHATTERED_DATA = {
    "def": 1400,
    "text": "[1/turno] Quando questa carta entra in campo: puoi aggiungere alla tua mano dal Mazzo 1 Entità Suprema \"Elementale\".",
    "flavor": "",
-   "image": "../output/cards/ELEM-003.png?v=cd8e7c69"
+   "image": "../output/cards/ELEM-003.png?v=cd8e7c69",
+   "auto": true
   },
   "ELEM-004": {
    "id": "ELEM-004",
@@ -968,7 +1024,8 @@ window.SHATTERED_DATA = {
    "def": 1900,
    "text": "[1/turno] Quando questa carta viene Schierata: puoi Richiamare dalla mano 1 Servitore \"Elementale\" di Livello 3 o inferiore e di un elemento diverso.",
    "flavor": "",
-   "image": "../output/cards/ELEM-004.png?v=72b82da8"
+   "image": "../output/cards/ELEM-004.png?v=72b82da8",
+   "auto": true
   },
   "ELEM-005": {
    "id": "ELEM-005",
@@ -985,7 +1042,8 @@ window.SHATTERED_DATA = {
    "def": 500,
    "text": "[1/turno, Rapido] Quando un'Entità avversaria dichiara un attacco: puoi Richiamare questa carta dalla mano in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/ELEM-005.png?v=a5083d30"
+   "image": "../output/cards/ELEM-005.png?v=a5083d30",
+   "auto": true
   },
   "ELEM-006": {
    "id": "ELEM-006",
@@ -1002,7 +1060,8 @@ window.SHATTERED_DATA = {
    "def": 300,
    "text": "(1) [1/turno] Se controlli un'Entità \"Elementale\": puoi Richiamare questa carta dalla mano.\n(2) Se questa carta viene offerta per un'Entità Suprema \"Elementale\": guadagni 1000 LP.",
    "flavor": "",
-   "image": "../output/cards/ELEM-006.png?v=abfc2f9b"
+   "image": "../output/cards/ELEM-006.png?v=abfc2f9b",
+   "auto": true
   },
   "ELEM-007": {
    "id": "ELEM-007",
@@ -1019,7 +1078,8 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "[1/partita] Se la tua Entità Suprema \"Elementale\" viene mandata nel Vuoto: puoi mandare nel Vuoto questa carta e 2 Servitori \"Elementale\" di elementi diversi dalle tue Rovine; Richiama quell'Entità Suprema nella tua Zona Suprema. Questo Richiamo conta come Resurrezione.",
    "flavor": "",
-   "image": "../output/cards/ELEM-007.png?v=6e3e6c7c"
+   "image": "../output/cards/ELEM-007.png?v=6e3e6c7c",
+   "auto": false
   },
   "ELEM-008": {
    "id": "ELEM-008",
@@ -1036,7 +1096,8 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "(1) Quando questa carta distrugge un'Entità in battaglia: infliggi 500 danni a un avversario.\n(2) [1/partita] Se questa carta è nelle Rovine e hai Risonanza 3 o più: puoi Richiamarla.",
    "flavor": "",
-   "image": "../output/cards/ELEM-008.png?v=b71f725a"
+   "image": "../output/cards/ELEM-008.png?v=b71f725a",
+   "auto": true
   },
   "ELEM-009": {
    "id": "ELEM-009",
@@ -1053,7 +1114,8 @@ window.SHATTERED_DATA = {
    "def": 2400,
    "text": "Quando questa carta entra in campo: puoi far tornare in mano 1 Sigillo o 1 Fenditura controllati da un avversario.",
    "flavor": "",
-   "image": "../output/cards/ELEM-009.png?v=ff83333c"
+   "image": "../output/cards/ELEM-009.png?v=ff83333c",
+   "auto": true
   },
   "ELEM-010": {
    "id": "ELEM-010",
@@ -1070,7 +1132,8 @@ window.SHATTERED_DATA = {
    "def": 2600,
    "text": "Risonanza 2: le altre Entità \"Elementale\" che controlli guadagnano 300 DEF.",
    "flavor": "",
-   "image": "../output/cards/ELEM-010.png?v=37a91368"
+   "image": "../output/cards/ELEM-010.png?v=37a91368",
+   "auto": true
   },
   "ELEM-011": {
    "id": "ELEM-011",
@@ -1087,7 +1150,8 @@ window.SHATTERED_DATA = {
    "def": 1300,
    "text": "Risonanza 3: questa carta può attaccare 2 volte per turno.",
    "flavor": "",
-   "image": "../output/cards/ELEM-011.png?v=15ce5e87"
+   "image": "../output/cards/ELEM-011.png?v=15ce5e87",
+   "auto": true
   },
   "ELEM-012": {
    "id": "ELEM-012",
@@ -1104,7 +1168,8 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "Quando questa carta entra in campo: guadagni 300 LP per ogni punto della tua Risonanza.",
    "flavor": "",
-   "image": "../output/cards/ELEM-012.png?v=02d28d42"
+   "image": "../output/cards/ELEM-012.png?v=02d28d42",
+   "auto": true
   },
   "ELEM-013": {
    "id": "ELEM-013",
@@ -1121,7 +1186,8 @@ window.SHATTERED_DATA = {
    "def": 1500,
    "text": "(1) [1/turno] Puoi mandare nel Vuoto 1 carta dalle Rovine di un avversario.\n(2) Risonanza 4: questa carta guadagna 500 ATK.",
    "flavor": "",
-   "image": "../output/cards/ELEM-013.png?v=248d63fb"
+   "image": "../output/cards/ELEM-013.png?v=248d63fb",
+   "auto": true
   },
   "ELEM-014": {
    "id": "ELEM-014",
@@ -1138,7 +1204,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano dal Mazzo 1 Servitore \"Elementale\" di un elemento che non controlli.",
    "flavor": "",
-   "image": "../output/cards/ELEM-014.png?v=4856e7ff"
+   "image": "../output/cards/ELEM-014.png?v=4856e7ff",
+   "auto": true
   },
   "ELEM-015": {
    "id": "ELEM-015",
@@ -1155,7 +1222,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Risonanza 2: distruggi 1 Entità controllata da un avversario con ATK pari o inferiore a 600 × la tua Risonanza.",
    "flavor": "",
-   "image": "../output/cards/ELEM-015.png?v=470cb6fa"
+   "image": "../output/cards/ELEM-015.png?v=470cb6fa",
+   "auto": true
   },
   "ELEM-016": {
    "id": "ELEM-016",
@@ -1172,7 +1240,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Aggiungi alla tua mano 1 Servitore \"Elementale\" dalle tue Rovine; se hai Risonanza 4 o più, peschi anche 1 carta.",
    "flavor": "",
-   "image": "../output/cards/ELEM-016.png?v=b9b399e1"
+   "image": "../output/cards/ELEM-016.png?v=b9b399e1",
+   "auto": true
   },
   "ELEM-017": {
    "id": "ELEM-017",
@@ -1189,7 +1258,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Rimescola nel tuo Mazzo fino a 3 Entità \"Elementale\" dalle tue Rovine, poi peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/ELEM-017.png?v=b75b5242"
+   "image": "../output/cards/ELEM-017.png?v=b75b5242",
+   "auto": true
   },
   "ELEM-018": {
    "id": "ELEM-018",
@@ -1206,7 +1276,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fino alla fine del turno, 1 Entità \"Elementale\" che controlli diventa dell'elemento che scegli.",
    "flavor": "",
-   "image": "../output/cards/ELEM-018.png?v=27917793"
+   "image": "../output/cards/ELEM-018.png?v=27917793",
+   "auto": false
   },
   "ELEM-019": {
    "id": "ELEM-019",
@@ -1223,7 +1294,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: l'Entità attaccante perde 300 ATK per ogni punto della tua Risonanza fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/ELEM-019.png?v=2568b024"
+   "image": "../output/cards/ELEM-019.png?v=2568b024",
+   "auto": true
   },
   "ELEM-020": {
    "id": "ELEM-020",
@@ -1240,7 +1312,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario porta in campo un'Entità: manda nelle Rovine 1 Entità \"Elementale\" che controlli; fai tornare in mano quell'Entità.",
    "flavor": "",
-   "image": "../output/cards/ELEM-020.png?v=698b1786"
+   "image": "../output/cards/ELEM-020.png?v=698b1786",
+   "auto": true
   },
   "ELEM-021": {
    "id": "ELEM-021",
@@ -1257,7 +1330,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un'Entità \"Elementale\" che controlli viene distrutta: infliggi a un avversario 300 danni per ogni elemento diverso tra le Entità nelle tue Rovine.",
    "flavor": "",
-   "image": "../output/cards/ELEM-021.png?v=e6a1a9ba"
+   "image": "../output/cards/ELEM-021.png?v=e6a1a9ba",
+   "auto": true
   },
   "ELEM-022": {
    "id": "ELEM-022",
@@ -1274,7 +1348,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: manda nelle Rovine 1 Entità \"Elementale\" che controlli (se attivata dalla mano: paga anche 1000 LP).\nQuando un avversario attiva un Sigillo: nega l'attivazione e distruggi quella carta.",
    "flavor": "",
-   "image": "../output/cards/ELEM-022.png?v=1fb2c4ba"
+   "image": "../output/cards/ELEM-022.png?v=1fb2c4ba",
+   "auto": true
   },
   "ELEM-T01": {
    "id": "ELEM-T01",
@@ -1291,7 +1366,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) [1/turno] Ogni giocatore può cambiare l'elemento di 1 Entità che controlla fino alla fine del turno.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se ha Risonanza 2 o più, Richiama 1 \"Token Scintilla\" (Livello 1, ATK 0 / DEF 0, dell'elemento che dichiara) in Posizione di Difesa.",
    "flavor": "Qui il vento cambia direzione sei volte al minuto.",
-   "image": "../output/cards/ELEM-T01.png?v=f59e69a2"
+   "image": "../output/cards/ELEM-T01.png?v=f59e69a2",
+   "auto": true
   },
   "ELEM-T02": {
    "id": "ELEM-T02",
@@ -1308,7 +1384,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutte le Entità di Fuoco e di Acqua guadagnano 300 ATK.\n(2) Ogni volta che un'Entità viene distrutta in battaglia, il suo controllore subisce 200 danni.",
    "flavor": "",
-   "image": "../output/cards/ELEM-T02.png?v=2ad2a486"
+   "image": "../output/cards/ELEM-T02.png?v=2ad2a486",
+   "auto": true
   },
   "ELEM-TK1": {
    "id": "ELEM-TK1",
@@ -1325,7 +1402,8 @@ window.SHATTERED_DATA = {
    "def": 0,
    "text": "Questa carta è generata da effetti come \"Santuario dei Sei Venti\". Il suo elemento è quello dichiarato quando entra in campo.",
    "flavor": "",
-   "image": "../output/cards/ELEM-TK1.png?v=95deb55a"
+   "image": "../output/cards/ELEM-TK1.png?v=95deb55a",
+   "auto": false
   },
   "GEN-001": {
    "id": "GEN-001",
@@ -1342,7 +1420,8 @@ window.SHATTERED_DATA = {
    "def": 1100,
    "text": "Se non controlli un'Entità Suprema, questa carta guadagna 300 ATK.",
    "flavor": "Nessun padrone. Solo un prezzo.",
-   "image": "../output/cards/GEN-001.png?v=74da3d8d"
+   "image": "../output/cards/GEN-001.png?v=74da3d8d",
+   "auto": false
   },
   "GEN-002": {
    "id": "GEN-002",
@@ -1359,7 +1438,8 @@ window.SHATTERED_DATA = {
    "def": 1300,
    "text": "[1/turno] Quando questa carta entra in campo: guarda la prima carta del tuo Mazzo; puoi metterla in fondo al Mazzo.",
    "flavor": "",
-   "image": "../output/cards/GEN-002.png?v=090f80b7"
+   "image": "../output/cards/GEN-002.png?v=090f80b7",
+   "auto": false
   },
   "GEN-003": {
    "id": "GEN-003",
@@ -1376,7 +1456,8 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "Se un avversario controlla almeno 2 Entità più di te, puoi Richiamare questa carta dalla mano.",
    "flavor": "",
-   "image": "../output/cards/GEN-003.png?v=3e5efbb1"
+   "image": "../output/cards/GEN-003.png?v=3e5efbb1",
+   "auto": false
   },
   "GEN-004": {
    "id": "GEN-004",
@@ -1393,7 +1474,8 @@ window.SHATTERED_DATA = {
    "def": 600,
    "text": "Per le Offerte di un'Entità Suprema, questa carta conta come Servitore di qualsiasi archetipo.",
    "flavor": "",
-   "image": "../output/cards/GEN-004.png?v=1dd04ec1"
+   "image": "../output/cards/GEN-004.png?v=1dd04ec1",
+   "auto": false
   },
   "GEN-005": {
    "id": "GEN-005",
@@ -1410,7 +1492,8 @@ window.SHATTERED_DATA = {
    "def": 2200,
    "text": "Nessun effetto.",
    "flavor": "È passata da un frammento all'altro. Non ha ancora smesso di avere fame.",
-   "image": "../output/cards/GEN-005.png?v=05223b85"
+   "image": "../output/cards/GEN-005.png?v=05223b85",
+   "auto": false
   },
   "GEN-006": {
    "id": "GEN-006",
@@ -1427,7 +1510,8 @@ window.SHATTERED_DATA = {
    "def": 2000,
    "text": "Quando questa carta blocca: guadagni 500 LP.",
    "flavor": "",
-   "image": "../output/cards/GEN-006.png?v=a6765f28"
+   "image": "../output/cards/GEN-006.png?v=a6765f28",
+   "auto": false
   },
   "GEN-007": {
    "id": "GEN-007",
@@ -1444,7 +1528,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Peschi 2 carte, poi scarti 1 carta.",
    "flavor": "",
-   "image": "../output/cards/GEN-007.png?v=4f4c4b35"
+   "image": "../output/cards/GEN-007.png?v=4f4c4b35",
+   "auto": false
   },
   "GEN-008": {
    "id": "GEN-008",
@@ -1461,7 +1546,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Manda nel Vuoto fino a 2 carte dalle Rovine di un avversario.",
    "flavor": "",
-   "image": "../output/cards/GEN-008.png?v=dc0528e8"
+   "image": "../output/cards/GEN-008.png?v=dc0528e8",
+   "auto": false
   },
   "GEN-009": {
    "id": "GEN-009",
@@ -1478,7 +1564,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Distruggi fino a 2 Sigilli o Fenditure sul campo.",
    "flavor": "",
-   "image": "../output/cards/GEN-009.png?v=cb3f09b4"
+   "image": "../output/cards/GEN-009.png?v=cb3f09b4",
+   "auto": false
   },
   "GEN-010": {
    "id": "GEN-010",
@@ -1495,7 +1582,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Richiama dalle tue Rovine 1 Entità di Livello 4 o inferiore (non un'Entità Suprema) in Posizione di Difesa.",
    "flavor": "",
-   "image": "../output/cards/GEN-010.png?v=b1a224a5"
+   "image": "../output/cards/GEN-010.png?v=b1a224a5",
+   "auto": false
   },
   "GEN-011": {
    "id": "GEN-011",
@@ -1512,7 +1600,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "1 Entità che controlli guadagna 500 ATK e 500 DEF fino alla fine del turno.",
    "flavor": "",
-   "image": "../output/cards/GEN-011.png?v=d4455326"
+   "image": "../output/cards/GEN-011.png?v=d4455326",
+   "auto": false
   },
   "GEN-012": {
    "id": "GEN-012",
@@ -1529,7 +1618,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario dichiara un attacco: paga 1000 LP; termina la Fase di Battaglia.",
    "flavor": "",
-   "image": "../output/cards/GEN-012.png?v=b5bfbeff"
+   "image": "../output/cards/GEN-012.png?v=b5bfbeff",
+   "auto": false
   },
   "GEN-013": {
    "id": "GEN-013",
@@ -1546,7 +1636,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un'Entità che controlli viene distrutta in battaglia: peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/GEN-013.png?v=d48d9153"
+   "image": "../output/cards/GEN-013.png?v=d48d9153",
+   "auto": false
   },
   "GEN-014": {
    "id": "GEN-014",
@@ -1563,7 +1654,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Scegli 1 Entità controllata da un avversario: finché questa carta resta sul campo, quell'Entità non può attaccare né cambiare posizione.",
    "flavor": "",
-   "image": "../output/cards/GEN-014.png?v=08ddddfe"
+   "image": "../output/cards/GEN-014.png?v=08ddddfe",
+   "auto": false
   },
   "GEN-015": {
    "id": "GEN-015",
@@ -1580,7 +1672,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Costo: scarta 1 carta (se attivata dalla mano: paga anche 1000 LP).\nQuando un avversario porta in campo un'Entità (non un'Entità Suprema): annulla il suo ingresso e distruggi quell'Entità.",
    "flavor": "",
-   "image": "../output/cards/GEN-015.png?v=7b16b41e"
+   "image": "../output/cards/GEN-015.png?v=7b16b41e",
+   "auto": false
   },
   "GEN-016": {
    "id": "GEN-016",
@@ -1597,7 +1690,8 @@ window.SHATTERED_DATA = {
    "def": 1000,
    "text": "Quando questa carta entra in campo: scegli un elemento; finché resta sul campo, questa carta è di quell'elemento.",
    "flavor": "",
-   "image": "../output/cards/GEN-016.png?v=851f64ed"
+   "image": "../output/cards/GEN-016.png?v=851f64ed",
+   "auto": false
   },
   "GEN-017": {
    "id": "GEN-017",
@@ -1614,7 +1708,8 @@ window.SHATTERED_DATA = {
    "def": 1800,
    "text": "Le altre Entità in Posizione di Difesa che controlli guadagnano 200 DEF.",
    "flavor": "",
-   "image": "../output/cards/GEN-017.png?v=bfa6d1c8"
+   "image": "../output/cards/GEN-017.png?v=bfa6d1c8",
+   "auto": false
   },
   "GEN-018": {
    "id": "GEN-018",
@@ -1631,7 +1726,8 @@ window.SHATTERED_DATA = {
    "def": 1400,
    "text": "[1/partita] Puoi dichiarare un archetipo: questa carta è considerata anche di quell'archetipo.",
    "flavor": "",
-   "image": "../output/cards/GEN-018.png?v=b55fdea5"
+   "image": "../output/cards/GEN-018.png?v=b55fdea5",
+   "auto": false
   },
   "GEN-019": {
    "id": "GEN-019",
@@ -1648,7 +1744,8 @@ window.SHATTERED_DATA = {
    "def": 0,
    "text": "Se questa carta va nelle Rovine: peschi 1 carta.",
    "flavor": "",
-   "image": "../output/cards/GEN-019.png?v=d616ff1b"
+   "image": "../output/cards/GEN-019.png?v=d616ff1b",
+   "auto": false
   },
   "GEN-020": {
    "id": "GEN-020",
@@ -1665,7 +1762,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Ogni giocatore rimescola la propria mano nel Mazzo e pesca lo stesso numero di carte.",
    "flavor": "",
-   "image": "../output/cards/GEN-020.png?v=7ec28926"
+   "image": "../output/cards/GEN-020.png?v=7ec28926",
+   "auto": false
   },
   "GEN-021": {
    "id": "GEN-021",
@@ -1682,7 +1780,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Fai tornare in mano 1 Entità sul campo (non un'Entità Suprema).",
    "flavor": "",
-   "image": "../output/cards/GEN-021.png?v=91b52f30"
+   "image": "../output/cards/GEN-021.png?v=91b52f30",
+   "auto": false
   },
   "GEN-022": {
    "id": "GEN-022",
@@ -1699,7 +1798,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "Quando un avversario Richiama un'Entità dalle Rovine: paga 1500 LP; manda nel Vuoto quell'Entità.",
    "flavor": "",
-   "image": "../output/cards/GEN-022.png?v=506cf909"
+   "image": "../output/cards/GEN-022.png?v=506cf909",
+   "auto": false
   },
   "GEN-023": {
    "id": "GEN-023",
@@ -1716,7 +1816,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "[1/turno] Se non hai portato in campo un'Entità Suprema in questa partita e non ne hai una in mano: peschi 2 carte.",
    "flavor": "Nessuno mi ha mandato. Per questo nessuno mi fermerà.",
-   "image": "../output/cards/GEN-023.png?v=982114e5"
+   "image": "../output/cards/GEN-023.png?v=982114e5",
+   "auto": false
   },
   "GEN-T04": {
    "id": "GEN-T04",
@@ -1733,7 +1834,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Il limite di carte in mano è 5 invece di 7.\n(2) [1/turno] Nella Fase di Preparazione di ogni giocatore: se ha 3 carte o meno in mano, pesca 1 carta.",
    "flavor": "Ogni libro racconta un mondo che non esiste più.",
-   "image": "../output/cards/GEN-T04.png?v=aaf6509f"
+   "image": "../output/cards/GEN-T04.png?v=aaf6509f",
+   "auto": false
   },
   "GEN-T05": {
    "id": "GEN-T05",
@@ -1750,7 +1852,8 @@ window.SHATTERED_DATA = {
    "def": null,
    "text": "(1) Tutte le Entità in Posizione di Attacco guadagnano 300 ATK.\n(2) Quando un'Entità distrugge un'Entità in battaglia: il controllore dell'Entità distrutta subisce 300 danni.",
    "flavor": "",
-   "image": "../output/cards/GEN-T05.png?v=252fe174"
+   "image": "../output/cards/GEN-T05.png?v=252fe174",
+   "auto": false
   },
   "GEN-024": {
    "id": "GEN-024",
@@ -1767,7 +1870,8 @@ window.SHATTERED_DATA = {
    "def": 2600,
    "text": "Richiamo: Non può essere Schierata. Puoi Richiamarla dalla mano nella tua Zona Suprema offrendo almeno 2 Servitori di qualsiasi archetipo, con somma dei livelli 10 o più.\n(1) Finché controlli questa carta, puoi usare 2 volte per turno gli effetti [1/turno] del Territorio.\n(2) [1/partita] Quando questa carta lascia il campo: puoi sostituire il Territorio con uno qualsiasi dei Territori a lato del campo.\nResurrezione: Se questa carta è nelle Rovine: puoi pagare 1000 LP e offrire 2 Servitori con somma dei livelli 8 o più; Richiamala nella tua Zona Suprema.",
    "flavor": "Il suo mondo è finito. Ogni frammento è il suo regno.",
-   "image": "../output/cards/GEN-024.png?v=b0f687ea"
+   "image": "../output/cards/GEN-024.png?v=b0f687ea",
+   "auto": false
   }
  },
  "decks": {

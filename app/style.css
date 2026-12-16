@@ -173,3 +173,5 @@ textarea { font: inherit; background: var(--panel-2); color: var(--text); border
 
 /* CPU: la carta su cui sta per agire */
 .card.cpu-focus { outline: 3px solid #ff9f43; outline-offset: 2px; box-shadow: 0 0 18px rgba(255, 159, 67, .7); }
+button.pulse { animation: pulse-btn 1.2s infinite; }
+@keyframes pulse-btn { 50% { box-shadow: 0 0 0 4px rgba(201, 162, 39, .35); } }

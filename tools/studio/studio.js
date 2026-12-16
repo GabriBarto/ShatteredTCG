@@ -147,7 +147,7 @@
     $('#items').innerHTML = list.map((c) => `
       <div class="item ${c.id === S.card.id ? 'current' : ''}" data-id="${esc(c.id)}">
         <img src="${imgUrl(c.id)}" loading="lazy" alt="">
-        <div><div class="name">${esc(c.nome)}</div><div class="id">${esc(c.id)} · ${esc(c.tipo_carta)} · ${esc(c.espansione)}</div></div>
+        <div><div class="name">${esc(c.nome)}${c.auto === 'ok' ? ' <span title="Effetto automatico (CPU)">⚙</span>' : c.auto === 'cambiato' ? ' <span title="Effetto automatico da aggiornare">⚠</span>' : ''}</div><div class="id">${esc(c.id)} · ${esc(c.tipo_carta)} · ${esc(c.espansione)}</div></div>
       </div>`).join('') || '<div class="note">Nessuna carta.</div>';
     $('#items').onclick = (e) => {
       const it = e.target.closest('.item');
@@ -178,6 +178,8 @@
     $('#card-form').innerHTML = `
       <div class="row"><h2 class="grow" style="margin:0">${c ? `${esc(c.nome)} <span class="note">${esc(c.id)}</span>` : 'Nuova carta'}</h2></div>
       <p class="note">${c ? 'L\'id non cambia: i mazzi restano collegati anche se cambi nome.' : 'L\'id viene assegnato al salvataggio, in base all\'archetipo (es. EROE-023).'}</p>
+      ${c && c.auto === 'ok' ? '<p class="note" style="color:#6fd18f">⚙ Effetto automatico: la CPU sa usare questa carta. Se cambi il testo, l\'effetto automatico va aggiornato.</p>' : ''}
+      ${c && c.auto === 'cambiato' ? '<p class="error">⚠ Il testo è cambiato rispetto all\'effetto automatico: la CPU gioca questa carta senza effetto finché non viene aggiornato (chiedi a Claude).</p>' : ''}
 
       <div class="section-box">
         <h3 style="margin-top:0">Dati base</h3>
@@ -337,7 +339,7 @@
       await reload();
       S.card.dirty = false;
       S.card = { id: res.id, form: formFromCard(cardById(res.id)), art: null, dirty: false };
-      toast(`Carta salvata: ${res.id}`);
+      toast(res.warning ? `Carta salvata: ${res.id}. ${res.warning}` : `Carta salvata: ${res.id}`, !res.warning);
       renderItems();
       renderCardForm();
       schedulePreview(0);

@@ -32,6 +32,13 @@ def image_url(card_id: str) -> str:
     return f"../output/cards/{card_id}.png?v={version}"
 
 OUT = gc.ROOT / "app" / "data.js"
+AUTO_PATH = gc.ROOT / "cards" / "effetti_auto.json"
+AUTO = json.loads(AUTO_PATH.read_text(encoding="utf-8"))["carte"] if AUTO_PATH.exists() else {}
+
+
+def text_hash(text: str) -> str:
+    """Impronta del testo di una carta (stessa formula di cards/effetti_auto.json)."""
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()[:12]
 LORE_SRC = gc.ROOT / "cards" / "lore.json"
 LORE_OUT = gc.ROOT / "app" / "lore.js"
 
@@ -81,6 +88,8 @@ def main() -> int:
             "text": r["testo"].replace("\\n", "\n"),
             "flavor": r["flavor"].strip(),
             "image": image_url(r["id"]),
+            # Effetto automatico (CPU): solo se il testo è ancora quello per cui è stato programmato.
+            "auto": AUTO.get(r["id"]) == text_hash(r["testo"]),
         }
 
     decks = {}

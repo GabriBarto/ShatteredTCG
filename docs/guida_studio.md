@@ -27,6 +27,8 @@ Se lo Studio è già aperto, un secondo avvio si ferma con un messaggio: usa que
 - **Salva carta** scrive in `cards/cards.csv`, crea l'immagine in `output/cards/` e aggiorna l'app.
 - **Duplica** prepara una copia da modificare; **Elimina carta** la toglie, ma solo se non è usata in nessun mazzo.
 
+**Effetti automatici (⚙).** Le carte che la CPU sa usare hanno il simbolo ⚙ nell'elenco. Se ne cambi il testo, lo Studio te lo segnala con ⚠: la CPU gioca quella carta senza effetto finché l'effetto automatico non viene aggiornato (chiedilo a Claude). L'elenco è in `cards/effetti_auto.json`.
+
 **L'id** (es. `EROE-023`) lo sceglie lo Studio al primo salvataggio, in base all'archetipo: per un archetipo nuovo usa le prime lettere del nome. L'id non cambia più, così i mazzi restano collegati anche se rinomini la carta.
 
 ## Espansioni

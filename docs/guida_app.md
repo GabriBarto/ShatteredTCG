@@ -46,7 +46,16 @@ In **Nuova partita** scegli la modalità **Contro la CPU**, il tuo mazzo (Giocat
 - **↶ Annulla** torna a prima della tua ultima mossa e toglie anche le mosse della CPU che sono venute dopo.
 - La partita si salva da sola: riaprendo la pagina riprende, e se toccava alla CPU, lei continua.
 
-**Livello Facile (adesso):** la CPU Schiera l'Entità migliore (con le Offerte solo se ne vale la pena), attacca quando non rischia di perdere l'Entità, blocca se vince lo scontro o se il danno la sconfiggerebbe, e scarta le carte meno utili. **Per ora gioca senza effetti**: usa le Entità solo con ATK e DEF e non usa Sigilli, Fenditure, Collassi né la Suprema. Gli effetti automatici arriveranno prima per il mazzo Elementali; poi verrà il livello **Normale**.
+**Livello Facile (adesso):** la CPU Schiera l'Entità migliore (con le Offerte solo se ne vale la pena), attacca quando non rischia di perdere l'Entità, blocca se vince lo scontro o se il danno la sconfiggerebbe, e scarta le carte meno utili.
+
+**Effetti automatici.** La CPU applica da sola gli effetti delle **sue** carte "automatiche", con le stesse azioni che usereste voi (danni, Richiami, ricerche nel mazzo…), scritte nel registro come "CPU attiva l'effetto di …". Oggi sono automatiche le carte del mazzo **Elementali "La Convergenza"** (tutte tranne Ombra del Vuoto e Prisma) e i suoi Territori: Santuario dei Sei Venti, Vulcano Sommerso e Cuore dell'Eclisse. Con gli altri mazzi, o con quelle due carte, la CPU gioca senza effetti. Nello Studio le carte automatiche hanno il simbolo ⚙.
+
+- Le sue **Fenditure** e i suoi **Collassi** li copre e li attiva da sola quando una tua mossa li fa scattare (es. Vortice Reciproco quando porti in campo un'Entità forte, Equilibrio Spezzato quando attivi un Sigillo).
+- Quando la CPU **attiva** un Sigillo, una Fenditura o un Collasso, il gioco si ferma: in alto compare **▶ Continua**. Prima puoi rispondere con le tue carte (anche spostando le sue, se la tua carta la nega); poi premi Continua e la CPU risolve l'effetto.
+- Quando ti **attacca**, scegli tu il blocco; ora puoi rispondere anche se non hai Entità (poi "Non bloccare").
+- Mentre la CPU sta giocando o rispondendo, i tuoi clic aspettano un attimo ("Aspetta un attimo: la CPU sta giocando").
+- Gli effetti dei Territori la CPU li applica solo alle sue Entità e a sé stessa (es. Vulcano Sommerso: +300 ATK alle sue Entità di Fuoco e Acqua, 200 danni a lei quando perde un'Entità in battaglia). Per le tue carte continui ad applicarli tu.
+
 
 ## Giocare online con un amico lontano
 

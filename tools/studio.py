@@ -119,8 +119,17 @@ def to_text(value) -> str:
     return str(value if value is not None else "").strip()
 
 
+def auto_state(row: dict) -> str:
+    """Effetto automatico (CPU): 'ok', 'cambiato' (testo diverso da quello programmato) o '' (nessuno)."""
+    expected = ea.AUTO.get(row["id"])
+    if not expected:
+        return ""
+    return "ok" if ea.text_hash(row.get("testo", "")) == expected else "cambiato"
+
+
 def card_for_client(row: dict) -> dict:
     out = dict(row)
+    out["auto"] = auto_state(row)
     out["testo"] = row.get("testo", "").replace("\\n", "\n")
     out["hasArt"] = gc.art_path(row["id"]) is not None
     return out
@@ -339,7 +348,11 @@ def api_save_card(body: dict) -> dict:
     write_csv(gc.CSV_PATH, header, rows)
     save_card_image(row)
     regenerate_app()
-    return {"id": row["id"]}
+    warning = ""
+    if auto_state(row) == "cambiato":
+        warning = ("Questa carta ha un effetto automatico usato dalla CPU e il testo è cambiato: "
+                   "la CPU non userà più il suo effetto finché non viene aggiornato (chiedi a Claude).")
+    return {"id": row["id"], "warning": warning}
 
 
 def api_delete_card(body: dict) -> dict:

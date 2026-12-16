@@ -146,9 +146,40 @@ test('attacco non bloccato: danno pieno', () => {
   s = E.apply(s, { type: 'specialSummon', player: p, uid: r.uid, slot: 0 });
   s = goTo(s, 'battle');
   s = E.apply(s, { type: 'attack', player: p, attacker: r.uid });
+  // Anche senza Entità per bloccare, chi difende ha la sua finestra per rispondere.
+  assert.deepStrictEqual(s.battle, { attacker: r.uid, defender: foe });
+  assert.strictEqual(s.players[foe].lp, 6000);
+  s = E.apply(s, { type: 'block', player: foe });
   const dmg = E.atkOf(s.cards[r.uid]);
   assert.strictEqual(s.players[foe].lp, 6000 - dmg);
   assert.match(E.check(s, { type: 'attack', player: p, attacker: r.uid }), /già attaccato/);
+});
+
+test('effetti per la CPU: eventi numerati, effetti continui, modifiche fino a fine turno, attacchi multipli', () => {
+  let { s, p, foe } = battleSetup();
+  const r = toHand(s, p, p === 0 ? 'EROE-009' : 'CATT-008'); s = r.s;
+  s = E.apply(s, { type: 'specialSummon', player: p, uid: r.uid, slot: 0 });
+  const enter = s.events[s.events.length - 1];
+  assert.strictEqual(enter.type, 'enter');
+  assert.strictEqual(enter.uid, r.uid);
+  assert.strictEqual(enter.seq, s.eventSeq);
+  const base = E.atkOf(s.cards[r.uid]);
+  s = E.apply(s, { type: 'aura', player: p, uid: r.uid, atk: 300, extraAttacks: 1 });
+  s = E.apply(s, { type: 'aura', player: p, uid: r.uid, atk: 300, extraAttacks: 1 });    // imposta, non somma
+  assert.strictEqual(E.atkOf(s.cards[r.uid]), base + 300);
+  s = E.apply(s, { type: 'stat', player: p, uid: r.uid, atk: -500, untilEndOfTurn: true });
+  assert.strictEqual(E.atkOf(s.cards[r.uid]), base - 200);
+  s = goTo(s, 'battle');
+  s = E.apply(s, { type: 'attack', player: p, attacker: r.uid });
+  s = E.apply(s, { type: 'block', player: foe });
+  assert.strictEqual(E.check(s, { type: 'attack', player: p, attacker: r.uid }), null, 'il secondo attacco deve essere permesso');
+  s = E.apply(s, { type: 'attack', player: p, attacker: r.uid });
+  s = E.apply(s, { type: 'block', player: foe });
+  assert.match(E.check(s, { type: 'attack', player: p, attacker: r.uid }), /già attaccato/);
+  s = nextTurn(s);
+  assert.strictEqual(E.atkOf(s.cards[r.uid]), base + 300, 'la modifica fino a fine turno è finita');
+  s = E.apply(s, { type: 'announce', player: s.active, uid: r.uid, text: 'prova', key: 'k', scope: 'game' });
+  assert.strictEqual(s.used[`p${s.active}|${s.cards[r.uid].id}|k`], s.turn);
 });
 
 test('le Entità in Difesa devono bloccare per prime', () => {

@@ -1,0 +1,28 @@
+{
+  "_nota": "Carte con effetto automatico (usato dalla CPU, app/cpu.js). Il valore è l'impronta del testo: se il testo cambia, l'effetto automatico si spegne finché non viene aggiornato.",
+  "carte": {
+    "ELEM-001": "6bba9023f9ce",
+    "ELEM-002": "f8d2ae276835",
+    "ELEM-003": "fe223b727238",
+    "ELEM-004": "dc29ca5eb559",
+    "ELEM-005": "2cbd1654d032",
+    "ELEM-006": "4fd29c3431d4",
+    "ELEM-008": "b381c95aa747",
+    "ELEM-009": "94213b82676b",
+    "ELEM-010": "48ffc9b48585",
+    "ELEM-011": "f280ed30577d",
+    "ELEM-012": "7d7d7a8e2358",
+    "ELEM-013": "48c3b18a5f93",
+    "ELEM-014": "2d94afad0bd2",
+    "ELEM-015": "8530bdb733cf",
+    "ELEM-016": "d1e4e1517005",
+    "ELEM-017": "95ce77c718f1",
+    "ELEM-019": "9e945b4e040f",
+    "ELEM-020": "dd27a976e4d1",
+    "ELEM-021": "090790e2c03a",
+    "ELEM-022": "c8fcdcfde1f8",
+    "ELEM-T01": "7309d6f8ee4c",
+    "ELEM-T02": "9831da033c27",
+    "GEN-T03": "4456dbd151dd"
+  }
+}
