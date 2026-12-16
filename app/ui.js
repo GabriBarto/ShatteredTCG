@@ -325,6 +325,26 @@
     toastTimer = setTimeout(() => { el.hidden = true; }, 3800);
   }
 
+  // ---------- carta in grande ----------
+  function zoomCard(uid) {
+    const c = uid && state && state.cards[uid];
+    if (!c || !visible(c)) return;
+    const d = def(c);
+    let el = $('#zoom');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'zoom';
+      el.addEventListener('click', closeZoom);
+      document.body.appendChild(el);
+    }
+    const stats = d.atk !== null && ['monster', 'suprema'].includes(c.zone)
+      ? `<div class="zoom-stats">ATK ${E.atkOf(c)} / DEF ${E.defOf(c)} in campo</div>` : '';
+    el.innerHTML = `<img src="${esc(d.image)}" alt="${esc(d.name)}">${stats}<div class="zoom-hint">Clicca ovunque o premi Esc per chiudere</div>`;
+    el.hidden = false;
+  }
+  function closeZoom() { const el = $('#zoom'); if (el) el.hidden = true; }
+  const zoomOpen = () => { const el = $('#zoom'); return !!(el && !el.hidden); };
+
   // ---------- visibilità ----------
   function visible(c) {
     if (!ui.hotseat) return true;
@@ -534,9 +554,13 @@
     if (c && visible(c)) {
       const d = def(c);
       const stats = d.atk !== null && ['monster', 'suprema'].includes(c.zone) ? `<div class="stats">ATK ${E.atkOf(c)} / DEF ${E.defOf(c)}${c.faceUp ? '' : ' · coperta'}</div>` : '';
-      prev.innerHTML = `<img src="${esc(d.image)}" alt="${esc(d.name)}">${stats}`;
+      prev.innerHTML = `<div class="preview-tools">
+          <button class="small" data-act="zoomCard" title="Vedi la carta in grande (anche: doppio clic su una carta)">🔍 Ingrandisci</button>
+          <button class="small" data-act="closePreview" title="Chiudi l'anteprima (anche: Esc)">✕ Chiudi</button>
+        </div>
+        <img src="${esc(d.image)}" alt="${esc(d.name)}" data-act="zoomCard" title="Clicca per ingrandire">${stats}`;
     } else if (c) {
-      prev.innerHTML = '<div class="hint">Carta coperta.</div>';
+      prev.innerHTML = `<div class="preview-tools"><button class="small" data-act="closePreview">✕ Chiudi</button></div><div class="hint">Carta coperta.</div>`;
     } else {
       prev.innerHTML = `<div class="hint">Clicca una carta per vederla e scegliere cosa farne.<br>Clicca Mazzo, Rovine o Vuoto per aprirli.</div>`;
     }
@@ -977,12 +1001,21 @@
     if (cardEl) return onCard(cardEl.dataset.uid);
   });
 
+  document.addEventListener('dblclick', (ev) => {
+    const el = ev.target.closest('[data-uid], [data-zoom]');
+    if (el) zoomCard(el.dataset.uid || el.dataset.zoom);
+  });
+
   document.addEventListener('keydown', (ev) => {
     if (ev.target.matches('input') && ev.key === 'Enter' && ev.target.dataset.lpInput !== undefined) {
       const v = parseInt(ev.target.value, 10);
       if (v) dispatch({ type: 'lp', player: ui.viewer, target: +ev.target.dataset.lpInput, delta: v });
     }
-    if (ev.key === 'Escape') { ui.mode = null; if (ui.modal && state) ui.modal = null; render(); }
+    if (ev.key === 'Escape') {
+      if (zoomOpen()) { closeZoom(); return; }
+      if (!ui.mode && !ui.modal) ui.selected = null;     // Esc chiude anche l'anteprima
+      ui.mode = null; if (ui.modal && state) ui.modal = null; render();
+    }
     if ((ev.ctrlKey || ev.metaKey) && ev.key === 'z' && !ev.target.matches('input')) { ev.preventDefault(); undo(); }
   });
 
@@ -1007,6 +1040,8 @@
       case 'endturn': return dispatch({ type: 'endTurn', player: ui.viewer });
       case 'online': ui.modal = { kind: 'online' }; return render();
       case 'cpuContinue': return cpuContinue();
+      case 'zoomCard': return zoomCard(ui.selected);
+      case 'closePreview': ui.selected = null; return render();
       case 'cpuFast':
         if (ui.cpu) { ui.cpu.fast = !ui.cpu.fast; save(); }
         return render();

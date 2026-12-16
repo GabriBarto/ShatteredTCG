@@ -175,3 +175,12 @@ textarea { font: inherit; background: var(--panel-2); color: var(--text); border
 .card.cpu-focus { outline: 3px solid #ff9f43; outline-offset: 2px; box-shadow: 0 0 18px rgba(255, 159, 67, .7); }
 button.pulse { animation: pulse-btn 1.2s infinite; }
 @keyframes pulse-btn { 50% { box-shadow: 0 0 0 4px rgba(201, 162, 39, .35); } }
+
+/* Anteprima: strumenti e carta in grande */
+#preview .preview-tools { display: flex; justify-content: flex-end; gap: 6px; margin-bottom: 6px; }
+#preview img { cursor: zoom-in; }
+#zoom { position: fixed; inset: 0; z-index: 40; background: rgba(8, 9, 12, .9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: zoom-out; }
+#zoom[hidden] { display: none; }
+#zoom img { height: min(88vh, 1050px); max-width: 94vw; object-fit: contain; border-radius: 18px; box-shadow: 0 10px 40px rgba(0, 0, 0, .7); }
+#zoom .zoom-stats { font-weight: 700; color: var(--gold); }
+#zoom .zoom-hint { color: var(--muted); font-size: 12px; }
