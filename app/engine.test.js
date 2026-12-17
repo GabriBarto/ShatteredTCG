@@ -362,3 +362,34 @@ test('i Token spariscono quando lasciano il campo', () => {
   assert.strictEqual(s.cards[uid], undefined);
   assert.strictEqual(s.players[p].gy.includes(uid), false);
 });
+
+test('vista dell\'ospite online: niente mano, Mazzo coperto e seme dell\'avversario', () => {
+  let s = game(11);
+  const host = 0, guest = 1;
+  // l'host posiziona un'Entità coperta: né la carta né l'evento devono dire quale è
+  while (s.active !== host) s = nextTurn(s);
+  s = goTo(s, 'main1');
+  const u = s.players[host].hand.find((x) => E.cardDef(s, x).kind === 'Entità' && (E.cardDef(s, x).level || 0) <= 4);
+  assert.ok(u, 'serve un\'Entità di livello basso in mano');
+  s = E.apply(s, { type: 'normalSummon', player: host, uid: u, set: true });
+  const v = E.viewFor(s, guest, { ownDeck: true });
+  assert.strictEqual(v.rng, null);
+  for (const x of v.players[host].hand) assert.strictEqual(v.cards[x].id, null, 'mano dell\'host visibile');
+  for (const x of v.players[host].deck) assert.strictEqual(v.cards[x].id, null, 'Mazzo dell\'host visibile');
+  assert.strictEqual(v.cards[u].id, null, 'Entità coperta visibile');
+  assert.ok(v.events.filter((e) => e.uid === u).every((e) => e.id === null), 'l\'evento rivela la carta coperta');
+  for (const x of v.players[guest].hand) assert.ok(v.cards[x].id, 'la propria mano deve restare visibile');
+  for (const x of v.players[guest].deck) assert.ok(v.cards[x].id, 'il contenuto del proprio Mazzo serve agli effetti');
+  const n = (x) => Number(x.slice(1));
+  assert.deepStrictEqual(v.players[guest].deck.map(n), v.players[guest].deck.map(n).sort((a, b) => a - b), 'l\'ordine di pescata non deve trapelare');
+  // senza ownDeck (la CPU) il proprio Mazzo resta coperto
+  const cpuView = E.viewFor(s, guest);
+  for (const x of cpuView.players[guest].deck) assert.strictEqual(cpuView.cards[x].id, null);
+});
+
+test('gli uid non rivelano la carta (non seguono la lista del mazzo)', () => {
+  // con uid in ordine di lista, la stessa carta avrebbe sempre lo stesso uid: qui deve cambiare tra i semi
+  const ids = new Set();
+  for (let seed = 1; seed <= 12; seed++) ids.add(setup(seed).cards.c1.id + '|' + setup(seed).cards.c1.owner);
+  assert.ok(ids.size > 3, `c1 è quasi sempre la stessa carta: ${[...ids].join(', ')}`);
+});

@@ -51,6 +51,30 @@
     }
   }
 
+  // ---------- la vista di un giocatore ----------
+  // Copia dello stato con solo ciò che quel giocatore può vedere: le carte nascoste hanno id null,
+  // niente seme (non si possono prevedere i mescolamenti), Mazzi in ordine di uid (l'ordine di pescata
+  // non trapela). Con ownDeck: true il giocatore vede il contenuto del proprio Mazzo (non l'ordine),
+  // che gli serve per gli effetti "aggiungi dal Mazzo". La usano la CPU e l'ospite online.
+  function viewFor(state, seat, opts = {}) {
+    const v = JSON.parse(JSON.stringify(state));
+    for (const c of Object.values(v.cards)) {
+      const visible = c.faceUp
+        || c.zone === 'gy' || c.zone === 'exile'
+        || (c.owner === seat && c.zone === 'hand')
+        || (c.owner === seat && c.zone === 'deck' && opts.ownDeck)
+        || (c.ctrl === seat && FIELD.includes(c.zone));
+      if (!visible) c.id = null;
+    }
+    const byUid = (a, b) => Number(a.slice(1)) - Number(b.slice(1));
+    for (const p of v.players) p.deck.sort(byUid);
+    for (const e of v.events || []) {
+      if (e.uid && e.id && !(v.cards[e.uid] && v.cards[e.uid].id)) e.id = null;
+    }
+    v.rng = null;
+    return v;
+  }
+
   function createEngine(data) {
     const db = data.cards;
     const def = (c) => db[c.id];
@@ -221,6 +245,7 @@
         log: [], cards: {}, players: [],
       };
       const decks = [];
+      const deckCards = [];
       for (let i = 0; i < 2; i++) {
         const deck = data.decks[opts.decks[i]] || fail(`Mazzo sconosciuto: ${opts.decks[i]}`);
         const name = (opts.names && opts.names[i]) || `Giocatore ${i + 1}`;
@@ -232,11 +257,14 @@
           tokens: deck.tokens.slice(),
         });
         decks.push(deck);
-        const p = s.players[i];
-        for (const id of deck.main) p.deck.push(makeCard(s, id, i, 'deck'));
-        shuffle(s, p.deck);
+        for (const id of deck.main) deckCards.push({ id, owner: i });
         log(s, `${name} gioca con "${deck.name}".`);
       }
+      // Gli uid si assegnano in ordine casuale: così un uid non dice quale carta è
+      // (altrimenti chi conosce la lista del mazzo risalirebbe alle carte coperte).
+      shuffle(s, deckCards);
+      for (const e of deckCards) s.players[e.owner].deck.push(makeCard(s, e.id, e.owner, 'deck'));
+      for (const p of s.players) shuffle(s, p.deck);
       // Territorio: i 3 di ciascuno si mescolano insieme e se ne estrae 1, condiviso da entrambi.
       // Gli altri restano scoperti a lato del campo (per gli effetti che cambiano Territorio).
       const all = [];
@@ -677,13 +705,13 @@
 
     return {
       RULES, PHASES, PHASE_NAMES, RuleError, STATE_VERSION,
-      newGame, apply, check, territoryOf,
+      newGame, apply, check, territoryOf, viewFor,
       atkOf, defOf, handLimitOf, blockOptions: (s, p) => blockOptions(s, p),
       cardDef: (s, uid) => def(s.cards[uid]),
     };
   }
 
-  const api = { createEngine, RuleError, RULES };
+  const api = { createEngine, viewFor, RuleError, RULES };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.ShatteredEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

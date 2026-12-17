@@ -18,6 +18,7 @@
   'use strict';
 
   const FIELD = ['monster', 'suprema', 'st', 'territory'];
+  const Engine = typeof module !== 'undefined' && module.exports ? require('./engine.js') : root.ShatteredEngine;
   const ELEMENTS = ['Fuoco', 'Acqua', 'Terra', 'Aria', 'Luce', 'Oscurità'];
   const UNKNOWN_DEF = 1500;          // stima della DEF di un'Entità coperta avversaria
 
@@ -25,18 +26,8 @@
     const db = data.cards;
 
     // ---------- la vista onesta ----------
-    function viewFor(state, seat) {
-      const v = JSON.parse(JSON.stringify(state));
-      for (const c of Object.values(v.cards)) {
-        const visible = c.faceUp
-          || c.zone === 'gy' || c.zone === 'exile'
-          || (c.owner === seat && c.zone === 'hand')
-          || (c.ctrl === seat && FIELD.includes(c.zone));
-        if (!visible) c.id = null;
-      }
-      v.rng = null;                   // niente seme: non si possono prevedere i mescolamenti
-      return v;
-    }
+    // La stessa vista dell'ospite online, ma senza il contenuto del proprio Mazzo.
+    const viewFor = (state, seat) => Engine.viewFor(state, seat);
 
     // ---------- utilità sulle carte ----------
     const info = (c) => (c && c.id ? db[c.id] : null);

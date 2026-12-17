@@ -4,6 +4,9 @@
 
   const DATA = window.SHATTERED_DATA;
   const E = window.ShatteredEngine.createEngine(DATA);
+  // Online l'ospite riceve le carte che non può vedere senza id: le mostra come questa carta segnaposto.
+  const HIDDEN_ID = '__coperta';
+  DATA.cards[HIDDEN_ID] = { id: HIDDEN_ID, name: 'Carta coperta', kind: 'Coperta', atk: null, def: null, level: 0, text: '', image: '' };
   const SAVE_KEY = 'shattered-save-v1';
   const DK = window.ShatteredDecks;
   const CPU = window.ShatteredCPU ? window.ShatteredCPU.createCpu(DATA) : null;
@@ -81,7 +84,8 @@
   // ---------- online ----------
   function broadcast() {
     if (ui.online && ui.online.role === 'host' && state) {
-      ui.online.net.send({ t: 'state', state, canUndo: history.length > 0 });
+      // All'ospite va solo ciò che può vedere: niente mano e Mazzo dell'host, niente seme dei mescolamenti.
+      ui.online.net.send({ t: 'state', state: E.viewFor(state, GUEST_SEAT, { ownDeck: true }), canUndo: history.length > 0 });
     }
   }
 
@@ -158,6 +162,7 @@
     const o = ui.online;
     if (msg.t === 'state' && msg.state) {
       state = msg.state;
+      for (const c of Object.values(state.cards)) if (!c.id) c.id = HIDDEN_ID;
       if (!o.started) { resetGameFlags(); ST.event('online-unito'); }
       o.started = true;
       o.canUndo = !!msg.canUndo;
