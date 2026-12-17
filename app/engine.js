@@ -114,6 +114,11 @@
     // Sposta una carta fuori dal campo (mano, cimitero, esilio, mazzo). I Token spariscono.
     function sendTo(s, c, to) {
       const wasOnField = FIELD.includes(c.zone);
+      // L'attaccante lascia il campo a battaglia in corso (es. una Fenditura lo rimanda in mano): l'attacco si annulla.
+      if (wasOnField && s.battle && s.battle.attacker === c.uid) {
+        s.battle = null;
+        log(s, `L'attacco di ${nameOf(s, c)} è annullato: l'attaccante ha lasciato il campo.`);
+      }
       detach(s, c);
       if (def(c).kind === 'Token') { delete s.cards[c.uid]; return 'scompare'; }
       if (wasOnField) resetFieldState(c);

@@ -325,6 +325,33 @@ test('punti vita a 0: vittoria', () => {
   assert.strictEqual(s.winner, 0);
 });
 
+test('l\'attaccante che lascia il campo prima del blocco annulla l\'attacco', () => {
+  let { s, p, foe } = battleSetup();
+  const atkId = p === 0 ? 'EROE-009' : 'CATT-008';
+  const r = toHand(s, p, atkId); s = r.s;
+  s = E.apply(s, { type: 'specialSummon', player: p, uid: r.uid, slot: 0 });
+  s = goTo(s, 'battle');
+  s = E.apply(s, { type: 'attack', player: p, attacker: r.uid });
+  s = E.apply(s, { type: 'move', player: foe, uid: r.uid, to: 'hand' });   // es. Fenditura che rimanda in mano
+  assert.strictEqual(s.battle, null);
+  assert.match(E.check(s, { type: 'block', player: foe }), /Non c'è nessun attacco/);
+  assert.strictEqual(s.players[foe].lp, 6000);
+  s = E.apply(s, { type: 'nextPhase', player: p });                          // la battaglia non resta bloccata
+  assert.strictEqual(s.phase, 'main2');
+});
+
+test('un Token attaccante distrutto prima del blocco non manda in crash la battaglia', () => {
+  let { s, p, foe } = battleSetup();
+  s = goTo(s, 'battle');
+  s = E.apply(s, { type: 'token', player: p, tokenId: p === 0 ? 'EROE-TK1' : 'CATT-TK1', slot: 0, pos: 'atk' });
+  const uid = s.players[p].monsters[0];
+  s = E.apply(s, { type: 'attack', player: p, attacker: uid });
+  s = E.apply(s, { type: 'move', player: foe, uid, to: 'gy' });
+  assert.strictEqual(s.cards[uid], undefined);
+  assert.strictEqual(s.battle, null);
+  assert.strictEqual(s.players[foe].lp, 6000);
+});
+
 test('i Token spariscono quando lasciano il campo', () => {
   let s = game();
   const p = s.active;
